@@ -152,3 +152,12 @@ locations:
   - venue: "Marseille"
     lat: 43.30
     lng: 5.37
+  - venue: "Buenos Aires"
+    lat: -34.60
+    lng: -58.45
+  - venue: "Philadelphia"
+    lat: 39.95
+    lng: -75.17
+  - venue: "Vancouver"
+    lat: 49.28
+    lng: -123.12

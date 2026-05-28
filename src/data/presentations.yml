@@ -1,9 +1,9 @@
 - year: 2026
   class: "2026"
   presentations:
-  - citation: "Grove, Julian and Aaron Steven White. 2026. Arrows for conventional implicature. Poster to be presented at the 36th Semantics and Linguistic Theory, July 29-31, 2026."
-  - citation: "White, Aaron Steven. 2026. Aspectual similarity predicts sense similarity. Poster to be presented at Experiments in Linguistic Meaning 4, June 10-12, 2026."
-  - citation: "White, Aaron Steven. 2026. The context-sensitivity of subordinate clause selection. Poster to be presented at Experiments in Linguistic Meaning 4, June 10-12, 2026."
+  - citation: "Grove, Julian and Aaron Steven White. 2026. Arrows for conventional implicature. Poster to be presented at the 36th Semantics and Linguistic Theory, University of Buenos Aires, Buenos Aires, Argentina, July 29-31, 2026."
+  - citation: "White, Aaron Steven. 2026. Aspectual similarity predicts sense similarity. Poster to be presented at Experiments in Linguistic Meaning 4, Philadelphia, PA, June 10-12, 2026."
+  - citation: "White, Aaron Steven. 2026. The context-sensitivity of subordinate clause selection. Poster to be presented at Experiments in Linguistic Meaning 4, Philadelphia, PA, June 10-12, 2026."
   - citation: "White, Aaron Steven. 2026. FOVEA: Flexible Ontology Visual Event Analyzer. Demo to be presented at the IEEE/CVF Conference on Computer Vision and Pattern Recognition, June 5-7, 2026."
     links:
     - label: "app"
@@ -12,7 +12,7 @@
       href: "https://github.com/parafovea/fovea/"
     - label: "docs"
       href: "https://fovea.video/docs"
-  - citation: "White, Aaron Steven. 2026. Chive: Decentralized eprints on ATProto. Talk given at the ATScience 2026, March 27, 2026."
+  - citation: "White, Aaron Steven. 2026. Chive: Decentralized eprints on ATProto. Talk given at ATScience 2026, Vancouver, Canada, March 27, 2026."
     links:
     - label: "slides"
       href: "/presentations/slides/chive-atscience2026-talk-march-2026.pptx"
@@ -38,15 +38,15 @@
     links:
     - label: "slides"
       href: "/presentations/slides/oxford-colloquium-talk-oct-2025.pptx"
-  - citation: "White, Aaron Steven. 2025. Understanding complex situation descriptions. Talk given at NAtural LOgic meets MAchine learning (NALOMA), August 5, 2025."
+  - citation: "White, Aaron Steven. 2025. Understanding complex situation descriptions. Talk given at NAtural LOgic meets MAchine learning (NALOMA), Ruhr University Bochum, August 5, 2025."
     links:
     - label: "slides"
       href: "/presentations/slides/naloma-talk-aug-2025.pptx"
-  - citation: "Grove, Julian and Aaron Steven White. 2025. Probabilistic Dynamic Semantics. Course given at European Summer School for Logic, Language and Information (ESSLLI), August 4-8, 2025."
+  - citation: "Grove, Julian and Aaron Steven White. 2025. Probabilistic Dynamic Semantics. Course given at European Summer School for Logic, Language and Information (ESSLLI), Ruhr University Bochum, August 4-8, 2025."
     links:
     - label: "notes"
       href: "https://juliangrove.github.io/esslli-2025/notes/"
-  - citation: "Grove, Julian and Aaron Steven White. 2025. Probabilistic Dynamic Semantics. Course given at North American Summer School for Logic, Language and Information (NASSLLI), June 23-27, 2025."
+  - citation: "Grove, Julian and Aaron Steven White. 2025. Probabilistic Dynamic Semantics. Course given at North American Summer School for Logic, Language and Information (NASSLLI), University of Washington, June 23-27, 2025."
     links:
     - label: "notes"
       href: "https://juliangrove.github.io/nasslli-2025/"

@@ -74,5 +74,38 @@
     "TeX": 23410,
     "Lua": 7464,
     "CSS": 958
+  },
+  "protolab": {
+    "TypeScript": 647804,
+    "Rust": 489052,
+    "HTML": 10438,
+    "JavaScript": 7225,
+    "Nickel": 4782,
+    "CSS": 1746,
+    "Shell": 655
+  },
+  "idiolect": {
+    "Rust": 1823108,
+    "TypeScript": 127746,
+    "Nickel": 14046,
+    "Shell": 5858,
+    "Dockerfile": 3455
+  },
+  "fieldwork": {
+    "TypeScript": 428516,
+    "Rust": 47741,
+    "HTML": 8586,
+    "Shell": 638,
+    "JavaScript": 443,
+    "CSS": 152
+  },
+  "quivers": {
+    "C": 9224138,
+    "Python": 3418957,
+    "JavaScript": 386487,
+    "C++": 106152,
+    "Tree-sitter Query": 68392,
+    "R": 9963,
+    "TypeScript": 3100
   }
 }

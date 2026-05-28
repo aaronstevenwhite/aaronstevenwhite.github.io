@@ -71,3 +71,27 @@ repos:
     description: "A universal schema migration engine built on Generalized Algebraic Theories with automatic lens generation and bidirectional data transformation across 77 schema languages."
     url: https://github.com/panproto/panproto
     language: Rust
+
+  - name: protolab
+    owner: panproto
+    description: "A visual editor for bidirectional data transformations. Draws schema migrations as patch circuits, with nodes as lens components and wires as typed bidirectional signals."
+    url: https://github.com/panproto/protolab
+    language: TypeScript
+
+  - name: idiolect
+    owner: idiolect-dev
+    description: "Mutual intelligibility for schema idiolects. A federated substrate for sharing schemas, lenses, and conventions across communities on atproto."
+    url: https://github.com/idiolect-dev/idiolect
+    language: Rust
+
+  - name: fieldwork
+    owner: idiolect-dev
+    description: "A workshop for community schema curation on atproto. Composes dialects, vocabularies, communities, recommendations, and deliberations against the dev.idiolect lexicon family."
+    url: https://github.com/idiolect-dev/fieldwork
+    language: TypeScript
+
+  - name: quivers
+    owner: FACTSlab
+    description: "A functional probabilistic programming language for PyTorch, with surface syntax familiar from Pyro, NumPyro, Stan, and PyMC."
+    url: https://github.com/FACTSlab/quivers
+    language: Python

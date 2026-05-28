@@ -1,0 +1,1101 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+
+\usepackage[T1]{fontenc}
+\usepackage{tgschola}
+
+% Set your name here
+\def\name{Aaron Steven White}
+
+% Replace this with a link to your CV if you like, or set it empty
+% (as in \def\footerlink{}) to remove the link in the footer:
+\def\footerlink{http://aaronstevenwhite.io/cv.pdf}
+
+% The following metadata will show up in the PDF properties
+\hypersetup{
+  colorlinks = true,
+  urlcolor = blue,
+  pdfauthor = {\name},
+  pdfkeywords = {computational psycholinguistics, linguistic theory, first language acquisition, semantics, syntax},
+  pdftitle = {\name: Curriculum Vitae},
+  pdfsubject = {Curriculum Vitae},
+  pdfpagemode = UseNone
+}
+
+\geometry{
+  body={6.5in, 9.5in},
+  left=1.0in,
+  top=0.8in
+}
+
+% Customize page headers
+% \pagestyle{fancy}
+% \thispagestyle{empty}
+
+% \cfoot{}
+
+% \fancyhead[L]{\textit{Curriculum Vitae}}
+% \fancyhead[R]{\textit{\name}}
+
+% \fancyfoot[C]{\thepage\ of \pageref*{LastPage}}
+
+% Custom section fonts
+\usepackage{sectsty}
+\sectionfont{\rmfamily\mdseries\Large}
+\subsectionfont{\rmfamily\mdseries\itshape\large}
+
+% Other possible font commands include:
+% \ttfamily for teletype,
+% \sffamily for sans serif,
+% \bfseries for bold,
+% \scshape for small caps,
+% \normalsize, \large, \Large, \LARGE sizes.
+
+% Don't indent paragraphs.
+\setlength\parindent{0em}
+
+% Make lists without bullets
+\renewenvironment{itemize}{
+  \begin{list}{}{
+    \setlength{\leftmargin}{1.5em}
+    \setlength{\itemsep}{0em}
+  }
+}{
+  \end{list}
+}
+
+\begin{document}
+
+% Place name at left
+{\huge \name}
+
+% Alternatively, print name centered and bold:
+%\centerline{\huge \bf \name}
+
+\vspace{0.25in}
+
+\begin{minipage}{0.55\linewidth}
+  Department of Linguistics \\
+  University of Rochester \\
+  511A Lattimore Hall\\
+  500 Joseph C. Wilson Blvd.\\
+  Rochester, NY 14627
+\end{minipage}
+\begin{minipage}{0.45\linewidth}
+  \begin{tabular}{ll}
+    Email: & \href{mailto:aaron.white@rochester.edu}{aaron.white@rochester.edu} \\
+    Website: & \href{http://aaronstevenwhite.io}{http://aaronstevenwhite.io} \\
+    Labsite: & \href{http://factslab.io}{http://factslab.io} \\
+    Github: & \href{http://github.com/aaronstevenwhite}{aaronstevenwhite}\\
+    Bluesky: & \href{https://bsky.app/profile/aaronsteven.bsky.social}{aaronsteven} \\
+  \end{tabular}
+\end{minipage}
+
+\section*{Positions}
+
+\subsection*{Full-time appointments}
+
+\begin{tabular}{rl}
+    2023--\phantom{2023} & Associate Professor.  University of Rochester. \\
+                         & \phantom{---}\textit{Primary Appointment:} \href{http://www.sas.rochester.edu/lin/}{Linguistics} \\
+                         & \phantom{---}\textit{Secondary Appointment:}  \href{https://www.cs.rochester.edu/}{Computer Science} \\
+                         & \phantom{---}\textit{Affiliations:} \href{http://www.sas.rochester.edu/dsc/}{Goergen Institute for Data Science} \\
+    2017--2023 & Assistant Professor. University of Rochester. \\
+                         & \phantom{---}\textit{Primary Appointment:} \href{http://www.sas.rochester.edu/lin/}{Linguistics} \\
+                         & \phantom{---}\textit{Secondary Appointment:}  \href{https://www.cs.rochester.edu/}{Computer Science} \\
+                         & \phantom{---}\textit{Affiliations:} \href{http://www.sas.rochester.edu/dsc/}{Goergen Institute for Data Science} \\
+    2015--2017           & Postdoctoral Fellow. Johns Hopkins University. \\
+                         & \phantom{---}\textit{Primary Appointment:} Science of Learning Institute \\
+                         & \phantom{---}\textit{Affiliations:} \href{https://cogsci.jhu.edu/}{Cognitive Science}, \href{http://www.clsp.jhu.edu/}{Center for Language and Speech Processing}
+\end{tabular}
+
+\subsection*{Temporary appointments}
+
+\begin{tabular}{rl}
+
+  {\color{white}2015--}2025 & Instructor, \href{https://2025.esslli.eu/}{European Summer School on Logic, Language, and Information}.\\& Ruhr University Bochum. \\
+
+  {\color{white}2015--}2025 & Instructor, \href{https://nasslli25.shane.st/}{North American Summer School on Logic, Language, and Information}.\\& University of Washington. \\
+
+  {\color{white}2015--}2023 & Instructor, \href{https://blogs.umass.edu/lingstitute2023/}{Linguistic Society of America Institute}. University of Massachusetts,\\ & Amherst.\\
+  
+  {\color{white}2015--}2017 & Instructor, \href{https://www.irit.fr/esslli2017}{European Summer School on Logic, Language, and Information}.\\& University of Toulouse.
+  
+%   \item Graduate Assistant, Department of Linguistics, University of Maryland, 2010-2015.
+  
+%   \begin{itemize}
+%   \item \textit{Advisors:} Valentine Hacquard (Linguistics), Jeffrey Lidz (Linguistics)
+%   \end{itemize}
+  
+%   \item Baggett Fellow, Department of Linguistics, University of Maryland, 2009-2010.
+  
+%   \begin{itemize}
+%   \item \textit{Advisors:} Valentine Hacquard (Linguistics), Jeffrey Lidz (Linguistics)
+%   \end{itemize}
+\end{tabular}
+
+\section*{Education}
+
+\begin{tabular}{rl}
+\phantom{2017--}2015 & Ph.D. Linguistics. University of Maryland, College Park. \\
+                     & \phantom{---}\textit{Thesis:} \href{https://doi.org/10.13016/M2X938}{Information and incrementality in syntactic bootstrapping} \\
+                     & \phantom{---}\textit{Advisors:} \href{https://valentinehacquard.org/}{Valentine Hacquard}, \href{https://jefflidz.com/}{Jeffrey Lidz} \\
+                     & \phantom{---}\textit{Committee members:} \href{http://users.umiacs.umd.edu/~resnik/}{Philip Resnik}, \href{http://users.umiacs.umd.edu/~nhf/index.html}{Naomi Feldman}, \href{http://users.umiacs.umd.edu/~hal/}{Hal Daum\'e III} \\
+\phantom{2017--}2009 & B.A. Linguistics. University of California, Santa Cruz. \\                     
+\end{tabular}
+
+% \section*{Interests}
+
+% Computational linguistics, natural language semantics
+
+\section*{Awards}
+
+\subsection*{Grants}
+
+\begin{tabular}{rlr}
+    2023--2028 & Principal Investigator. NSF-BCS/IIS-2237175. & \$497,928 \\
+               & \href{https://www.nsf.gov/awardsearch/showAward?AWD_ID=2237175}{CAREER: Logical Form Induction}. & \\
+    2021--2024 & Principal Investigator (Lead Organization). NSF-BCS-2040831. & \$449,932 \\
+               & \href{https://www.nsf.gov/awardsearch/showAward?AWD_ID=2040831}{Computational Modeling of the Internal Structure of Events}. & \\
+\end{tabular}
+
+\begin{tabular}{rlr}
+    2018--2022 & Principal Investigator (Lead Organization). NSF-BCS-1748969. & \$407,930 \\
+               & \href{https://www.nsf.gov/awardsearch/showAward?AWD_ID=1748969}{The MegaAttitude Project: Investigating selection and polysemy} & \\
+               & \href{https://www.nsf.gov/awardsearch/showAward?AWD_ID=1748969}{at the scale of the lexicon}. & \\
+    2022--2025 & Co-Principal Investigator. NSF-BCS-2214933. & \$439,222 \\
+               & \href{https://nsf.gov/awardsearch/showAward?AWD_ID=2214933}{The typology of subordinate clauses: A study of Zulu}. & \\
+    2015--2016 & Co-Principal Investigator. NSF-BCS-DDRIG-1456013. & \$18,112 \\
+               & \href{https://www.nsf.gov/awardsearch/showAward?AWD_ID=1456013}{Learning attitude verb meanings}.
+\end{tabular}
+
+\subsection*{Contracts}
+
+\begin{tabular}{rlr}
+    2019--2022 & Co-Principal Investigator. IARPA BETTER. & \$2,868,000 \\
+               & Multilingual Decompositional Analysis and Retrieval. & \\
+    2018--2022 & Co-Principal Investigator. DARPA AIDA.  & \$3,213,569 \\
+               & Multimodal Decompositional Semantics. & \\
+    2019--2021 & Co-Principal Investigator. DARPA KAIROS. & \$4,045,546 \\
+               & Decompositional Schema Induction and Prediction. & \\
+\end{tabular}
+
+\subsection*{Fellowships} 
+ 
+\begin{tabular}{rl}
+    2015--2017 & Distinguished Postdoctoral Fellowship. \\
+               & Science of Learning Institute, Johns Hopkins University \\
+    2009--2010 & \href{https://linguistics.umd.edu/academic-programs/graduate/baggett-post-bac-fellowship}{Baggett Post-Baccalaureate Fellowship}. \\               
+               & \href{http://ling.umd.edu/}{Department of Linguistics}, University of Maryland, College Park \\
+\end{tabular}
+
+\section*{Papers {\scriptsize ***peer-reviewed \{journal, handbook\} article, **peer-reviewed conference paper, *peer-reviewed conference abstract}}
+
+\subsection*{Published}
+
+\begin{itemize} 
+
+\item[***] Grove, J. \& \textbf{A.S. White}. 2025. \href{https://doi.org/10.1007/s11050-025-09244-9}{Factivity, presupposition projection, and the role of discrete knowledge in gradient inference judgments}. \textit{Natural Language Semantics}.
+
+\item[**] Walden, W., P. Kuchmiichuk, A. Martin, C. Jin, A. Cao, C. Sun, C. Allen, \& \textbf{A.S. White}. 2025. \href{https://doi.org/10.48550/arXiv.2410.14795}{Cross-Document Event-Keyed Summarization}. In \textit{Proceedings of the 1st Joint Workshop on Large Language Models and Structure Modeling}, Vienna, Austria. Association for Computational Linguistics.
+
+\item[*] Grove, J. \& \textbf{A.S. White}. 2025. \href{https://doi.org/10.3765/elm.3.5857}{Modeling the prompt in inference judgment tasks}. \textit{Experiments in Linguistic Meaning} 3: 176--187.
+
+\item[*] Cao, A., \textbf{A.S. White}, \& D. Lassiter. 2025. \href{https://doi.org/10.3765/elm.3.5821}{Cause, Make, and Force as Graded Causatives}. \textit{Experiments in Linguistic Meaning} 3: 88--103.
+
+\item[***] Dou, J., A.J. Anderson, \textbf{A.S. White}, S.V. Norman-Haignere, \& E.C. Lalor. 2025. \href{https://doi.org/10.1371/journal.pcbi.1013006}{Dynamic modeling of EEG responses to natural speech reveals earlier processing of predictable words}. \textit{PLOS Computational Biology} 21(4): 1--28.
+
+\item[**] Gantt, W., A. Martin, P. Kuchmiichuk, \& \textbf{A.S. White}. 2024. \href{https://aclanthology.org/2024.findings-emnlp.431.pdf}{Event-Keyed Summarization}. In \textit{Findings of the Association for Computational Linguistics: EMNLP 2024}, pages 7333--7345, Miami, Florida, USA. Association for Computational Linguistics.
+
+\item[**] Vashishtha, S., A. Martin, W. Gantt, B. Van Durme, \& \textbf{A.S. White}. 2024. \href{https://aclanthology.org/2024.naacl-long.457.pdf}{FAMuS: Frames Across Multiple Sources}. In \textit{Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)}, pages 8250--8273, Mexico City, Mexico. Association for Computational Linguistics.
+
+\item[**] Gantt, W., S. Behzad, H.Y. An, Y. Chen, \textbf{A.S. White}, B. Van Durme, \& M. Yarmohammadi. 2024. \href{https://aclanthology.org/2024.eacl-long.21/}{MultiMUC: Multilingual Template Filling on MUC-4}. \textit{Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics}, pages 349--368, St. Julian's, Malta. Association for Computational Linguistics.
+
+\item[**] Chen, Y., W. Gantt, T. Chen, \textbf{A. White}, and B. Van Durme. 2023. \href{https://aclanthology.org/2023.emnlp-main.795.pdf}{A Unified View of Evaluation Metrics for Structured Prediction}. \textit{Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing}, pages 12868--12882, Singapore. Association for Computational Linguistics.
+
+\item[**] Gantt, W., R. Kriz, Y. Chen, S. Vashishtha, \& \textbf{A. White}. 2023. \href{https://aclanthology.org/2023.findings-emnlp.862.pdf}{On Event Individuation for Document-Level Information Extraction}. \textit{Findings of the Association for Computational Linguistics: EMNLP 2023}, pages 12938--12958, Singapore. Association for Computational Linguistics.
+
+\item[**] Chen, Y., W. Gantt, W. Gu, T. Chen, \textbf{A.S. White}, \& B. Van Durme. 2023. \href{https://aclanthology.org/2023.eacl-main.136.pdf}{Iterative Document-level Information Extraction via Imitation Learning}. \textit{Proceedings of the 17th Conference of the European Chapter of the Association for Computational Linguistics}, pages 1850--1866, Dubrovnik, Croatia. Association for Computational Linguistics.
+
+\item[***] \textbf{White, A.S.}, \& J. Lidz. 2022. \href{https://doi.org/10.5070/G601148}{Lexicalization in the developing parser}. \textit{Glossa Psycholinguistics} 1(1).
+
+\item[***] Gantt, W., L. Glass, \& \textbf{A.S. White}. 2022. \href{https://doi.org/10.1162/tacl_a_00445}{Decomposing and Recomposing Event Structure}. \textit{Transactions of the Association for Computational Linguistics} 10: 17--34.
+
+\item[*] Kane, B., W. Gantt, \& \textbf{A.S. White}. 2022. \href{https://doi.org/10.3765/salt.v31i0.5137}{Intensional Gaps: Relating veridicality, doxasticity, bouleticity, and neg-raising}. \textit{Semantics and Linguistic Theory} 31: 570--605.
+
+\item[***] Huang, N., \textbf{A.S. White}, C. Liao, V. Hacquard, and J. Lidz. 2022. \href{https://doi.org/10.1080/10489223.2021.1934686}{Syntactic bootstrapping attitude verbs despite impoverished morphosyntax}. \textit{Language Acquisition} 29(1): 27--53.
+
+\item[***] \textbf{White, A.S.} 2021. \href{https://doi.org/10.3765/sp.14.6}{On Believing and Hoping Whether}. \textit{Semantics and Pragmatics} 14 (6): 1--18.
+
+\item[***] Stengel-Eskin, E., S. Zhang, K. Murray, \textbf{A.S. White}, \& B. Van Durme. 2021. \href{https://doi.org/10.1162/tacl_a_00396}{Joint Universal Syntactic and Semantic Parsing}. \textit{Transactions of the Association for Computational Linguistics} 9: 756--773.
+
+\item[*] Kim, G.L. \& \textbf{A.S. White}. 2021. \href{https://doi.org/10.3765/salt.v30i0.4816}{Montague Grammar Induction}. \textit{Semantics and Linguistic Theory} 30, eds. J. Rhyne, K. Lamp, N. Dreier, and C. Kwon: 227--251. Ithaca, NY: Linguistic Society of America.
+
+\item[**] Yarmohammadi, M., S. Wu, M. Marone, H. Xu, S. Ebner, G. Qin, Y. Chen, J. Guo, C. Harman, K. Murray, \textbf{A.S. White}, M. Dredze and B. Van Durme. accepted. \href{https://aclanthology.org/2021.emnlp-main.149/}{Everything Is All It Takes: A Multipronged Strategy for Zero-Shot Cross-Lingual Information Extraction}. \textit{Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing}, 1950--1976. Online and Punta Cana, Dominican Republic. Association for Computational Linguistics.
+
+\item[**] Xia, P., G. Qin, S. Vashishtha, Y. Chen, T. Chen, C. May, C. Harman, K. Rawlins, \textbf{A.S. White}, \& Benjamin Van Durme. 2021. \href{https://www.aclweb.org/anthology/2021.eacl-demos.19/}{LOME: Large Ontology Multilingual Extraction}. \textit{Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations}. Kyiv, Ukraine: Association for Computational Linguistics.
+
+\item[**] Xu, H., S. Ebner, M. Yarmohammadi, \textbf{A.S. White}, B. Van Durme, \& K. Murray. 2021. \href{https://www.aclweb.org/anthology/2021.adaptnlp-1.22/}{Gradual Fine-Tuning for Low-Resource Domain Adaptation}. \textit{Proceedings of the Second Workshop on Domain Adaptation for NLP}. Kyiv, Ukraine: Association for Computational Linguistics.
+
+\item[***] \textbf{White, A.S.} \& K. Rawlins. 2020. \href{https://doi.org/10.5334/gjgl.1001}{Frequency, acceptability, and selection: A case study of clause-embedding}. \textit{Glossa 5}(1): 105. 1--41.
+
+\item[**] Vashishtha, S., A. Poliak, Y. Kumar Lal, B. Van Durme, \& \textbf{A.S. White}. 2020. \href{https://www.aclweb.org/anthology/2020.findings-emnlp.363/}{Temporal Reasoning in Natural Language Inference}. In \textit{Findings of the Association for Computational Linguistics: EMNLP 2020}, 4070--4078. Online: Association for Computational Linguistics.
+
+\item[**] \textbf{White, A.S.}, E. Stengel-Eskin, S. Vashishtha, V. Govindarajan, D. Reisinger, T. Vieira, K. Sakaguchi, S. Zhang, F. Ferraro, R. Rudinger, K. Rawlins, \& B. Van Durme. 2019. \href{https://www.aclweb.org/anthology/2020.lrec-1.699/}{The Universal Decompositional Semantics Dataset and Decomp Toolkit}. \textit{Proceedings of the 12th Conference on Language Resources and Evaluation (LREC 2020)}. pages 5698--5707. Marseille, 11-16 May 2020.
+
+\item[**] Stengel-Eskin, E., \textbf{A.S. White}, S. Zhang, \& B. Van Durme. 2019. \href{https://doi.org/10.18653/v1/2020.acl-main.746}{Universal Decompositional Semantic Parsing}. \textit{Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics}, pages 8427-8439. July 5--10, 2020.
+
+\item[*] Moon, E. \& \textbf{A.S. White}. 2020. \href{https://ling.auf.net/lingbuzz/005282/}{The source of nonfinite temporal interpretation}. \textit{Proceedings of the 50th Meeting of the North East Linguistic Society}, 11--24. Amherst, MA: GLSA Publications.
+
+\item[**] An, H.Y. \& \textbf{A.S. White}. 2020. \href{https://doi.org/10.7275/yts0-q989}{The lexical and grammatical sources of neg-raising inferences}. \textit{Proceedings of the Society for Computation in Linguistics} 3:23, pages 220--233. New Orleans, Louisiana, January 2-5, 2020.
+
+\item[**] Chen, Y., T. Chen, S. Ebner, \textbf{A.S. White}, and B. Van Durme. 2020. \href{https://www.aclweb.org/anthology/2020.spnlp-1.9/}{Reading the Manual: Event Extraction as Definition Comprehension}. In \textit{Proceedings of the EMNLP 2020 Workshop on Structured Prediction for NLP}, 74--83. Online: Association for Computational Linguistics.
+
+\item[***] \textbf{White, A.S.} 2019. \href{https://benjamins.com/online/hop/articles/lex4}{Lexically triggered veridicality inferences}. In \textit{Handbook of Pragmatics}, eds. J. \"Ostman \& J. Verschueren. John Benjamins Publishing Company.
+
+\item[**] Vashishtha, S., B. Van Durme, \& \textbf{A.S. White}. 2019. \href{http://dx.doi.org/10.18653/v1/P19-1280}{Fine-Grained Temporal Relation Extraction}. In \textit{Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics (ACL 2019)}, pages 2906--2919. Florence, Italy, July 29-31, 2019.
+
+\item[***] Govindarajan, V.S., B. Van Durme, \& \textbf{A.S. White}. 2019. \href{https://doi.org/10.1162/tacl_a_00285}{Decomposing Generalization: Models of Generic, Habitual, and Episodic Statements}. \textit{Transactions of the Association for Computational Linguistics} 7: 501--517.
+
+\item[**] Yan, S. \& \textbf{A.S. White}. 2019. \href{https://doi.org/10.18653/v1/W19-2910}{A Framework for Decoding Event-Related Potentials from Text}. In \textit{Proceedings of the 9th Workshop on Cognitive Modeling and Computational Linguistics (CMCL 2019)}, pages 86--92, Minneapolis, USA, June 7, 2019.
+
+\item[**] \textbf{White, A. S.}, R. Rudinger, K. Rawlins, \& B. Van Durme. 2018. \href{https://doi.org/10.18653/v1/D18-1501}{Lexicosyntactic Inference in Neural Models}. \textit{Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing}, pages 4717--4724. Brussels, Belgium, October 31-November 4, 2018.
+
+\item[**] Poliak, A., A. Haldar, R. Rudinger, J.E. Hu, E. Pavlick, \textbf{A. S. White}, \& B. Van Durme. 2018. \href{https://doi.org/10.18653/v1/D18-1007}{Collecting Diverse Natural Language Inference Problems for Sentence Representation Evaluation}. \textit{Proceedings of 2018 Conference on Empirical Methods in Natural Language Processing}, pages 67--81. Brussels, Belgium, October 31-November 4, 2018.
+
+\item[*] \textbf{White, A. S.} \& K. Rawlins. 2018. \href{http://aaronstevenwhite.io/papers/white_role_2018.pdf}{The role of veridicality and factivity in clause selection}. In \textit{Proceedings of the 48th Meeting of the North East Linguistic Society}. 221--234. Amherst, MA: GLSA Publications.
+
+\item[*] \textbf{White, A. S.} \& K. Rawlins. 2018. \href{http://aaronstevenwhite.io/papers/white_question_2017.pdf}{Question agnosticism and change of state}. In the \textit{Proceedings of Sinn und Bedeutung 21}, eds. R. Truswell, C. Cummins, C. Heycock, B. Rabern, and H. Rohde, 1325--1342. Semantics Archive.
+
+\item[***] {\bf White, A. S.}, V. Hacquard, \& J. Lidz. 2018. \href{http://aaronstevenwhite.io/papers/white_semantic_2017_cogsci.pdf}{Semantic information and the syntax of propositional attitude verbs}. {\it Cognitive Science 42}(2), 416-456.
+
+\item[***] {\bf White, A. S.}, V. Hacquard, \& J. Lidz. 2017. \href{http://aaronstevenwhite.io/papers/white_labeling_2017.pdf}{The labeling problem in syntactic bootstrapping: Main clause syntax in the acquisition of propositional attitude verbs}. In {\it Semantics in Acquisition}, eds. K. Syrett and S. Arunachalam. Trends in Language Acquisition Research (TiLAR), 197--222. Amsterdam: John Benjamins Publishing Company.
+
+\item[***] Lidz, J., {\bf A. S. White} \& R. Baier. 2017. \href{https://doi.org/10.1016/j.cogpsych.2017.06.002}{The role of incremental parsing in syntactically conditioned word learning}. \textit{Cognitive Psychology} 97, 62-78.
+
+\item[**] \textbf{White, A. S.}, K. Rawlins, \& B. Van Durme. 2017. \href{http://aclweb.org/anthology/E/E17/E17-2015/}{The Semantic Proto-Role Linking Model}. \textit{Proceedings of 15th Conference of the European Chapter of the Association for Computational Linguistics}, pages 92--98, Valencia, Spain, April 3-7, 2017.
+
+\item[*] \textbf{White, A. S.} \& K. Rawlins. 2016. \href{https://doi.org/10.3765/salt.v26i0.3819}{A computational model of S-selection}. In \textit{Semantics and Linguistic Theory} 26, eds. M. Moroney, C-R. Little, J. Collard, and D. Burgdorf, 641--663. Ithaca, NY: CLC Publications.
+
+\item[**] \textbf{A. S. White},  D. Reisinger, K. Sakaguchi, T. Vieira, S. Zhang, R. Rudinger, K. Rawlins, \& B. Van Durme. 2016. \href{https://doi.org/10.18653/v1/D16-1177}{Universal decompositional semantics on universal dependencies}. In \textit{Proceedings of the 2016 Conference on Empirical Methods in Natural Language Processing}, pages 1713--1723, Austin, Texas, November 1-5, 2016.
+
+\item[*] Fetters, M. \& \textbf{A. S. White} 2016. \href{http://www.lingref.com/cpp/wccfl/34/paper3313.pdf}{Pseudogapping does not involve heavy shift}. In \textit{Proceedings of the the 34$^{th}$ West Coast Conference on Formal Linguistics}, ed. A. Kaplan et al., 205-213. Somerville, MA: Cascadilla Proceedings Project.
+
+\item[*] Altshuler, D., V. Hacquard, T. Roberts, \& {\bf A. S. White} 2015. \href{https://doi.org/10.3765/salt.v25i0.3048}{On double access, cessation and parentheticality}. In {\it Semantics and Linguistic Theory} 25, eds. S. D'Antonio, C. Little, M. Moroney,and M. Wiegand, 18--37. Ithaca, NY: CLC Publications.
+
+\item[*] {\bf White, A. S.} 2014. \href{http://aaronstevenwhite.io/papers/white_factive-implicatives_2014.pdf}{Factive-implicatives and modalized complements}. In {\it Proceedings of the 44$^{th}$ Meeting of the North East Linguistic Society}, eds. J. Iyer, L. Kusmer, 267--278. Amherst, MA: GLSA Publications.
+
+\item[*] {\bf White, A. S.} \& Grano, T. 2014. \href{http://semanticsarchive.net/sub2013/SeparateArticles/White&Grano.pdf}{An experimental investigation of partial control}. In {\it Proceedings of Sinn und Bedeutung 18}, eds. U. Etxeberria, A. Falaus, A. Irurtzun, B. Leferman, 469--486. Semantics Archive.
+
+\item[*] {\bf White, A. S.}, Dudley, R., V. Hacquard, \& Lidz, J. 2014. \href{http://aaronstevenwhite.io/papers/white_discovering_2014.pdf}{Discovering classes of attitude verbs using subcategorization frame distributions}. In {\it Proceedings of the 43$^{rd}$ Meeting of the North East Linguistic Society}, eds. H-L. Huang, E. Poole, A. Rysling, 249--260. Amherst, MA: GLSA Publications.
+
+% \item Bonilla, C., Tare, M. \& {\bf White, A.} 2013. Homework and language learning at DLIFLC: An analysis of Dari, French, and Pashto learners. \textit{Center for the Advanced Study of Language Technical Report}.
+
+% \item Bonilla, C., Tare, M., {\bf White, A.}, Mullan, B. \& Hughes, M. 2013. Analysis of self-study practices in language learning: Relationships among time spent, preferred activities, and outcomes. \textit{Center for the Advanced Study of Language Technical Report}.
+
+\end{itemize}
+
+% \subsection*{Submitted}
+
+% \begin{itemize}
+
+
+% \end{itemize}
+
+\subsection*{Unpublished}
+
+\begin{itemize}
+    \item Grove, J. \& \textbf{A.S. White}. 2024. \href{https://lingbuzz.net/lingbuzz/008478/}{Probabilistic Dynamic Semantics}.
+    
+    \item Gantt, W. \& \textbf{A.S. White}. 2024. \href{https://doi.org/10.48550/arXiv.2404.08579}{Small Models Are (Still) Effective Cross-Domain Argument Extractors}.
+
+    \item Cao, A., F. Holt, J. Chan, S. Richter, L. Glass, \& \textbf{A.S. White}. 2024. \href{https://ling.auf.net/lingbuzz/008208/}{Generating event descriptions under syntactic and semantic constraints}.
+    
+    \item Barham, S., O. Weller, M. Yuan, K. Murray, M. Yarmohammadi, Z. Jiang, S. Vashishtha, A. Martin, A. Liu, \textbf{A.S. White}, J. Boyd-Graber, \& B. Van Durme. 2023. \href{https://doi.org/10.48550/arXiv.2307.07049}{MegaWika: Millions of reports and their sources across 50 diverse languages}.
+
+    \item Yan, S. \& \textbf{A.S. White}. 2019. \href{https://psyarxiv.com/mwpf5/}{Understanding Event Related Potentials during Reading using Pre-Compiled Abstractive Decoders}.
+
+    \item  \textbf{White, A. S.}, V. Hacquard, P. Resnik, \& J. Lidz. 2016. \href{http://aaronstevenwhite.io/papers/white_contextual_2016.pdf}{The contextual modulation of semantic information}.
+
+    \item  \textbf{White, A. S.} 2016. \href{http://aaronstevenwhite.io/papers/white_interaction_2016.pdf}{The interaction of implicativity with the form and scope of negation}.
+
+    \item \textbf{White, A. S.}, D. Reisinger, R. Rudinger, K. Rawlins, \& B. Van Durme. 2016. \href{http://aaronstevenwhite.io/papers/white_computational_2016.pdf}{Computational linking theory}.
+\end{itemize}
+
+\section*{Presentations   {\footnotesize **talk, *poster}}
+
+%\subsection*{Upcoming conference presentations}
+
+% \begin{itemize}
+
+
+% \end{itemize}
+
+%\subsection*{Past conference presentations}
+
+\subsection*{Conference Presentations}
+
+\begin{itemize}
+
+\item[*] Grove, J. and \textbf{A.S. White}. 2026. Arrows for conventional implicature. Poster to be presented at the 36th Semantics and Linguistic Theory (SALT 36), July 29--31, 2026.
+
+\item[*] \textbf{White, A.S.} 2026. Aspectual similarity predicts sense similarity. Poster to be presented at the fourth Experiments in Linguistic Meaning conference (ELM 4), June 10--12, 2026.
+
+\item[*] \textbf{White, A.S.} 2026. The context-sensitivity of subordinate clause selection. Poster to be presented at the fourth Experiments in Linguistic Meaning conference (ELM 4), June 10--12, 2026.
+
+\item[**] \textbf{White, A.S.} 2026. \href{https://fovea.video/}{FOVEA: Flexible Ontology Visual Event Analyzer}. Demo to be presented at the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), June 5--7, 2026.
+
+\item[**] Grove, J. and \textbf{A.S. White}. 2024. Modeling the prompt in inference judgment tasks. Talk given at the third Experiments in Linguistic Meaning conference (ELM 3), June 13, 2024.
+
+\item[*] Cao, A., A.S. White, and D. Lassiter. 2024. Graded Causatives. Poster presented at the third Experiments in Linguistic Meaning conference (ELM 3), June 13, 2024.
+
+\item[**] Chen, Y., W. Gantt, W. Gu, T. Chen, \textbf{A.S. White}, \& B. Van Durme. 2023. \href{https://aclanthology.org/2023.eacl-main.136.mp4}{Iterative Document-level Information Extraction via Imitation Learning}. Talk given at 17th Conference of the European Chapter of the Association for Computational Linguistics, Dubrovnik, Croatia, May 2--6, 2023.
+
+\item[*] Gantt, W., L. Glass, \& \textbf{A.S. White}. 2022. Decomposing and Recomposing Event Structure. Poster presented at the 60th Annual Meeting of the Association for Computational Linguistics (ACL 2022), Dublin, Ireland, May 22--27, 2022.
+
+\item[*] Kane, B., W. Gantt, \& \textbf{A.S. White}. 2021. Intensional Gaps: Relating doxasticity, bouleticity, veridicality, factivity, and neg-raising. Poster presented at Semantics and Linguistic Theory 31 (SALT 31), Brown University, May 7-9, 2021.
+
+\item[**] Xia, P., G. Qin, S. Vashishtha, Y. Chen, T. Chen, C. May, C. Harman, K. Rawlins, \textbf{A.S. White}, and B. Van Durme. 2021. LOME: Large Ontology Multilingual Extraction. System demonstration presented at the 16th Conference of the European Chapter of the Association for Computational Linguistics. Kyiv, Ukraine, April 19-23, 2021.
+
+\item[*] Xu, H., S. Ebner, M. Yarmohammadi, A.S. White, B. Van Durme, and K. Murray. 2021. Gradual Fine-Tuning for Low-Resource Domain Adaptation. Poster presented at the Second Workshop on Domain Adaptation for NLP. Kyiv, Ukraine, April 20, 2021.
+
+\item[**] Gantt, W., B. Kane,\& \textbf{A.S. White}. 2020. Natural Language Inference with Mixed Effects. Talk given at the Ninth Joint Conference on Lexical and Computational Semantics (*SEM 2020), Online, December 12-13, 2020.
+
+\item[**] Kim, G. \& \textbf{A.S. White}. 2020. \href{http://aaronstevenwhite.io/presentations/slides/kim_salt30_slides.pdf}{Montague Grammar Induction}. Talk given at Semantics and Linguistics Theory 30, Cornell University, August 17-20, 2020.
+
+\item[**] Stengel-Eskin, E., A.S. White, S. Zhang, \& B. Van Durme. 2020. Transductive Parsing for Universal Decompositional Semantics. Talk given at the 58th Annual Meeting of the Association for Computational Linguistics (ACL 2020), Seattle, WA, July 5-10, 2020.
+
+\item[**] Govindarajan, V.S., B. Van Durme, \& \textbf{A.S. White}. 2020. \href{http://aaronstevenwhite.io/presentations/slides/govindarajan_acl2020_slides.pdf}{Decomposing Generalization: Models of Generic, Habitual, and Episodic Statements}. Talk given at the 58th Annual Meeting of the Association for Computational Linguistics (ACL 2020), Seattle, WA, July 5-10, 2020.
+
+\item[*] An, H.Y. \& \textbf{A.S. White}. 2020. \href{http://aaronstevenwhite.io/presentations/posters/an_scil2020_poster.pdf}{The lexical and grammatical sources of neg-raising inferences}. Poster presented at the Annual Meeting of Society for Computation in Linguistics, New Orleans, LA, January 2-5, 2020.
+
+\item[**] Moon, E. \& \textbf{A.S. White}. 2019. \href{http://aaronstevenwhite.io/presentations/slides/moon_nels50_slides.pdf}{The source of nonfinite temporal interpretation}. Talk given at the 50th Annual Meeting of the Northeast Linguistic Society (NELS 50), Massachusetts Institute of Technology, October 24-27, 2019.
+
+\item[**] Vashishtha, S., B. Van Durme, \& \textbf{A.S. White}. 2019. \href{http://aaronstevenwhite.io/presentations/slides/vashishtha_acl2019_slides.pdf}{Fine-Grained Temporal Relation Extraction}. Talk given at the 57th Annual Meeting of the Association for Computational Linguistics (ACL 2019), Florence, Italy, July 29-31, 2019.
+
+\item[*] Yan, S. \& \textbf{A.S. White}. 2019. \href{http://aaronstevenwhite.io/presentations/posters/yan_cmcl2019_poster.pdf}{A Framework for Decoding Event-Related Potentials from Text}. Poster presented at the 9th Workshop on Cognitive Modeling and Computational Linguistics (CMCL 2019), Minneapolis, MN, June 7, 2019.
+
+\item[**] \textbf{White, A. S.}, R. Rudinger, K. Rawlins, \& B. Van Durme. 2018. \href{http://aaronstevenwhite.io/presentations/slides/white_emnlp2018_lexicosyntactic_slides.pdf}{Lexicosyntactic Inference in Neural Models}. Talk given at the 2018 Conference on Empirical Methods in Natural Language Processing, Brussels, Belgium, October 31-November 4, 2018.
+
+\item[**] Poliak, A., A. Haldar, R. Rudinger, J.E. Hu, E. Pavlick, \textbf{A. S. White}, \& B. Van Durme. 2018. Collecting Diverse Natural Language Inference Problems for Sentence Representation Evaluation. Talk given at the 2018 Conference on Empirical Methods in Natural Language Processing, Brussels, Belgium, October 31-November 4, 2018.
+
+\item[**] \textbf{White, A. S.} \& K. Rawlins. 2018. \href{http://aaronstevenwhite.io/presentations/slides/white_nels49_slides.pdf}{The typology of veridicality inferences}. Talk given at the 49th annual meeting of the North East Linguistic Society, Cornell University, October 5-7, 2018.
+
+\item[**] Rudinger, R., \textbf{A. S. White}, \& B. Van Durme. 2018. \href{http://aaronstevenwhite.io/presentations/slides/rudinger_naacl2018_slides.pdf}{Neural Models of Factuality}. Presented at the 2018 Conference of the North American Chapter of the Association for Computational Linguistics, New Orleans, LA, June 1-6, 2018.
+
+\item[**] \textbf{White, A. S.} \& K. Rawlins. 2017. \href{http://aaronstevenwhite.io/presentations/slides/white_nels48_slides.pdf}{The role of veridicality and factivity in clause selection}. Presented at the 48$^{th}$ annual meeting of the North East Linguistic Society. University of Iceland. October 27-29, 2017.
+
+\item[*] Hirzel, M., \textbf{A. S. White}, \& J. Lidz. 2017. Biased distributions in dialogs do not shape verb learning. Presented at the 42$^{nd}$ Boston University Conference on Language Development. Boston University. November 3-5, 2017.
+
+\item[**] \textbf{White, A. S.}, P. Rastogi, K. Duh, \& B. Van Durme. 2017. \href{http://aaronstevenwhite.io/presentations/slides/white_ijcnlp17_slides.pdf}{Inference is Everything: Recasting Semantic Resources into a Unified Evaluation Framework}. Presented at the 8$^{th}$ International Joint Conference on Natural Language Processing. Taipei, Taiwan, November 27-December 1, 2017.
+
+\item[**] \textbf{White, A. S.}, K. Rawlins, \& B. Van Durme. 2017. \href{https://docs.google.com/presentation/d/1lcl-sSI9FFFbSXT9ajoRyFZXbFW-nucFs8Ahe9p5atM/edit?usp=sharing}{The Semantic Proto-Role Linking Model}. Presented at the 15th Conference of the European Chapter of the Association for Computational Linguistics. Valencia, Spain. April 3-7, 2017.
+
+\item[**] \textbf{White, A. S.} \& K. Rawlins. 2017. \href{https://docs.google.com/presentation/d/1h--TW-ITRYdW311gqM_RV5rLFTTIfxU4HOYucVWFNA0/edit?usp=sharing}{Entropy predicts uncertainty in subcategorization frame distributions}. Presented at the 39th Annual Conference of the German Linguistic Society, AG1: Information-theory based modeling of linguistic variation in context, Saarland University. March 8-10, 2017.
+
+\item[*] \textbf{White, A. S.}, D. Reisinger, K. Sakaguchi, T. Vieira, S. Zhang, R. Rudinger, K. Rawlins, \& B. Van Durme. 2016. Universal decompositional semantics on universal dependencies. Presented at Empirical Methods in Natural Language Processing 2016, Austin, TX. November 1-5, 2016.
+
+\item[**] \textbf{White, A. S.} \& K. Rawlins. 2016. \href{http://aaronstevenwhite.io/presentations/slides/white_sub21_slides.pdf}{Question agnosticism and change of state}. Presented at Sinn und Bedeutung 21, University of Edinburgh. September 4-6, 2016.
+
+\item[**] \textbf{White, A. S.} \& K. Rawlins. 2016. \href{http://aaronstevenwhite.io/presentations/slides/white_salt_2016_slides.pdf}{A computational model of S-selection}. Presented at Semantics and Linguistic Theory 26, University of Texas, Austin. May 12-15, 2016.
+
+\item[**] Fetters, M. \& \textbf{A. S. White} 2016. \href{https://docs.google.com/presentation/d/1A5va6y6fsG12U96G_NsW2BtWfgx221DU7ku0uZyQao4/edit?usp=sharing}{Pseudogapping does not involve heavy shift}. Presented at the 34$^{th}$ West Coast Conference on Formal Linguistics, University of Utah. April 29-May 1, 2016.
+
+\item[*] \textbf{White, A. S.} \& J. Sprouse. 2016. \href{http://aaronstevenwhite.io/presentations/posters/white_sprouse_wccfl34_poster.pdf}{The trace of categorical structure in gradient judgments}. Presented at the 34$^{th}$ West Coast Conference on Formal Linguistics, University of Utah. April 29-May 1, 2016.
+
+\item[*] \textbf{White, A. S.}, V. Hacquard, P. Resnik, \& J. Lidz. 2016. \href{http://aaronstevenwhite.io/presentations/posters/white_cuny2016_poster.pdf}{Subcategorization frame entropy in online verb-learning}. Presented at the 29$^{th}$ CUNY Conference on Human Sentence Processing, University of Florida. March 3-5, 2016.
+
+\item[**] Altshuler, D., V. Hacquard, T. Roberts \& {\bf White, A. S.} 2015. \href{https://docs.google.com/presentation/d/1wPUTIcIbYk2SSOEMz6CsLcyS31-4hs62t7QyPvHt28k/edit?usp=sharing}{On double access, cessation and parentheticality}. Presented at Semantics and Linguistic Theory 25, Stanford University. May 15-17, 2015.  
+
+\item[**] {\bf White, A. S.} 2015. \href{https://docs.google.com/presentation/d/1qAopUSp6G2IdMyUrvZKoRfcQ25N5--6nSd53Z4SymL0/edit?usp=sharing}{Soft implicative entailments}. Presented at the 89$^{th}$ Annual Meeting of the Linguistic Society of America, Portland, OR. January 8-11, 2015.
+
+\item[*] {\bf White, A. S.} 2014. \href{http://aaronstevenwhite.io/presentations/posters/white_iascl2014_poster.pdf}{Contextually modulated syntactic variability in child-directed speech}. Presented at the 13$^{th}$ International Congress for the Study of Child Language, Amsterdam, The Netherlands. July 14-18, 2014.
+
+\item[**] {\bf White, A. S.}, J. Lidz \& V. Hacquard 2014. Syntactic sources of semantics and pragmatics. Presented at the 13$^{th}$ International Congress for the Study of Child Language, Amsterdam, The Netherlands. July 14-18, 2014.
+
+\item[*] {\bf White, A. S.} 2013.  \href{http://aaronstevenwhite.io/presentations/posters/white_nels44_poster.pdf}{Factive-implicatives and modalized complements}. Presented at the 44$^{th}$ annual meeting of the North East Linguistic Society, University of Connecticut. October 18-20, 2013.
+
+\item[*] {\bf White, A. S.} \& T. Grano 2013. An experimental investigation of partial control. Presented at Sinn und Bedeutung 18, University of the Basque Country. September 11-13, 2013.
+
+\item[**] Lidz, J., \& {\bf A. S. White} 2013. Predictive parsing and the acquisition of thematic structure. Presented at the SRCD Biennial Meeting, Seattle, WA. April 18-20, 2013.
+
+\item[*] {\bf White, A. S.}, R. Dudley, V. Hacquard, \& J. Lidz (2012). Discovering classes of attitude verbs using subcategorization frame distributions. Presented at the 43$^{rd}$ annual meeting of the North East Linguistic Society, CUNY. October 19-21, 2012.
+
+\item[**] {\bf White, A. S.}, R. Baier \& J. Lidz (2011). Prediction and subcategorization frame frequency in the developing parser. Presented at the 24$^{th}$ CUNY Conference on Human Sentence Processing, Stanford University. March 24-26, 2011.
+
+\item[*] {\bf White, A. S.}, R. Baier \& J. Lidz (2010). When knowledge causes failure: Effects of subcategorization frequency in novel word learning. Presented at the 35$^{th}$ Boston University Conference on Language Development, Boston University. November 5-7, 2010.
+
+\end{itemize}
+
+\subsection*{Invited Talks}
+
+\begin{itemize}
+
+\item \textbf{White, A.S.} 2026. \href{https://chive.pub/}{Chive: Decentralized eprints on ATProto}. Talk given at ATScience 2026, March 27, 2026.
+
+\item \textbf{White, A.S.} 2026. Characterizing uncertainty in lexically triggered inferences. Talk given at the University of Pennsylvania, January 30, 2026.
+
+\item \textbf{White, A.S.} 2025. FOVEA: Flexible Ontology Visual Event Analyzer. Talk given at the Johns Hopkins University Human Language Technology Center of Excellence, November 6, 2025.
+
+\item \textbf{White, A.S.} 2025. Characterizing uncertainty in lexically triggered inferences. Talk given at Oxford University, October 13, 2025.
+
+\item \textbf{White, A.S.} 2025. Understanding complex situation descriptions. Talk given at NAtural LOgic meets MAchine learning (NALOMA), August 5, 2025.
+
+\item \textbf{White, A.S.} 2025. Inducing lexical semantic generalizations. Talk given at the University of Maryland, College Park, May 16, 2025.
+
+\item \textbf{White, A.S.} 2024. Characterizing uncertainty in lexically triggered inferences. Talk given at Rochester Institute of Technology, December 6, 2024.
+
+\item \textbf{White, A.S.} 2024. Characterizing uncertainty in lexically triggered inferences. Talk given at the University of California, Los Angeles, November 20, 2024.
+
+\item \textbf{White, A.S.} 2024. Probabilistic Dynamic Semantics. Talk given at the University of California, San Diego, November 19, 2024.
+
+\item \textbf{White, A.S.} 2024. Characterizing uncertainty in lexically triggered inferences. Talk given at the University of California, San Diego, November 18, 2024.
+
+\item \textbf{White, A.S.} 2024. Identifying lexical semantic categories from noisy inference judgments. Talk given at the University of Edinburgh, October 8, 2024.
+
+\item \textbf{White, A.S.} 2024. Distinguishing metalinguistic and occasional uncertainty. Talk given at the University of Edinburgh, September 26, 2024.
+
+\item \textbf{White, A.S.} 2024. Ontological scaffolding for ontology-free representations of complex situations. Talk given at the GdR LIFT ILFC Seminar, April 10, 2024.
+
+\item \textbf{White, A.S.} 2024. Identifying lexical semantic categories from noisy inference judgments. Talk given at the University of Chicago, February 23, 2024.
+
+\item \textbf{White, A.S.} 2024. Distinguishing metalinguistic and contextual uncertainty. Talk given at the University of Chicago, February 22, 2024.
+
+\item \textbf{White, A.S.} 2024. Frames Across Multiple Sources. Talk given at the Johns Hopkins University Human Language Technology Center of Excellence, January 25, 2024.
+
+\item \textbf{White, A.S.} 2023. Representing complex situations. Talk given at the University of Texas, Austin, November 10, 2023.
+
+\item \textbf{White, A.S.} 2023. The role of discreteness in gradient inference judgments: A case study of lexically triggered inferences. Talk given at Leipzig University, May 31, 2023.
+
+\item \textbf{White, A.S.} 2022. Semantic Category Induction. Talk given at Rutgers University, November 11, 2022.
+
+\item \textbf{White, A.S.} 2022. Montague Grammar Induction. Talk given at the second Experiments in Linguistic Meaning conference (ELM2), May 18, 2022.
+
+\item \textbf{White, A.S.} 2022. Semantic Category Induction. Talk given at the University of Toronto, March 16, 2022.
+
+\item \textbf{White, A.S.} 2021. A broad-coverage semantic classification of the clause-embedding lexicon. Talk given at the MECORE Workshop, University of Edinburgh, October 22, 2021.
+
+\item \textbf{White, A.S.} 2019. Universal Decompositional Semantics. Talk given at the Center for Language and Speech Processing, Johns Hopkins University, December 6, 2019.
+
+\item Rawlins, K. \& \textbf{A.S. White.} 2019. Veridicality, factivity, and embedded clauses at the scale of the lexicon. Talk given at the Workshop on Clausal Complements and Sentence-Embedding Predicates, NYU, November 1, 2019.
+
+\item {\bf White, A. S.} 2018.  Distribution, Inference, and Event Structure.  Talk given at Stanford University. October 12, 2018.
+
+\item {\bf White, A. S.} 2017.  Computational approaches to selection and complementation.  Talk given at {\it Selectionfest 2017}. Humboldt University of Berlin and ZAS Berlin. Berlin, Germany. November 10-11, 2017.
+
+\item {\bf White, A. S.} 2017. Factoring word knowledge. Talk given at the Goergen Institute for Data Science Seminar Series, University of Rochester. March 2, 2017.
+
+\item {\bf White, A. S.} 2015. Learner as lexical semanticist. Distinguished Alumnus Address given at the Linguistics Undergraduate Research Conference, University of California, Santa Cruz. May 29, 2015.
+
+\end{itemize}
+
+\section*{Resources}
+
+\subsection*{Software}
+
+\begin{itemize}
+\item \href{https://github.com/panproto/panproto}{panproto}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} A universal schema migration engine built on Generalized Algebraic Theories with automatic lens generation and bidirectional data transformation across 77 schema languages.
+\end{itemize}
+
+\item \href{https://github.com/panproto/protolab}{protolab}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} A visual editor for bidirectional data transformations built on panproto. Draws schema migrations as patch circuits, with nodes as lens components and wires as typed bidirectional signals.
+\end{itemize}
+
+\item \href{https://github.com/idiolect-dev/idiolect}{idiolect}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Mutual intelligibility for schema idiolects. A federated substrate for sharing schemas, lenses, and conventions across communities on atproto.
+\end{itemize}
+
+\item \href{https://github.com/idiolect-dev/fieldwork}{fieldwork}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} A workshop for community schema curation on atproto, built on idiolect. Composes dialects, vocabularies, communities, recommendations, and deliberations against the \texttt{dev.idiolect} lexicon family.
+\end{itemize}
+
+\item \href{https://github.com/layers-pub/layers}{layers}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Composable ATProto Lexicon schemas for representing, sharing, and interlinking linguistic annotation data across text, audio, video, and image modalities.
+\end{itemize}
+
+\item \href{https://github.com/chive-pub/chive}{chive}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Decentralized eprints on ATProto.
+\end{itemize}
+
+\item \href{https://github.com/connotate/connotate}{connotate}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} A flexible framework for text annotation built on a hardened data model.
+\end{itemize}
+
+\item \href{https://github.com/parafovea/fovea}{fovea}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Web-based tool for developing annotation ontologies for video data with automated video analysis, object detection, and intelligent ontology suggestions.
+\end{itemize}
+
+\item \href{https://github.com/FACTSlab/quivers}{quivers}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} A functional probabilistic programming language for PyTorch, with surface syntax familiar from Pyro, NumPyro, Stan, and PyMC.
+\end{itemize}
+
+\item \href{https://github.com/FACTSlab/bead}{bead}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} A Python framework for constructing, deploying, and analyzing large-scale linguistic judgment experiments with active learning.
+\end{itemize}
+
+\item \href{https://github.com/FACTSlab/glazing}{glazing}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Unified data models and interfaces for syntactic and semantic frame ontologies.
+\end{itemize}
+
+\item \href{https://github.com/slopit/slopit}{slopit}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Tools for detecting the use of AI assistance in crowd-sourced data collection.
+\end{itemize}
+
+\item \href{https://github.com/aaronstevenwhite/arcweight}{arcweight}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} A high-performance Rust library for weighted finite-state transducers with comprehensive semiring support.
+\end{itemize}
+
+\item \href{https://github.com/aaronstevenwhite/spectrans}{spectrans}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Modular spectral transformer implementations in PyTorch with Fourier, wavelet, and other frequency-domain operations for efficient sequence modeling.
+\end{itemize}
+
+\item \href{https://github.com/probabilistic-dynamic-semantics/pds}{pds}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Develop probabilistic semantic grammar fragments and convert them to Stan code.
+\end{itemize}
+
+\item \href{https://github.com/decompositional-semantics-initiative/decomp}{decomp}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} A toolkit for working with the \href{http://decomp.io/}{Universal Decompositional Semantics (UDS)} dataset, a collection of directed acyclic semantic graphs with real-valued node and edge attributes pointing into Universal Dependencies syntactic dependency trees (\href{https://www.aclweb.org/anthology/2020.lrec-1.699.pdf}{White et al. 2020}).
+\end{itemize}
+
+\end{itemize}
+
+\subsection*{Data}
+
+\begin{itemize}
+\item \href{https://github.com/wgantt/SEAMuS}{SEAMuS}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} A dataset for cross-document event-keyed summarization built on top of FAMuS (\href{https://doi.org/10.48550/arXiv.2410.14795}{Walden et al. 2024}).
+\end{itemize}
+
+\item \href{https://github.com/FACTSlab/FAMuS}{FAMuS}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} A dataset for cross-document event extraction built on top of the English portions of MegaWika (\href{https://doi.org/10.18653/v1/2024.naacl-long.457}{Vashishtha et al. 2024}).
+\end{itemize}
+
+\item \href{https://huggingface.co/datasets/hltcoe/megawika}{MegaWika}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Multi- and crosslingual text dataset containing 30 million Wikipedia passages with their scraped and cleaned web citations (\href{https://arxiv.org/abs/2307.07049}{Barham et al. 2023}).
+\end{itemize}
+
+\item \href{http://megaattitude.io/projects/mega-acceptability/}{MegaAcceptability}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Extremely large-scale acceptability judgment study ($>$5,000 participants) investigating the syntactic distribution of clause-embedding verbs (\href{http://aaronstevenwhite.io/papers/white_computational_2016_salt.pdf}{White \& Rawlins 2016}, \href{https://scholarworks.umass.edu/cgi/viewcontent.cgi?article=1138&context=scil}{An \& White 2020}). Part of the \href{http://megaattitude.io}{MegaAttitude Project}.
+\end{itemize}
+
+\item \href{http://megaattitude.io/projects/mega-veridicality/}{MegaVeridicality}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Extremely large-scale veridicality judgment study investigating veridicality inferences triggered by clause-embedding verbs (\href{http://aaronstevenwhite.io/papers/white_role_2018.pdf}{White \& Rawlins 2018}, \href{http://aclweb.org/anthology/D18-1501}{White et al. 2018}). Part of the \href{http://megaattitude.io}{MegaAttitude Project}.
+\end{itemize}
+
+\item \href{http://megaattitude.io/projects/mega-negraising/}{MegaNegRaising}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Extremely large-scale inference likelihood judgment study investigating neg(ation)-raising inferences triggered by clause-embedding verbs (\href{https://doi.org/10.7275/yts0-q989}{An \& White 2020}). Part of the \href{http://megaattitude.io}{MegaAttitude Project}.
+\end{itemize}
+
+\item \href{http://megaattitude.io/projects/mega-orientation/}{MegaOrientation}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Extremely large-scale acceptability judgment study of temporal interpretation in clause-embedding verbs (\href{https://ling.auf.net/lingbuzz/005282/current.pdf}{Moon \& White 2020}). Part of the \href{http://megaattitude.io}{MegaAttitude Project}.
+\end{itemize}
+
+\item \href{http://megaattitude.io/projects/mega-intensionality/}{MegaIntensionality}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Extremely large-scale acceptability judgment study of belief and desire inferences in clause-embedding verbs (\href{https://doi.org/10.3765/salt.v31i0.5137}{Kane et al. 2022}). Part of the \href{http://megaattitude.io}{MegaAttitude Project}.
+\end{itemize}
+
+\item \href{http://decomp.io/projects/semantic-proto-roles/}{Universal Decompositional Semantics Semantic Proto-Roles}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Large-scale corpus annotation of predicate arguments for Dowty's proto-role entailments atop the English Universal Dependencies corpus v1.2 (\href{http://aaronstevenwhite.io/papers/white_universal_2016.pdf}{White et al. 2016}). Part of the \href{http://decomp.io}{Decompositional Semantics Initiative}.
+\end{itemize}
+
+\item \href{http://decomp.io/projects/factuality/}{Universal Decompositional Semantics Factuality}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Large-scale corpus annotation of event realis atop the English Universal Dependencies corpus v1.2 (\href{https://www.aclweb.org/anthology/D16-1177.pdf}{White et al. 2016}, \href{https://www.aclweb.org/anthology/N18-1067.pdf}{Rudinger et al. 2018}). Part of the \href{http://decomp.io}{Decompositional Semantics Initiative}.
+\end{itemize}
+
+\item \href{http://decomp.io/projects/genericity/}{Universal Decompositional Semantics Genericity}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Large-scale corpus annotation of event realis atop the English Universal Dependencies corpus v1.2 (\href{https://www.aclweb.org/anthology/Q19-1035.pdf}{Govindarajan et al. 2019}). Part of the \href{http://decomp.io}{Decompositional Semantics Initiative}.
+\end{itemize}
+
+\item \href{http://decomp.io/projects/time/}{Universal Decompositional Semantics Time}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Large-scale corpus annotation of temporal relations atop the English Universal Dependencies corpus v1.2 (\href{https://www.aclweb.org/anthology/P19-1280.pdf}{Vashishtha et al. 2019}). Part of the \href{http://decomp.io}{Decompositional Semantics Initiative}.
+\end{itemize}
+
+\item \href{http://decomp.io/projects/event-structure/}{Universal Decompositional Semantics Event Structure}
+
+\vspace{-3mm}
+
+\begin{itemize}
+\item \textit{Description:} Large-scale corpus annotation of event structure properties atop the English Universal Dependencies corpus v1.2 (\href{https://ling.auf.net/lingbuzz/005824/current.pdf}{Gantt et al. 2021}). Part of the \href{http://decomp.io}{Decompositional Semantics Initiative}.
+\end{itemize}
+
+\item \href{https://github.com/aaronstevenwhite/SpatialHumanSimulationExperiments}{Spatial Human Simulation Paradigm dataset}
+\vspace{-3mm}
+\begin{itemize}
+\item \textit{Description:} Extremely large-scale human simulation paradigm study ($>$5,000 participants) investigating how distributional and semantic information are affected by context (\href{http://aaronstevenwhite.io/papers/white_contextual_2016.pdf}{White et al. 2016}).
+\end{itemize}
+
+\item \href{https://github.com/aaronstevenwhite/ImplicativeExperiments}{Implicative verbs dataset}
+\vspace{-3mm}
+\begin{itemize}
+\item \textit{Description:} Set of large-scale contradiction detection, plausibility judgment, and likelihood judgment experiments ($\sim$900 participants) investigating implicative verbs (\href{http://aaronstevenwhite.io/papers/white_interaction_2016.pdf}{White 2016}).
+\end{itemize}
+
+\item \href{https://github.com/aaronstevenwhite/PartialControlExperiments}{Partial control dataset}
+\vspace{-3mm}
+\begin{itemize}
+\item \textit{Description:} Set of medium-scale acceptability judgment experiments ($\sim$300 participants) investigating partial control (\href{http://semanticsarchive.net/sub2013/SeparateArticles/White&Grano.pdf}{White \& Grano 2014}).
+\end{itemize}
+
+\end{itemize}
+
+\section*{Teaching}
+
+\begin{tabular}{rl}
+    Spring 2026 & Introduction to Computational Linguistics. University of Rochester. \\
+    Fall 2025   & Statistical Methods in Linguistics. University of Rochester. \\
+    Summer 2025 & Probabilistic Dynamic Semantics. ESSLLI 2025.\\
+    Summer 2025 & Probabilistic Dynamic Semantics. NASSLLI 2025.\\
+    Spring 2025 & Introduction to Computational Linguistics. University of Rochester. \\
+    Spring 2024 & Introduction to Computational Linguistics. University of Rochester. \\
+    Fall 2023   & Deep Learning Methods in Computational Linguistics. University of Rochester \\
+    Summer 2023 & Representation Learning for Syntactic and Semantic Theory. LSA Linguistic \\
+                & \phantom{------}Institute. \\
+    Spring 2023 & Introduction to Computational Linguistics. University of Rochester. \\
+    Fall 2022   & Statistical Methods in Computational Linguistics. University of Rochester. \\
+    Spring 2022 & Introduction to Computational Linguistics. University of Rochester. \\
+                & Natural Language Processing. University of Rochester. \\
+    Fall 2021   & Statistical Methods in Computational Linguistics. University of Rochester. \\
+    Spring 2021 & Introduction to Computational Linguistics. University of Rochester. \\
+                & Statistical and Neural Computational Linguistics. University of Rochester. \\
+    Spring 2020 & Introduction to Computational Linguistics. University of Rochester \\
+    Fall 2019   & Introduction to Computational Linguistics. University of Rochester. \\
+                & Computational Semantics. University of Rochester. \\
+   Spring 2019  & Statistical and Neural Computational Linguistics. University of Rochester. \\
+   Fall 2018    & Introduction to Computational Linguistics. University of Rochester. \\
+                & Introduction to Semantic Analysis. University of Rochester. \\
+   Spring 2018  & Introduction to Computational Linguistics. University of Rochester. \\
+   Fall 2017    & Computational Semantics. University of Rochester \\
+   Summer 2017  & Unsupervised Methods for Linguistic Data. ESSLLI 2017. \\
+                & Computational Lexical Semantics. ESSLLI 2017. \\
+   Fall 2014    & Learning Meanings. University of Maryland, College Park.
+\end{tabular}
+
+\section*{Advising}
+
+\subsection*{Primary PhD Advising}
+
+\begin{tabular}{rl}
+    expected 2029 & \href{https://wchoi20.github.io/}{Woo Jin Choi}, PhD in Linguistics, University of Rochester. \\
+    expected 2029 & Pavlo Kuchmiichuk, PhD in Computer Science, University of Rochester. \\
+    expected 2026 & \href{https://stephrichter.github.io/}{Stephanie Richter}, PhD in Linguistics, University of Rochester. \\
+    2024 & \href{https://wgantt.github.io/}{William Gantt}, PhD in Computer Science, University of Rochester. \\
+    2024 & \href{https://sidsvash26.github.io/}{Siddharth Vashishtha}, PhD in Computer Science, University of Rochester. \\
+\end{tabular}
+
+\subsection*{Secondary PhD Advising}
+
+\begin{tabular}{rl}
+    expected 2026 & Jin Dou, PhD in Biomedical Engineering, University of Rochester. \\
+    % expected 2026 & \href{https://consaceves.github.io/}{Constanza Aceves Rodriguez}, PhD in Linguistics, University of Rochester. \\
+    expected 2025 & \href{https://hannah0n.github.io/}{Hannah An}, PhD in Computer Science, University of Rochester. \\
+    2024 & \href{https://www.cs.rochester.edu/u/bkane2/}{Benjamin Kane}, PhD in Computer Science, University of Rochester. \\
+\end{tabular}
+
+\subsection*{MS/MA Advising}
+
+\begin{tabular}{rl}
+    2025 & Angela Cao, MS in Computer Science, University of Rochester. \\
+    2025 & Chihsheng Jin, MS in Computational Linguistics, University of \\
+                  & \phantom{------} Rochester.\\
+\end{tabular}
+
+\begin{tabular}{rl}
+    2024 & Pavlo Kuchmiichuk, MS in Computational Linguistics, University of \\
+                  & \phantom{------} Rochester.\\
+    2024 & Akash Chaudhuri, MS in Computational Linguistics, University of \\
+                  & \phantom{------} Rochester.\\
+    2024 & Congwen Zhang, MS in Computational Linguistics, University of Rochester. \\
+    2024 & Siwei Tang, MS in Computational Linguistics, University of Rochester. \\
+    2023 & Arsal Imtiaz, MS in Computer Science, University of Rochester. \\
+    2023 & Chandrashekar Nair, MS in Computer Science, University of Rochester. \\
+    2023 & Zixu Wang, MS in Computational Linguistics, University of Rochester. \\
+    2022 & \href{https://zhendongliu.com/}{Zhendong Liu}, MS in Computational Linguistics, University of Rochester. \\
+    2022 & \href{https://weiweigu1998.github.io/}{Weiwei Gu}, MS in Computer Science, University of Rochester. \\
+    2020 & \href{https://eclairemoon.github.io/}{Ellise Moon}, MA in Linguistics, University of Rochester. \\
+    2019 & \href{https://hannah0n.github.io/}{Hannah An}, MS in Computational Linguistics, University of Rochester. \\
+    2019 & \href{https://sidsvash26.github.io/}{Siddharth Vashishtha}, MS in Computational Linguistics, University \\
+         & \phantom{------} of Rochester.\\
+    2019 & \href{https://venkatasg.net/}{Venkata Govindarajan}, MS in Computational Linguistics, University \\
+         & \phantom{------} of Rochester.\\
+\end{tabular}
+
+\subsection*{Undergraduate Honors Thesis Advising}
+
+\begin{tabular}{rl}
+    \phantom{expected} 2024 & \href{https://alexmartin1722.github.io/}{Alexander Martin}, BS in Computer Science, University of Rochester.\\
+\end{tabular}
+
+\subsection*{Thesis Committees (non-advisees)}
+
+\begin{tabular}{rl}
+             expected 2025 & Ruby Zeng, PhD in Brain and Cognitive Sciences, University of Rochester. \\
+             2024 & Seth Ebner, PhD in Computer Science, Johns Hopkins University. \\
+             2023 & Chen Yu, PhD in Computer Science, University of Rochester. \\
+             2023 & Zachary Burchill, PhD in Brain and Cognitive Sciences, University \\
+                                           & \phantom{------} of Rochester.\\
+             2022 & Lane Lawley, PhD in Computer Science, University of Rochester. \\
+             2022 & Georgiy Platonov, PhD in Computer Science, University of Rochester. \\
+             2022 & Lisa Jin, PhD in Computer Science, University of Rochester. \\
+             2021 & Gene Kim, PhD in Computer Science, University of Rochester. \\
+             2021 & Parker Riley, PhD in Computer Science, University of Rochester. \\
+             2021 & Tianlang Chen, PhD in Computer Science, University of Rochester. \\
+             2020 & Nabil Hossain, PhD in Computer Science, University of Rochester. \\
+             2020 & Adam Poliak, PhD in Computer Science, Johns Hopkins University. \\
+             2019 & Rachel Rudinger, PhD in Computer Science, Johns Hopkins University. \\
+             2019 & Adam Teichert, PhD in Computer Science, Johns Hopkins University.
+\end{tabular}
+
+\subsection*{Thesis Defense Chair}
+
+\begin{tabular}{rl}
+             \phantom{-----2018--}2020 & Wednesday Bushong, PhD in Brain and Cognitive Sciences, University \\
+                                       & \phantom{------} of Rochester.\\
+             \phantom{-----2018--}2019 & Ryan Yates, PhD in Computer Science, University of Rochester. \\
+             \phantom{-----2018--}2019 & Frank Mollica, PhD in Brain and Cognitive Sciences, University of Rochester. \\
+             \phantom{-----2018--}2019 & Matthew Overlan, PhD in Brain and Cognitive Sciences, University of \\
+                                       & \phantom{------} Rochester.\\
+             \phantom{-----2018--}2018 & Xiaochang Peng, PhD in Computer Science, University of Rochester.
+\end{tabular}
+
+\section*{Service}
+
+\subsection*{University roles}
+
+\begin{tabular}{rl}
+    \phantom{-----}2025--\phantom{2024} & Director. \\
+                         & Center for Language Sciences, University of Rochester. \\
+\end{tabular}
+
+\subsection*{Departmental roles}
+
+\begin{tabular}{rl}
+    \phantom{-----}2023--2024 & Director of Graduate Studies. \\
+                         & Department of Linguistics, University of Rochester. \\
+\end{tabular}
+
+\subsection*{Other departmental service}
+
+\begin{tabular}{rl}
+    \phantom{-----}2023--2024 & Hiring Committee Member, Open Rank (Computational Social Science). \\
+                         & Goergen Institute for Data Science, University of Rochester. \\ 
+    \phantom{-----}2021--2022 & Hiring Committee Member, Associate or Full Professor (NLP/ML) \\
+                         & Department of Computer Science, University of Rochester. \\
+    \phantom{-----}2018--2020 & University Faculty Council Representative. \\
+                              & Department of Linguistics, University of Rochester. \\ 
+    \phantom{-----}2017--2019           & Cognitive Science Dinner Committee Member. \\
+                         & Center for Language Sciences, University of Rochester. \\
+\end{tabular}
+
+\begin{tabular}{rl}
+    \phantom{-----}2018--2019 & Hiring Committee, Open Rank (Syntax) \\
+                         & Department of Linguistics, University of Rochester. \\ 
+    \phantom{-----}2017--2018 & Hiring Committee, Open Rank (Semantics) \\
+                         & Department of Linguistics, University of Rochester. \\ 
+\end{tabular}
+
+\subsection*{Other university service}
+
+\begin{tabular}{rl}
+    \phantom{-----2018--}2025 & Presenter at CAREER Award Preparation Workshop. \\
+              & University of Rochester. \\
+    \phantom{-----2018--}2025 & Reviewer for University Research Awards. University of Rochester.\\
+    \phantom{-----2018--}2025 & Member of Research Computing Assessment Focus Group. \\
+              & University of Rochester. \\
+    \phantom{-----2018--}2024 & Presenter at CAREER Award Preparation Workshop. \\
+              & University of Rochester. \\
+    \phantom{-----2018--}2023 & Faculty Student Marshal for University Commencement. \\
+                              & University of Rochester. \\
+    \phantom{-----2018--}2023 & Reviewer for University Research Awards. University of Rochester.\\
+    \phantom{-----2018--}2022 & Leader of Workshop on De-Mystifying the Federal Research  \\
+                              & Grant Submission Process for the Humanities and Social Sciences.\\
+                              & University of Rochester. \\
+    \phantom{-----2018--}2022 & Member of Fulbright Campus Evaluation Committee. \\
+                              & University of Rochester. \\
+    \phantom{-----2018--}2019 & Reviewer for Sproull and Provost Fellowships. University of Rochester. \\
+    \phantom{-----2018--}2018 & Member of Academic Job Search Faculty Panel. University of Rochester. \\
+\end{tabular}
+
+\subsection*{Grant-awarding agency reviewing (panel)}
+
+\begin{itemize}
+\item National Science Foundation (DGE-BCS, Sep. 2025)
+\item National Science Foundation (DGE-BCS, Dec. 2023)
+\end{itemize}
+
+\subsection*{Grant-awarding agency reviewing (ad hoc)}
+
+\begin{itemize}
+\item National Science Foundation (DGE-BCS, Oct. 2023)
+\item National Science Foundation (DGE-BCS, Mar. 2023)
+\item German Research Foundation (Deutsche Forschungsgemeinschaft)
+\end{itemize}
+
+\subsection*{Journal reviewing (standing)}
+
+\begin{itemize}
+    \item Transactions of the Association for Computational Linguistics
+\end{itemize}
+
+\subsection*{Journal reviewing (ad hoc)}
+
+\begin{itemize}
+\item Language
+\item Semantics \& Pragmatics
+\item Linguistics \& Philosophy
+\item Journal of Semantics
+\item Natural Language Semantics
+\item Linguistic Inquiry
+\item Cognition
+\item Cognitive Science
+\item Language Acquisition
+\item Glossa
+\item Transactions of the Association for Computational Linguistics
+\item Language, Cognition, and Neuroscience
+\item Journal of Psycholinguistic Research
+\item Linguistics Vanguard
+\end{itemize}
+
+\subsection*{Chapter reviewing}
+
+\begin{itemize}
+\item Cambridge Elements in Semantics, Cambridge University Press.
+\item Semantics in Acquisition, Trends in Language Acquisition Research, John Benjamins.
+\end{itemize}
+
+
+
+\subsection*{Conference organizing}
+
+\begin{itemize}
+\item Organizer, The 34$^{th}$ Annual Meeting of Semantics and Linguistic Theory (SALT34)
+\end{itemize}
+
+\subsection*{Workshop organizing}
+
+\begin{itemize}
+\item Organizer, The fourth Workshop on Processing and Evaluating Event Representations (PEER2025).
+\item Organizer, The second Workshop on Processing and Evaluating Event Representations (PEER2023).
+\end{itemize}
+
+\subsection*{Conference senior program committee}
+
+\begin{itemize}
+\item Senior Area Chair (Resources and Evaluation), The 64$^{th}$ Annual Meeting of the Association for Computational Linguistics (ACL 2026)
+\item Senior Area Chair (Lexical Semantics), The 62$^{nd}$ Annual Meeting of the Association for Computational Linguistics (ACL 2024)
+\item Senior Area Chair (Information Extraction), The 61$^{st}$ Annual Meeting of the Association for Computational Linguistics (ACL 2023)
+\end{itemize}
+
+\subsection*{Conference program committee}
+
+\begin{itemize}
+\item Area Chair (Linguistic Theories, Cognitive Modeling and Psycholinguistics), The 2022 Conference on Empirical Methods in Natural Language Processing (EMNLP 2022) 
+\item Area Chair (Language Resources and Evaluation), 2021 Annual Conference of the North American Chapter of the Association for Computational Linguistics (NAACL-HLT 2021) 
+\end{itemize}
+
+\subsection*{Conference reviewing}
+
+\begin{itemize}
+\item Semantics and Linguistic Theory (SALT 2017, 2019-2023,2026)
+\item Amsterdam Colloquium (AC 2017)
+\item Annual Meeting of the North East Linguistic Society (NELS 2017-2021)
+\item Annual Meeting of the Society for Computation in Linguistics (SCiL 2020, 2022)
+\item West Coast Conference on Formal Linguistics (WCCFL 2022)
+\item Experiments in Linguistic Meaning (ELM 2022,2024,2026)
+\item Cognitive Science Society annual conference (CogSci 2014-2019)
+\item Boston University Conference on Language Development (BUCLD 2017)
+\item Annual Meeting of the Association for Computational Linguistics (ACL 2019-2020, 2022)
+\item Annual Meeting of the European Chapter of the Association for Computational Linguistics (EACL 2021, 2023)
+\item International Conference on Computational Linguistics (COLING 2018)
+\item International Joint Conference on Natural Language Processing (IJCNLP 2017)
+\item Empirical Methods in Natural Language Processing (EMNLP 2018-2020)
+\item AAAI Conference on Artificial Intelligence (AAAI 2019)
+\item Language, Data, and Knowledge (LDK 2019)
+\end{itemize}
+
+% \section*{Proficiencies}
+
+% \begin{itemize}
+%   \item {\it Programming languages:} C, Java, Python, R, Haskell, \LaTeX
+
+%   \item {\it Operating systems:} Debian/Ubuntu Linux, Arch Linux, Mac OS X
+
+%   \item {\it Platforms:} Amazon Mechanical Turk
+
+%   \item {\it Software:} Emacs, RStudio, SciPy stack, IPython/Jupyter, PyTorch, TensorFlow, PyMC, IntelliJ, Ibex
+% \end{itemize}
+
+% \section*{References}
+
+% \begin{minipage}{.5\textwidth}
+% \href{https://valentinehacquard.org/}{Valentine Hacquard}\\
+% Professor\\
+% Department of Linguistics\\
+% University of Maryland\\
+% 1401 Marie Mount Hall\\
+% College Park, MD 20742\\
+% \href{mailto:hacquard@umd.edu}{hacquard@umd.edu}
+% \end{minipage}
+% \begin{minipage}{.5\textwidth}
+% \href{https://jefflidz.com/}{Jeffrey Lidz}\\
+% Professor\\
+% Department of Linguistics\\
+% University of Maryland\\
+% 1401 Marie Mount Hall\\
+% College Park, MD 20742\\
+% \href{mailto:jlidz@umd.edu}{jlidz@umd.edu}
+% \end{minipage}
+
+% \vspace{5mm}
+
+% \begin{minipage}{.5\textwidth}
+% \href{https://rawlins.io/}{Kyle Rawlins}\\
+% Associate Professor\\
+% Department of Cognitive Science\\
+% Johns Hopkins University\\
+% 237 Krieger Hall\\
+% 3400 North Charles Street\\
+% Baltimore, MD, 21218\\
+% \href{mailto:kgr@jhu.edu}{kgr@jhu.edu}
+% \end{minipage}
+% \begin{minipage}{.5\textwidth}
+% \href{http://www.cs.jhu.edu/~vandurme/}{Benjamin Van Durme}\\
+% Associate Professor\\
+% Department of Computer Science\\
+% Johns Hopkins University\\
+% 160 Malone Hall\\
+% 3400 North Charles Street\\
+% Baltimore, MD 21218\\
+% \href{mailto:vandurme@cs.jhu.edu}{vandurme@cs.jhu.edu}
+% \end{minipage}
+
+\bigskip
+
+% Footer
+\begin{center}
+  \begin{footnotesize}
+    Last updated: \today \\
+    \href{\footerlink}{\texttt{\footerlink}}
+  \end{footnotesize}
+\end{center}
+
+
+\end{document}
