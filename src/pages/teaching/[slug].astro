@@ -212,6 +212,18 @@ if (syllabus.assessment?.tracks) {
               </table>
             </div>
           )}
+          {syllabus.assessment?.final_project?.rubric_url && (
+            <p>
+              <a
+                href={syllabus.assessment.final_project.rubric_url}
+                class="link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Final project rubric
+              </a>
+            </p>
+          )}
         </section>
 
         <!-- Schedule -->

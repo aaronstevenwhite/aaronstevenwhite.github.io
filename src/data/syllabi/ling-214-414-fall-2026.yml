@@ -155,6 +155,7 @@ assessment:
   final_project:
     track: "LING 414 Only"
     total_weight: 40
+    rubric_url: "https://aaronstevenwhite.io/stats-in-ling/final_project/rubric/final_project_rubric.pdf"
     components:
       - name: "Pre-proposal meeting"
         weight: 5
