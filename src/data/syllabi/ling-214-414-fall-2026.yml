@@ -1,0 +1,300 @@
+course:
+  number: "LING 214/414"
+  title: "Statistical Methods in Linguistics"
+  semester: "Fall 2026"
+  university: "University of Rochester"
+  department: "Department of Linguistics"
+  slug: "ling-214-414-fall-2026"
+
+instructor:
+  name: "Aaron Steven White"
+  office: "511A Lattimore Hall"
+  website: "http://aaronstevenwhite.io"
+  office_hours:
+    type: "by-appointment"
+    url: "https://app.squarespacescheduling.com/schedule.php?owner=26977798&appointmentType=36264617"
+
+meetings:
+  days: "Monday & Wednesday"
+  time: "12:30 PM to 1:45 PM"
+  location: "Lattimore 513"
+
+workshop: null
+
+communication:
+  platform: "Zulip"
+  url: "https://stats-in-ling-fall-2026.zulipchat.com/"
+  notes: "All course communication will be conducted through Zulip. Post general questions to the appropriate channel. Use direct messages (DMs) for private matters. Do not use email for course-related communication. If you are registered for the course but cannot access the workspace, please contact me."
+
+course_notes_url: "https://aaronstevenwhite.io/stats-in-ling/"
+description: "This course provides an introduction to probability and statistics for linguistics, serving as an essential foundation for linguistics students who aim to analyze experimental and corpus linguistic data. The course covers elementary probability theory, descriptive and inferential statistics, fixed and mixed effects models, model evaluation and comparison, analysis of corpus data, analysis of judgment data, analysis of reading time data, and analysis of acoustic measures."
+prerequisites:
+  - "LING 110 with a grade of C- or better"
+credits: 4
+
+learning_objectives:
+  - "Master fundamental concepts in probability and statistics"
+  - "Apply statistical methods to linguistic data analysis"
+  - "Design and analyze linguistic experiments"
+  - "Interpret statistical results in linguistics research"
+  - "Implement analyses using R programming"
+  - "Construct mixed effects models for complex datasets"
+
+materials:
+  textbooks:
+    - title: "An Introduction to Bayesian Data Analysis for Cognitive Science"
+      authors: "Bruno Nicenboim, Daniel Schad, and Shravan Vasishth"
+      url: "https://bruno.nicenboim.me/bayescogsci/"
+    - title: "Statistics for Linguists: An Introduction Using R"
+      authors: "Bodo Winter"
+      url: "https://appliedstatisticsforlinguists.org/bwinter_stats_proofs.pdf"
+    - title: "Doing Bayesian Data Analysis: A Tutorial with R, JAGS, and Stan"
+      authors: "John K. Kruschke, second edition (2015)"
+      url: "https://www.educate.elsevier.com/book/details/9780124058880"
+  software:
+    - name: "R"
+      description: "Statistical computing language"
+      url: "https://www.r-project.org/"
+    - name: "RStudio"
+      description: "Integrated development environment"
+      url: "https://posit.co/download/rstudio-desktop/"
+    - name: "Visual Studio Code"
+      description: "Integrated development environment"
+      url: "https://code.visualstudio.com/"
+  readings:
+    - title: "Zipf's word frequency law in natural language: A critical review and future directions"
+      authors: "Steven T. Piantadosi"
+      url: "https://doi.org/10.3758/s13423-014-0585-6"
+    - title: "Population samples"
+      authors: "Isabelle Buchstaller and Ghada Khattab"
+      url: "https://doi.org/10.1017/CBO9781139013734.006"
+    - title: "Acoustic characteristics of American English vowels"
+      authors: "James Hillenbrand, Laura A. Getty, Michael J. Clark, and Kimberlee Wheeler"
+      url: "https://doi.org/10.1121/1.411872"
+    - title: "Cross-validation"
+      authors: "Bruno Nicenboim, Daniel Schad, and Shravan Vasishth"
+      url: "https://bruno.nicenboim.me/bayescogsci/ch-cv.html"
+    - title: "The Natural Stories Corpus"
+      authors: "Richard Futrell, Edward Gibson, Harry Tily, Idan Blank, Anastasia Vishnevetskaya, Steven T. Piantadosi, and Evelina Fedorenko"
+      url: "https://aclanthology.org/L18-1012/"
+    - title: "Limits on lexical prediction during reading"
+      authors: "Steven G. Luke and Kiel Christianson"
+      url: "https://doi.org/10.1016/j.cogpsych.2016.06.002"
+    - title: "The Provo Corpus"
+      authors: "Steven G. Luke and Kiel Christianson"
+      url: "https://doi.org/10.3758/s13428-017-0908-4"
+    - title: "Analyzing linguistic diversity using Poisson regression; adding exposure variables"
+      authors: "Bodo Winter"
+      url: "https://appliedstatisticsforlinguists.org/bwinter_stats_proofs.pdf"
+    - title: "French liaison is allomorphy, not allophony: Evidence from lexical statistics"
+      authors: "Enrico Storme"
+      url: "https://doi.org/10.1007/s11525-024-09429-8"
+    - title: "Factivity, presupposition projection, and the role of discrete knowledge in gradient inference judgments"
+      authors: "Julian Grove and Aaron Steven White"
+      url: "https://doi.org/10.1007/s11050-025-09244-9"
+    - title: "The independence assumption; dealing with non-independence via experimental design and averaging"
+      authors: "Bodo Winter"
+      url: "https://appliedstatisticsforlinguists.org/bwinter_stats_proofs.pdf"
+    - title: "Predicting the Dative Alternation"
+      authors: "Joan Bresnan, Anna Cueni, Tatiana Nikitina, and R. Harald Baayen"
+      url: "https://web.stanford.edu/~bresnan/qs-submit.pdf"
+    - title: "The CommitmentBank: Investigating projection in naturally occurring discourse"
+      authors: "Marie-Catherine de Marneffe, Mandy Simons, and Judith Tonhauser"
+      url: "https://ojs.ub.uni-konstanz.de/sub/index.php/sub/article/view/601"
+    - title: "Final devoicing before it happens: A large-scale study of word-final obstruents in French"
+      authors: "Adèle Jatteau et al."
+      url: "https://doi.org/10.16995/labphon.10855"
+    - title: "Aspectual similarity predicts sense similarity"
+      authors: "Aaron Steven White, Scott Grimm, and Lelia Glass"
+      url: "https://aaronstevenwhite.io/stats-in-ling/readings/white-grimm-glass-2026-aspectual-similarity.pdf"
+    - title: "Control methods used in a study of the vowels"
+      authors: "Gordon E. Peterson and Harold L. Barney"
+      url: "https://doi.org/10.1121/1.1906875"
+    - title: "Frequency, acceptability, and selection: A case study of clause-embedding"
+      authors: "Aaron Steven White and Kyle Rawlins"
+      url: "https://doi.org/10.5334/gjgl.1001"
+    - title: "Decomposing and recomposing event structure"
+      authors: "William Gantt, Lelia Glass, and Aaron Steven White"
+      url: "https://aclanthology.org/2022.tacl-1.2/"
+
+assessment:
+  tracks:
+    - track: "LING 214"
+      components:
+        - name: "Problem Sets"
+          weight: 65
+          details: "Five coding assignments with in-class assessments"
+        - name: "Midterm Exam"
+          weight: 25
+          details: "Comprehensive exam on Oct. 28"
+        - name: "Participation"
+          weight: 10
+          details: "Attend office hours twice"
+    - track: "LING 414"
+      components:
+        - name: "Problem Sets"
+          weight: 40
+          details: "Five coding assignments with in-class assessments"
+        - name: "Midterm Exam"
+          weight: 20
+          details: "Comprehensive exam on Oct. 28"
+        - name: "Final Project"
+          weight: 40
+          details: "See rubric"
+  problem_set_grading:
+    - component: "Functionality and Completeness"
+      weight: 50
+      details: "Code works correctly and addresses all requirements"
+    - component: "In-Class Presentation"
+      weight: 50
+      details: "Randomly selected students present their homework solution and explain how it works to the class. All students must be prepared to present on any assessment day following the problem set due date."
+  problem_set_notes:
+    - "Students will not know in advance if they will present on a given day"
+    - "All students must attend class and be ready to present their solutions"
+    - "LLM Usage: While LLMs may be used for problem sets, you must fully understand your code to present it effectively"
+  final_project:
+    track: "LING 414 Only"
+    total_weight: 40
+    components:
+      - name: "Pre-proposal meeting"
+        weight: 5
+        details: "Meeting with me to discuss proposal (by Oct. 16)"
+      - name: "Proposal"
+        weight: 5
+        details: "Proposal outlining research question and methods (due Oct. 28)"
+      - name: "Presentation"
+        weight: 20
+        details: "In-class presentation with professional slides (Dec. 7, 9, or 14)"
+      - name: "Code Submission"
+        weight: 20
+        details: "All code structured following the rubric (due Dec. 14); evaluated via a 10 to 20 minute oral assessment scheduled during the finals period"
+      - name: "Paper Submission"
+        weight: 50
+        details: "Research paper (due Dec. 14)"
+    project_options:
+      - "Corpus Analysis: using open source or LDC corpora with external NLP tools"
+      - "Experiment Design: judgment/reading experiment, including data collection instrument, with simulated data analysis"
+      - "Mechanistic Interpretation: deep learning model analysis"
+    note: "See separate Final Project Rubric document for detailed requirements and grading criteria"
+  grading_scale:
+    - grade: "A"
+      minimum: 93
+    - grade: "A-"
+      minimum: 90
+    - grade: "B+"
+      minimum: 87
+    - grade: "B"
+      minimum: 83
+    - grade: "B-"
+      minimum: 80
+    - grade: "C+"
+      minimum: 77
+    - grade: "C"
+      minimum: 73
+    - grade: "C-"
+      minimum: 70
+    - grade: "D+"
+      minimum: 67
+    - grade: "D"
+      minimum: 60
+    - grade: "E"
+      minimum: 0
+
+policies:
+  late_work: "Problem sets: 10% deduction per day (max 3 days). Project components (414 only): No late submissions without prior approval. Extensions require 48-hour advance notice (except emergencies)."
+  academic_integrity: "Collaboration on problem sets with classmates is encouraged, but each student must write their own solutions. See the generative AI policy and the University of Rochester's Academic Honesty Policy at http://www.rochester.edu/college/honesty/"
+  ai_policy: "Students may use generative AI tools (e.g., ChatGPT, Claude, GitHub Copilot) for coding assistance on problem sets and projects. However, students must fully understand and be able to explain all generated code (assessed during in-class presentations and oral assessments), cite in code comments any AI tools used including the specific prompts, and not use AI tools for written assignments."
+  accessibility: "The University of Rochester welcomes students with disabilities. Students seeking accommodations must request them through the Office of Disability Resources: https://www.rochester.edu/disability/"
+  exceptions: ""
+  title_ix: "All faculty are mandatory reporters for Title IX issues. Students can contact the Title IX Office directly at titleix@rochester.edu or 585-275-1654. More information: www.rochester.edu/sexualmisconduct"
+  credit_hour: "This 4-credit course includes 150 minutes per week of direct instruction (two 75-minute sessions) and a minimum of 480 minutes per week of out-of-class student work, including reading assignments, problem sets, data analysis, and project work. This aligns with the University of Rochester's credit hour policy, where each credit hour requires 50 minutes of instruction and 120 minutes of supplementary work. As a cross-listed course, LING414 students are expected to demonstrate advanced content mastery, rigor, and requirements beyond the LING214 level. Graduate students will complete a comprehensive final project that demonstrates independent research capabilities consistent with graduate-level scholarship."
+  communication: "All communication must be done through the Fall 2026 course Zulip. Post general questions to appropriate Zulip channels. Use Zulip DMs for grade questions, course absence notifications, etc. Response time: 1-2 business days during work hours. No monitoring after 5 PM or weekends."
+  office_hours: "By appointment. Please schedule using the form linked above. I am available to meet if and only if a time is listed as available on the scheduling form."
+
+schedule:
+  - week: 1
+    dates: "Aug. 31, Sep. 2"
+    topic: "Linguistic data and representation; probability spaces"
+    due: null
+  - week: 2
+    dates: "Sep. 7, 9"
+    topic: "Labor Day; events and probability measures"
+    due: null
+    note: "holiday"
+  - week: 3
+    dates: "Sep. 14, 16"
+    topic: "Random variables; discrete distributions"
+    due: null
+  - week: 4
+    dates: "Sep. 21, 23"
+    topic: "Continuous and joint distributions; dependence"
+    due: null
+  - week: 5
+    dates: "Sep. 28, 30"
+    topic: "Populations, samples, estimands, and uncertainty"
+    due: null
+  - week: 6
+    dates: "Oct. 5, 7"
+    topic: "Paired inference; conditional means and regression"
+    due: "PS1 (Oct. 7)"
+  - week: 7
+    dates: "Oct. 12, 14"
+    topic: "Fall Break; multiple regression and model criticism"
+    due: null
+    note: "holiday"
+  - week: 8
+    dates: "Oct. 19, 21"
+    topic: "Out-of-sample prediction, loss, and grouped validation"
+    due: "PS2 (Oct. 21)"
+  - week: 9
+    dates: "Oct. 26, 28"
+    topic: "Review; midterm"
+    due: "Proposal (414)"
+    note: "exam"
+  - week: 10
+    dates: "Nov. 2, 4"
+    topic: "GLMs: binary, count, and bounded responses"
+    due: null
+  - week: 11
+    dates: "Nov. 9, 11"
+    topic: "Experimental design, dependence, and generalization"
+    due: "PS3 (Nov. 11)"
+  - week: 12
+    dates: "Nov. 16, 18"
+    topic: "Mixed models: ordinal and bounded responses"
+    due: null
+  - week: 13
+    dates: "Nov. 23, 25"
+    topic: "Clustering and mixture models; Thanksgiving recess"
+    due: "PS4 (Nov. 23)"
+    note: "holiday"
+  - week: 14
+    dates: "Nov. 30, Dec. 2"
+    topic: "Factorization and missing-data validation; custom model design"
+    due: null
+  - week: 15
+    dates: "Dec. 7, 9"
+    topic: "Presentations (414)"
+    due: "PS5 (Dec. 7)"
+  - week: 16
+    dates: "Dec. 14"
+    topic: "Presentations (414)"
+    due: "Paper & code (414)"
+  - week: null
+    dates: "Dec. 18 to 23"
+    topic: "Oral assessments (414)"
+    due: null
+
+resources:
+  academic_support:
+    - "Center for Excellence in Teaching"
+    - "Writing, Speaking & Argument Program"
+    - "Q&i Statistics Help"
+    - "Library Research Support"
+  health_and_wellness:
+    - "University Counseling: 585-275-3113"
+    - "University Health: 585-275-2662"
+    - "CARE Network"
+    - "IT Help Desk: 585-275-2000"
+
+references: []

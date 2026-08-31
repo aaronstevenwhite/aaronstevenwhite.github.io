@@ -94,7 +94,10 @@ if (syllabus.assessment?.tracks) {
               <div class="info-item">
                 <span class="info-label">Communication</span>
                 <span class="info-value">
-                  <a href={syllabus.communication.url} class="link" target="_blank">{syllabus.communication.platform}</a>
+                  {syllabus.communication.url
+                    ? <a href={syllabus.communication.url} class="link" target="_blank">{syllabus.communication.platform}</a>
+                    : syllabus.communication.platform
+                  }
                 </span>
               </div>
             )}
@@ -191,7 +194,7 @@ if (syllabus.assessment?.tracks) {
                   <tr>
                     <th>Component</th>
                     {syllabus.assessment.tracks.map((track: any) => (
-                      <th>{track.label}</th>
+                      <th>{track.label || track.track}</th>
                     ))}
                   </tr>
                 </thead>
@@ -201,7 +204,7 @@ if (syllabus.assessment?.tracks) {
                       <td>{name}</td>
                       {syllabus.assessment.tracks.map((track: any) => {
                         const comp = track.components.find((c: any) => c.name === name);
-                        return <td>{comp ? `${comp.weight}%` : '—'}</td>;
+                        return <td>{comp ? `${comp.weight}%` : 'N/A'}</td>;
                       })}
                     </tr>
                   ))}
@@ -230,8 +233,8 @@ if (syllabus.assessment?.tracks) {
                     <tr class:list={[{ holiday: row.note === 'holiday', exam: row.note === 'exam' }]}>
                       <td>{row.week}</td>
                       <td class="schedule-dates">{row.dates}</td>
-                      <td>{row.topic}</td>
-                      <td class="schedule-due">{row.due || '—'}</td>
+                      <td class="schedule-topic">{row.topic}</td>
+                      <td class="schedule-due">{row.due || ''}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -478,6 +481,10 @@ if (syllabus.assessment?.tracks) {
   .schedule-dates {
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
+  }
+
+  .schedule-topic {
+    white-space: nowrap;
   }
 
   .schedule-due {

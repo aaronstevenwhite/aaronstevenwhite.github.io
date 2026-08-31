@@ -7,7 +7,8 @@ current:
   - number: "LING 214/414"
     title: "Statistical Methods in Linguistics"
     description: "Introduction to probability and statistics for linguistics. Topics include elementary probability theory, descriptive and inferential statistics, machine learning concepts, and fixed and mixed effects models. Concepts explored through linguistic case studies including judgment data, reaction times, and acoustic measurements."
-    syllabus_slug: "ling-214-414-fall-2025"
+    syllabus_slug: "ling-214-414-fall-2026"
+    course_notes_url: "https://aaronstevenwhite.io/stats-in-ling/"
 
 previous:
   - number: "LING 281/481"
