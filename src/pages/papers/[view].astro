@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import CoAuthorGraph from '../../components/papers/CoAuthorGraph.astro';
+import PaperViews from '../../components/papers/PaperViews.astro';
+import ReadingPaths from '../../components/papers/ReadingPaths.astro';
+import TopicTimeline from '../../components/papers/TopicTimeline.astro';
+import { paperViews, type PaperView } from '../../lib/paper-views';
+
+export function getStaticPaths() {
+  return paperViews.map(view => ({ params: { view: view.id }, props: { view } }));
+}
+
+const { view }: { view: PaperView } = Astro.props;
+---
+<Base title={view.title} activeNav="papers" description={view.description}>
+  <div class="frame">
+    <header class="page-top">
+      <a class="back-link" href="/papers/">All papers</a>
+      <h1>{view.title}</h1>
+      <p>{view.description}</p>
+    </header>
+    <PaperViews active={view.id} />
+    {view.id === 'reading-paths' && <ReadingPaths />}
+    {view.id === 'topics' && <TopicTimeline />}
+    {view.id === 'coauthors' && <CoAuthorGraph />}
+  </div>
+</Base>

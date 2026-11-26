@@ -200,6 +200,7 @@ papers:
       save: "/bibliography/chen_iterative_2023.bib"
 
   - citation: "White, Aaron Steven, and Jeffrey Lidz. 2022. Lexicalization in the developing parser. <i>Glossa Psycholinguistics</i> 1(1): 2, 1-22."
+    bib_key: "white_lexicalization_2022"
     tags: ["language-acquisition", "computational-psycholinguistics"]
     links:
     - label: "pdf"

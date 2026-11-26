@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../layouts/Base.astro';
 import { loadYaml } from '../lib/data';
+import { infrastructure } from '../lib/research-stack';
 import RecordFilter from '../components/RecordFilter.astro';
 import Sparkline from '../components/code/Sparkline.astro';
 
@@ -20,6 +21,9 @@ interface Repo {
 
 const data = loadYaml<{ repos: Repo[] }>('code.yml');
 const repos = data.repos;
+const toolsByRepository = new Map<string, (typeof infrastructure)[number]>(
+  infrastructure.map(tool => [tool.repository, tool]),
+);
 
 // Load real GitHub language stats (bytes per language per repo)
 const ghLangsRaw = fs.readFileSync(path.join(process.cwd(), 'src/data/github_languages.json'), 'utf-8');
@@ -93,21 +97,26 @@ for (const repos of Object.values(langToRepos)) {
     </details>
     <RecordFilter field="Primary language" options={[...new Set(repos.map(repo => repo.language).filter(Boolean))].sort()} subject="repositories" target="repo-grid" />
     <div id="repo-grid" class="repo-grid">
-      {repos.map(repo => <article class="repo-card" data-record data-kind={repo.language} data-text={[repo.name, repo.owner, repo.description, repo.language].join(' ')}>
-        <h2><a class="repo-name" href={repo.url}>{repo.name}</a><small>{repo.owner}</small></h2>
-        <div class="repo-body">
-          <p class="repo-desc">{repo.description}</p>
-          {(repo.language || stats[repo.name] || repo.bluesky) && <details class="home-more">
-            <summary>Repository details</summary>
-            {repo.language && <p>Primary language <strong>{repo.language}</strong></p>}
-            {repoLangBars.get(repo.name)?.length && <ul class="repo-breakdown">
-              {repoLangBars.get(repo.name)?.map(({ lang, pct }) => <li><span>{lang}</span><span>{pct}%</span></li>)}
-            </ul>}
-            {stats[repo.name] && <div class="repo-activity"><span>Recent commit activity</span><Sparkline data={stats[repo.name]} /></div>}
-            {repo.bluesky && <p><a href={repo.bluesky}>Bluesky</a></p>}
-          </details>}
-        </div>
-      </article>)}
+      {repos.map(repo => {
+        const tool = toolsByRepository.get(repo.url);
+        return <article class="repo-card" id={tool?.id} data-record data-kind={repo.language} data-text={[repo.name, repo.owner, repo.description, repo.language, tool?.role].join(' ')}>
+          <h2><a class="repo-name" href={repo.url}>{tool?.title || repo.name}</a><small>{repo.owner}</small></h2>
+          <div class="repo-body">
+            <p class="repo-desc">{repo.description}</p>
+            {(repo.language || stats[repo.name] || repo.bluesky || tool) && <details class="home-more">
+              <summary>Repository details</summary>
+              {tool && <p>{tool.role} <a href={tool.website}>Software website</a></p>}
+              {repo.language && <p>Primary language <strong>{repo.language}</strong></p>}
+              {repoLangBars.get(repo.name)?.length && <ul class="repo-breakdown">
+                {repoLangBars.get(repo.name)?.map(({ lang, pct }) => <li><span>{lang}</span><span>{pct}%</span></li>)}
+              </ul>}
+              {stats[repo.name] && <div class="repo-activity"><span>Recent commit activity</span><Sparkline data={stats[repo.name]} /></div>}
+              {repo.bluesky && <p><a href={repo.bluesky}>Bluesky</a></p>}
+              <p><a href={'/papers/reading-paths/?' + new URLSearchParams({ node: 'software:' + repo.owner + '/' + repo.name })}>Explore connections</a></p>
+            </details>}
+          </div>
+        </article>;
+      })}
     </div>
   </div>
 </Base>

@@ -1,6 +1,6 @@
 ---
 import { loadYaml } from '../../lib/data';
-import { loadBibliography, getCitation } from '../../lib/bibtex';
+import { loadBibliography } from '../../lib/bibtex';
 
 const papersData = loadYaml<any>('papers.yml');
 const papers = Array.isArray(papersData) ? papersData : papersData.papers;
@@ -21,8 +21,9 @@ const resolved = papers
   })
   .filter(Boolean);
 
-const startYear = 2014;
-const endYear = 2025;
+const activeYears = resolved.map(paper => Number(paper.year)).filter(Number.isInteger);
+const startYear = Math.min(...activeYears);
+const endYear = Math.max(...activeYears);
 const yearRange: number[] = [];
 for (let y = startYear; y <= endYear; y++) yearRange.push(y);
 
@@ -59,7 +60,7 @@ for (const topic of topics) {
     }
   }
 }
-const dotDataJson = JSON.stringify(dotData);
+const dotDataJson = JSON.stringify(dotData).replace(/</g, '\\u003c');
 
 // SVG layout
 const leftMargin = 180;
@@ -73,7 +74,6 @@ const minRadius = 3;
 ---
 
 <div class="tl-container">
-  <h2 class="tl-heading">Research Timeline</h2>
   <div class="tl-wrap">
     <div class="tl-scroll">
       <svg
@@ -111,6 +111,9 @@ const minRadius = 3;
                     fill="var(--accent)"
                     opacity={opacity}
                     class="tl-dot"
+                    role="button"
+                    tabindex="0"
+                    aria-label={topic.name + ', ' + y + ', ' + count + (count === 1 ? ' paper' : ' papers')}
                     data-dot-id={`${topic.tag}-${y}`}
                     style="cursor: pointer;"
                   />
@@ -122,7 +125,7 @@ const minRadius = 3;
       </svg>
     </div>
     <div class="tl-popover" id="tl-popover" hidden>
-      <button class="tl-popover-close" id="tl-popover-close">&times;</button>
+      <button class="tl-popover-close" id="tl-popover-close" type="button" aria-label="Close topic details">&times;</button>
       <div id="tl-popover-content"></div>
     </div>
   </div>
@@ -131,52 +134,64 @@ const minRadius = 3;
 <script type="application/json" id="tl-dot-data" set:html={dotDataJson} />
 
 <script>
-  const dotData = JSON.parse(document.getElementById('tl-dot-data')?.textContent || '{}');
-  const popover = document.getElementById('tl-popover')!;
-  const popContent = document.getElementById('tl-popover-content')!;
-  const popClose = document.getElementById('tl-popover-close')!;
-
-  document.querySelectorAll('.tl-dot').forEach(dot => {
-    dot.addEventListener('click', (e) => {
-      const id = (dot as HTMLElement).dataset.dotId;
-      if (!id || !dotData[id]) return;
-      const d = dotData[id];
-
-      // Highlight clicked dot
-      document.querySelectorAll('.tl-dot').forEach(d => (d as SVGElement).style.stroke = 'none');
-      (dot as SVGElement).style.stroke = '#C85A17';
-      (dot as SVGElement).style.strokeWidth = '2.5';
-
-      const html = d.papers.map((p: any) =>
-        p.url
-          ? `<li><a href="${p.url}" target="_blank">${p.title}</a></li>`
-          : `<li>${p.title}</li>`
-      ).join('');
-
-      popContent.innerHTML = `
-        <div class="tl-pop-heading">${d.topic} · ${d.year}</div>
-        <ul class="tl-pop-list">${html}</ul>
-      `;
-      popover.hidden = false;
+  function bindTimeline() {
+    const data = document.getElementById('tl-dot-data');
+    const popover = document.getElementById('tl-popover');
+    const content = document.getElementById('tl-popover-content');
+    const close = document.getElementById('tl-popover-close');
+    if (!data || !popover || !content || !close || popover.dataset.ready) return;
+    popover.dataset.ready = 'true';
+    const dots = Array.from(document.querySelectorAll<SVGElement>('.tl-dot'));
+    const records: Record<string, { topic: string; year: number; papers: { title: string; url?: string }[] }> =
+      JSON.parse(data.textContent || '{}');
+    let active: SVGElement | undefined;
+    const clear = () => dots.forEach(dot => dot.classList.remove('selected'));
+    dots.forEach(dot => {
+      const open = () => {
+        const record = records[dot.dataset.dotId || ''];
+        if (!record) return;
+        active = dot;
+        clear();
+        dot.classList.add('selected');
+        const heading = document.createElement('h2');
+        heading.className = 'tl-pop-heading';
+        heading.textContent = record.topic + ' · ' + record.year;
+        const list = document.createElement('ul');
+        list.className = 'tl-pop-list';
+        for (const paper of record.papers) {
+          const row = document.createElement('li');
+          if (paper.url && /^https?:\/\//i.test(paper.url)) {
+            const link = document.createElement('a');
+            link.href = paper.url;
+            link.textContent = paper.title;
+            row.append(link);
+          } else row.textContent = paper.title;
+          list.append(row);
+        }
+        content.replaceChildren(heading, list);
+        popover.hidden = false;
+        close.focus({ preventScroll: true });
+      };
+      dot.addEventListener('click', open);
+      dot.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          open();
+        }
+      });
     });
-  });
-
-  popClose.addEventListener('click', () => {
-    popover.hidden = true;
-    document.querySelectorAll('.tl-dot').forEach(d => (d as SVGElement).style.stroke = 'none');
-  });
+    close.addEventListener('click', () => {
+      popover.hidden = true;
+      clear();
+      active?.focus();
+    });
+  }
+  bindTimeline();
+  document.addEventListener('astro:page-load', bindTimeline);
 </script>
 
 <style is:global>
-  .tl-container { margin: var(--space-12) 0; }
-
-  .tl-heading {
-    font-family: var(--font-sans);
-    font-size: var(--text-lg);
-    font-weight: 600;
-    margin-bottom: var(--space-4);
-    color: var(--text);
-  }
+  .tl-container { margin: var(--space-6) 0; }
 
   .tl-wrap { position: relative; }
 
@@ -185,11 +200,7 @@ const minRadius = 3;
     -webkit-overflow-scrolling: touch;
   }
 
-  @media (max-width: 640px) {
-    .tl-scroll {
-      margin: 0 calc(-1 * var(--space-4));
-    }
-  }
+  .tl-scroll svg { min-width: 41rem; max-width: none; }
 
   .tl-axis {
     font-family: var(--font-sans);
@@ -209,7 +220,7 @@ const minRadius = 3;
     stroke-dasharray: 2 4;
   }
 
-  .tl-dot:hover {
+  .tl-dot:is(:hover, :focus-visible, .selected) {
     stroke: var(--text);
     stroke-width: 1.5;
   }
@@ -218,14 +229,13 @@ const minRadius = 3;
     position: absolute;
     top: 0;
     right: 0;
-    width: 300px;
+    width: min(300px, 100%);
     max-height: 100%;
     background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 2px;
     padding: var(--space-6);
     overflow-y: auto;
-    box-shadow: -4px 0 12px rgba(0,0,0,0.06);
     z-index: 10;
   }
 

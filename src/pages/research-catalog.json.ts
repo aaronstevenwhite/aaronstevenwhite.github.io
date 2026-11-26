@@ -3,12 +3,13 @@ import { getSearchItems } from '../lib/search-index';
 import { loadBibliography } from '../lib/bibtex';
 import { loadYaml, loadYamlSafe } from '../lib/data';
 import { aspect, infrastructure } from '../lib/research-stack';
+import { labProjectUrl, researchProjects } from '../lib/research-projects';
 
 const site = 'https://aaronstevenwhite.io';
 const personId = 'person:aswhite';
 type Link = { label: string; href: string };
 type Paper = { bib_key?: string; citation: string; tags?: string[]; links?: Link[]; chive_uri?: string };
-type Dataset = { name: string; version?: string; description?: string; task?: string; annotation?: string; url: string; paper_url?: string };
+type Dataset = { name: string; version?: string; description?: string; task?: string; annotation?: string; url: string; paper_url?: string; project?: string };
 
 function linksFor(links: Link[] | undefined): RecordLink[] {
   return (links || []).flatMap(link => {
@@ -50,12 +51,17 @@ export function GET() {
     id: personId, kind: 'person', title: 'Aaron Steven White', url: site + '/', role: 'Associate Professor of Linguistics',
     relations: [{ type: 'relatedTo', target: 'https://factslab.io/people/aaron-steven-white/' }, ...authored.map(record => ({ type: 'authored' as const, target: record.id }))],
   });
-  for (const project of infrastructure) records.push({
+  for (const project of researchProjects) records.push({
     id: 'project:' + project.id, kind: 'project', title: project.title, url: site + '/projects/#' + project.id, description: project.description,
-    links: [{ label: 'Website', url: project.website }, { label: 'Source code', url: project.repository }],
-    relations: [{ type: 'relatedTo', target: 'https://factslab.io/projects/' + project.id + '/' }],
+    links: [{ label: 'Project page at FACTS.lab', url: labProjectUrl(project.id) }],
+  });
+  for (const tool of infrastructure) records.push({
+    id: 'software:' + tool.id, kind: 'software', title: tool.title, url: site + '/code/#' + tool.id, description: tool.description,
+    links: [{ label: 'Website', url: tool.website }, { label: 'Source code', url: tool.repository }],
+    relations: [{ type: 'relatedTo', target: 'https://factslab.io/code/' + tool.id + '/' }],
   });
   for (const item of getSearchItems().filter(item => item.type === 'Talk' || item.type === 'Code')) {
+    if (item.type === 'Code' && infrastructure.some(tool => item.url === '/code/#' + tool.id)) continue;
     const url = webUrl(item.url, site);
     if (!url) continue;
     const kind = item.type === 'Talk' ? 'talk' : 'software';
@@ -71,9 +77,11 @@ export function GET() {
     const id = 'dataset:' + dataset.name;
     if (records.some(record => record.id === id)) continue;
     const citation = webUrl(dataset.paper_url, site);
+    const project = dataset.project && researchProjects.find(project => project.datasetGroup === dataset.project);
     records.push({ id, kind: 'dataset', title: dataset.name, url, description: dataset.description, version: dataset.version || undefined,
       methods: [dataset.task, dataset.annotation].flatMap(item => item ? [item] : []),
       links: citation ? [{ label: 'Paper', url: citation }] : undefined,
+      relations: project ? [{ type: 'productOf', target: 'project:' + project.id }] : undefined,
     });
   }
   const chive = { ...citeChive(aspect.chiveUri)!, cid: aspect.chiveCid, pds: aspect.chivePds };
@@ -81,7 +89,7 @@ export function GET() {
     id: 'dataset:' + aspect.id, kind: 'dataset', title: aspect.title, url: 'https://factslab.io/data/' + aspect.id + '/',
     description: aspect.description, year: aspect.year, license: aspect.license, version: aspect.version, languages: aspect.languages, methods: aspect.methods,
     contributors: aspect.contributors.map(person => ({ ...person, role: 'author', record: person.name === 'Aaron Steven White' ? personId : undefined })),
-    relations: [{ type: 'relatedTo', target: 'project:layers' }, { type: 'describedBy', target: 'paper:white_aspect_2026' }],
+    relations: [{ type: 'productOf', target: 'project:supermereo' }, { type: 'relatedTo', target: 'software:layers' }, { type: 'describedBy', target: 'paper:white_aspect_2026' }],
     links: [{ label: 'Paper on Chive', url: chive.web }, { label: 'Source data', url: aspect.source }],
     provenance: { chive, source: aspect.source, layers: { pds: aspect.pds, handle: aspect.handle, collection: aspect.collection, uri: aspect.corpusUri, cid: aspect.corpusCid }, derivedFrom: [aspect.layersCatalogUri, aspect.layersEprintUri, ...aspect.ontologyRefs] },
   });

@@ -4,7 +4,7 @@ import HomePlate from '../components/HomePlate.astro';
 import { loadYaml, loadYamlSafe } from '../lib/data';
 import { loadBibliography } from '../lib/bibtex';
 import * as chrono from 'chrono-node';
-import { infrastructure } from '../lib/research-stack';
+import { researchProjects } from '../lib/research-projects';
 interface News { date: string; text: string; links?: { label: string; url: string }[] }
 const news = [...loadYamlSafe<News[]>('news.yml', [])].sort((a, b) => b.date.localeCompare(a.date));
 const bib = loadBibliography();
@@ -21,7 +21,12 @@ const picks = featured.projects?.length
   : [...repos].filter(repo => activity[repo.name]).sort((a, b) => score(b.name) - score(a.name)).slice(0, 4);
 const papers = featured.papers.flatMap(key => bib.has(key) ? [bib.get(key)!] : []);
 const identity = { '@context': 'https://schema.org', '@type': 'Person', name: 'Aaron Steven White', affiliation: { '@type': 'Organization', name: 'University of Rochester' }, url: Astro.site?.href, jobTitle: 'Associate Professor of Linguistics' };
-const links = [{ href: '/papers', label: 'Papers' }, { href: '/projects/', label: 'Research projects' }, { href: '/data', label: 'Datasets and explorers' }, { href: 'https://factslab.io/', label: 'FACTS.lab' }];
+const links = [
+  { href: '/papers/', label: 'Papers' },
+  { href: '/projects/', label: 'Research projects' },
+  { href: '/cv/', label: 'CV' },
+  { href: '/teaching/', label: 'Teaching' },
+];
 ---
 <Base activeNav="home" structuredData={identity}>
   <HomePlate title={['Aaron Steven','White']} description="Computational semanticist" affiliation="University of Rochester" links={links} />
@@ -43,11 +48,12 @@ const links = [{ href: '/papers', label: 'Papers' }, { href: '/projects/', label
       <div class="prose">
         <p>I study how people draw inferences from language and how computational models can represent those inferences. I direct <a href="https://factslab.io/">FACTS.lab</a> in the Department of Linguistics at the University of Rochester.</p>
         <ul class="row-list">
-          {infrastructure.map(project => <li>
+          {researchProjects.slice(0, 3).map(project => <li>
             <h3><a class="home-title-link" href={'/projects/#' + project.id}>{project.title}</a></h3>
             <p>{project.description}</p>
           </li>)}
         </ul>
+        <p class="home-more"><a class="index-link" href="/projects/">All research projects</a></p>
       </div>
     </section>
     <section class="split-section">

@@ -1,9 +1,8 @@
 ---
 import { citeChive } from '../lib/catalog';
 import Base from '../layouts/Base.astro';
-import ReadingPaths from '../components/papers/ReadingPaths.astro';
-import TopicTimeline from '../components/papers/TopicTimeline.astro';
-import CoAuthorGraph from '../components/papers/CoAuthorGraph.astro';
+import PaperViews from '../components/papers/PaperViews.astro';
+import readingGraph from '../data/paper-graph.json';
 import AbstractTooltip from '../components/papers/AbstractTooltip.astro';
 import { loadYaml } from '../lib/data';
 import { loadBibliography, getCitation, getAbstract, getRawBibtex, formatAPA } from '../lib/bibtex';
@@ -32,6 +31,7 @@ const papers = Array.isArray(papersData) ? papersData : papersData.papers;
 const topicsData = loadYaml<{ topics: Topic[] } | Topic[]>('topics.yml');
 const topics = Array.isArray(topicsData) ? topicsData : topicsData.topics;
 const bib = loadBibliography();
+const graphIds = new Set(readingGraph.nodes.filter(node => node.kind === 'paper').map(node => node.id));
 
 // Decode HTML entities in link labels
 function decodeLabel(label: string): string {
@@ -109,7 +109,7 @@ for (const topic of topics) {
       <h1>Papers</h1>
     </header>
 
-    <details class="optional-view"><summary>Reading paths and publication maps</summary><ReadingPaths /><TopicTimeline /><CoAuthorGraph /></details>
+    <PaperViews />
 
     <div class="papers-layout">
       <!-- Sidebar filter -->
@@ -225,6 +225,8 @@ for (const topic of topics) {
                         </ul>
                       </div>
                     )}
+                    {paper.bib_key && graphIds.has('paper:' + paper.bib_key) &&
+                      <p class="home-more"><a class="link" href={'/papers/reading-paths/?' + new URLSearchParams({ node: 'paper:' + paper.bib_key })}>Explore connections</a></p>}
                   </div>
                 </article>
               ))}

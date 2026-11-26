@@ -16,9 +16,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 const sibling = { href: 'https://factslab.io/', label: 'FACTS.lab' };
 const links = [
   { href: '/papers', label: 'Papers', id: 'papers' },
+  { href: '/projects/', label: 'Research', id: 'projects' },
   { href: '/presentations', label: 'Presentations', id: 'presentations' },
   { href: '/code', label: 'Code', id: 'code' },
-  { href: '/data', label: 'Data', id: 'data' },
   { href: '/teaching', label: 'Teaching', id: 'teaching' },
   { href: '/cv', label: 'CV', id: 'cv' },
 ];
@@ -59,7 +59,7 @@ const jsonLd = JSON.stringify(structuredData || { '@context': 'https://schema.or
       <div class="frame">
         <a class="wordmark" href="/">{name}</a>
         <nav aria-label="Additional links">
-          <a href="/projects/">Projects</a>
+          <a href="/projects/">Research projects</a>
           <a href={sibling.href}>FACTS.lab</a>
           <a href="mailto:aaron.white@rochester.edu">Email</a>
           <a href="/research-catalog.json">Research metadata</a>

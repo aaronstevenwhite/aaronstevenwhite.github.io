@@ -1,99 +1,359 @@
 ---
-import { loadYamlSafe } from '../../lib/data';
-import { loadBibliography } from '../../lib/bibtex';
-
-const data = loadYamlSafe<any>('reading_paths.yml', { paths: [] });
-const bib = loadBibliography();
-
-const paths = data.paths.map((path: any) => ({
-  ...path,
-  papers: path.papers.map((p: any) => {
-    const entry = bib.get(p.bib_key);
-    return { title: entry?.title || p.bib_key, note: p.note };
-  }),
-}));
+import graph from '../../data/paper-graph.json';
+const data = JSON.stringify(graph).replace(/</g, '\\u003c');
 ---
 
-{paths.length > 0 && (
-  <div class="rp">
-    <div class="rp-header">
-      <span class="rp-label">Start here</span>
-      <span class="rp-divider"></span>
-    </div>
-    <div class="rp-row">
-      {paths.map((path: any) => (
-        <div class="rp-col">
-          <div class="rp-col-title">{path.label}</div>
-          {path.papers.map((p: any) => (
-            <div class="rp-item">
-              <div class="rp-item-title">{p.title}</div>
-              <div class="rp-item-note">{p.note}</div>
-            </div>
-          ))}
-        </div>
-      ))}
+<reading-network class="reading-network">
+  <div class="reading-path-picker" data-picker hidden>
+    <span id="reading-path-label">Start with</span>
+    <div role="group" aria-labelledby="reading-path-label">
+      {graph.paths.map(path => <button type="button" data-path={path.id} aria-pressed="false">{path.label}</button>)}
     </div>
   </div>
-)}
+
+  <div class="reading-workspace" data-workspace hidden>
+    <section aria-label="Paper and resource graph">
+      <h2 class="reading-section-title" data-route-title></h2>
+      <p class="reading-muted" data-route-description></p>
+      <div class="reading-map" data-map>
+        <canvas aria-hidden="true"></canvas>
+        <ol class="reading-steps" aria-label="Suggested reading order" data-steps></ol>
+        <div class="reading-detour" data-detour hidden></div>
+        <div class="reading-branches" data-branches hidden>
+          <h3 class="reading-section-title">Explore connections</h3>
+          <ul class="reading-nodes" data-neighbors></ul>
+          <button class="reading-more" type="button" data-more hidden></button>
+        </div>
+      </div>
+    </section>
+    <aside class="reading-detail" aria-label="Selected record">
+      <button class="reading-back" type="button" data-back hidden>Back one step</button>
+      <div data-detail aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <noscript>
+    {graph.paths.map(path => <section class="split-section">
+      <h2>{path.label}</h2>
+      <div>
+        <p>{path.description}</p>
+        <ol class="row-list">{path.papers.map(step => {
+          const paper = graph.nodes.find(node => node.id === step.node)!;
+          return <li><a href={paper.url}>{paper.title}</a><p>{step.note}</p></li>;
+        })}</ol>
+      </div>
+    </section>)}
+  </noscript>
+  <template data-local-links>
+    {graph.nodes.filter(node => node.url.startsWith('https://factslab.io/')).map(node => <a href={node.url} data-node={node.id}></a>)}
+  </template>
+  <script type="application/json" data-reading-graph set:html={data}></script>
+</reading-network>
+
+<script>
+  type Kind = 'paper' | 'dataset' | 'software';
+  type NodeRecord = {
+    id: string; kind: Kind; title: string; url: string; evidence: string; year?: string;
+    authors?: string[]; description?: string;
+    record?: { service: string; url: string; uri: string; cid: string; abstract?: string; keywords?: string[]; fields?: [string, string | number][] };
+  };
+  type Edge = { to: string; kind: 'documented' | 'content'; reasons?: string[] };
+  type Trail = { id: string; label: string; description: string; papers: { node: string; note: string }[] };
+  type Graph = { nodes: NodeRecord[]; paths: Trail[]; connections: Record<string, Edge[]> };
+  const labels = { paper: 'Paper', dataset: 'Dataset', software: 'Code' };
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string) {
+    const item = document.createElement(tag);
+    if (text) item.textContent = text;
+    if (className) item.className = className;
+    return item;
+  }
+
+  class ReadingNetwork extends HTMLElement {
+    private resize?: ResizeObserver;
+    connectedCallback() {
+      const query = <T extends HTMLElement>(name: string) => this.querySelector<T>('[data-' + name + ']')!;
+      const graph: Graph = JSON.parse(query('reading-graph').textContent!);
+      const records = new Map(graph.nodes.map(node => [node.id, node]));
+      for (const anchor of query<HTMLTemplateElement>('local-links').content.querySelectorAll('a')) {
+        const record = records.get(anchor.dataset.node!);
+        if (record) record.url = anchor.getAttribute('href')!;
+      }
+      const initial = new URLSearchParams(location.search);
+      let path = graph.paths.find(item => item.id === initial.get('path')) || graph.paths[0];
+      let selected = records.has(initial.get('node') || '') ? initial.get('node')! : path.papers[0].node;
+      let incoming: Edge | undefined;
+      const historyStack: { selected: string; incoming?: Edge }[] = [];
+      let expanded = false;
+      const steps = query('steps');
+      const neighbors = query('neighbors');
+      const detour = query('detour');
+      const map = query('map');
+      const canvas = map.querySelector('canvas')!;
+      const detail = query('detail');
+      const more = query<HTMLButtonElement>('more');
+      const back = query<HTMLButtonElement>('back');
+      const pathButtons = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-path]'));
+      const focusDetail = () => {
+        const heading = detail.querySelector('h2');
+        heading?.focus({ preventScroll: true });
+        if (matchMedia('(max-width: 51rem)').matches) heading?.scrollIntoView({ block: 'nearest' });
+      };
+      const writeLocation = () => {
+        const url = new URL(location.href);
+        url.searchParams.set('path', path.id);
+        url.searchParams.set('node', selected);
+        history.replaceState(history.state, '', url);
+      };
+      const choose = (id: string, edge?: Edge) => {
+        if (id === selected) return;
+        historyStack.push({ selected, incoming });
+        selected = id;
+        incoming = edge;
+        expanded = false;
+        render();
+        writeLocation();
+        focusDetail();
+      };
+
+      function card(record: NodeRecord, step?: number, edge?: Edge) {
+        const button = el('button', undefined, 'reading-node');
+        button.type = 'button';
+        button.dataset.node = record.id;
+        button.setAttribute('aria-pressed', String(selected === record.id));
+        const meta = step === undefined ? labels[record.kind] : 'Step ' + step;
+        button.append(el('span', [meta, record.year].filter(Boolean).join(' · '), 'reading-node-meta'));
+        button.append(el('strong', record.title, 'reading-node-title'));
+        if (edge) {
+          button.dataset.edge = edge.kind;
+          const relation = edge.kind === 'documented' ? 'Documented link' : edge.reasons?.slice(0, 2).join(', ');
+          button.append(el('span', relation, 'reading-node-relation'));
+        }
+        button.onclick = () => choose(record.id, edge);
+        return button;
+      }
+
+      function sourceRecord(record: NonNullable<NodeRecord['record']>) {
+        const disclosure = el('details', undefined, 'reading-record');
+        disclosure.append(el('summary', record.service === 'Chive' ? 'Chive eprint' : 'Layers corpus'));
+        if (record.abstract) {
+          disclosure.append(el('h3', 'Abstract'), el('p', record.abstract));
+        }
+        if (record.keywords?.length) {
+          const list = el('ul', undefined, 'reading-keywords');
+          record.keywords.forEach(keyword => list.append(el('li', keyword)));
+          disclosure.append(list);
+        }
+        if (record.fields?.length) {
+          const metadata = el('dl', undefined, 'metadata');
+          for (const [label, value] of record.fields) {
+            metadata.append(el('dt', label), el('dd', typeof value === 'number' ? value.toLocaleString('en-US') : value));
+          }
+          disclosure.append(metadata);
+        }
+        const source = el('a', record.service === 'Chive' ? 'Open on Chive' : 'Open the dataset record');
+        source.href = record.url;
+        if (record.service === 'Layers') source.href = records.get('dataset:aspect-is-not-fixed')!.url;
+        const actions = el('p');
+        actions.append(source);
+        disclosure.append(actions);
+        const identifiers = el('details', undefined, 'reading-record');
+        const ids = el('dl', undefined, 'metadata');
+        ids.append(el('dt', 'AT URI'), el('dd', record.uri), el('dt', 'CID'), el('dd', record.cid));
+        identifiers.append(el('summary', 'Record identifiers'), ids);
+        disclosure.append(identifiers);
+        return disclosure;
+      }
+
+      function render() {
+        const record = records.get(selected)!;
+        const position = path.papers.findIndex(step => step.node === selected);
+        pathButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.path === path.id)));
+        query('route-title').textContent = path.label + ' path';
+        query('route-description').textContent = path.description;
+        steps.replaceChildren(...path.papers.map((step, index) => {
+          const item = el('li');
+          item.append(card(records.get(step.node)!, index + 1));
+          return item;
+        }));
+        detour.hidden = position !== -1;
+        detour.replaceChildren(...(position === -1 ? [card(record)] : []));
+        const routeIds = new Set(path.papers.map(step => step.node));
+        const branches = (graph.connections[selected] || []).filter(link => !routeIds.has(link.to));
+        const limit = expanded ? branches.length : 4;
+        neighbors.replaceChildren(...branches.slice(0, limit).map(edge => {
+          const item = el('li');
+          item.append(card(records.get(edge.to)!, undefined, edge));
+          return item;
+        }));
+        query('branches').hidden = branches.length === 0;
+        more.hidden = branches.length <= 4;
+        more.textContent = expanded ? 'Show fewer connections' : 'Show ' + (branches.length - 4) + ' more connections';
+        more.setAttribute('aria-expanded', String(expanded));
+        back.hidden = historyStack.length === 0;
+
+        const title = el('h2', record.title, 'reading-detail-title');
+        title.tabIndex = -1;
+        const context = [labels[record.kind], record.year].filter(Boolean).join(' · ');
+        detail.replaceChildren(el('p', context, 'reading-node-meta'), title);
+        if (record.authors?.length) detail.append(el('p', record.authors.join(', '), 'reading-muted'));
+        if (position !== -1 && path.papers[position].note) detail.append(el('p', path.papers[position].note));
+        if (record.description) detail.append(el('p', record.description));
+        if (incoming?.kind === 'content') detail.append(el('p', 'Shared terms include ' + incoming.reasons?.join(', ') + '.', 'reading-muted'));
+        if (incoming?.kind === 'documented') detail.append(el('p', 'Linked by a publication or a released data record.', 'reading-muted'));
+        detail.append(el('p', 'Content indexed from ' + record.evidence.toLowerCase() + '.', 'reading-muted'));
+        const open = el('a', { paper: 'Open paper entry', dataset: 'Open dataset', software: 'Open repository' }[record.kind]);
+        open.href = record.url;
+        detail.append(open);
+        if (record.record) detail.append(sourceRecord(record.record));
+        const next = position >= 0 && path.papers[position + 1];
+        if (next) {
+          const button = el('button', 'Next paper in this path', 'reading-next');
+          button.type = 'button';
+          button.onclick = () => choose(next.node);
+          detail.append(button);
+        }
+        requestAnimationFrame(draw);
+      }
+
+      function draw() {
+        const rect = map.getBoundingClientRect();
+        const context = canvas.getContext('2d');
+        if (!rect.width || !rect.height || !context) return;
+        const ratio = devicePixelRatio || 1;
+        canvas.width = Math.round(rect.width * ratio);
+        canvas.height = Math.round(rect.height * ratio);
+        context.scale(ratio, ratio);
+        const style = getComputedStyle(map);
+        const xy = (node: HTMLElement) => {
+          const rectForNode = node.getBoundingClientRect();
+          return { x: rectForNode.left - rect.left, y: rectForNode.top - rect.top, width: rectForNode.width, height: rectForNode.height };
+        };
+        const nodes = Array.from(steps.querySelectorAll<HTMLButtonElement>('button'));
+        const stroke = (x: number, y: number, points: [number, number][], dashed = false) => {
+          context.strokeStyle = style.getPropertyValue(dashed ? '--rule' : '--green').trim();
+          context.lineWidth = 1.2;
+          context.setLineDash(dashed ? [3, 4] : []);
+          context.beginPath();
+          context.moveTo(x, y);
+          for (const [nextX, nextY] of points) context.lineTo(nextX, nextY);
+          context.stroke();
+        };
+        nodes.slice(0, -1).forEach((first, index) => {
+          const a = xy(first);
+          const b = xy(nodes[index + 1]);
+          if (b.x > a.x + a.width) {
+            const y = b.y + b.height / 2;
+            const x = b.x - 3;
+            stroke(a.x + a.width, y, [[x, y]]);
+            stroke(x - 4, y - 3, [[x, y], [x - 4, y + 3]]);
+          } else {
+            const x = b.x + b.width / 2;
+            const y = b.y - 3;
+            stroke(x, a.y + a.height, [[x, y]]);
+            stroke(x - 3, y - 4, [[x, y], [x + 3, y - 4]]);
+          }
+        });
+        const active = map.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+        if (!active) return;
+        const a = xy(active);
+        const x = a.x + a.width / 2;
+        const y = a.y + a.height;
+        const heading = neighbors.previousElementSibling?.getBoundingClientRect();
+        const railY = heading ? heading.bottom - rect.top + 7 : y + 12;
+        neighbors.querySelectorAll<HTMLButtonElement>('button').forEach(button => {
+          const b = xy(button);
+          const target = b.x + b.width / 2;
+          stroke(x, y, [[x, railY], [target, railY], [target, b.y]], button.dataset.edge === 'content');
+        });
+      }
+
+      pathButtons.forEach(button => {
+        button.onclick = () => {
+          const next = graph.paths.find(item => item.id === button.dataset.path);
+          if (!next || next.id === path.id) return;
+          path = next;
+          selected = path.papers[0].node;
+          incoming = undefined;
+          historyStack.length = 0;
+          expanded = false;
+          render();
+          writeLocation();
+        };
+      });
+      back.onclick = () => {
+        const previous = historyStack.pop();
+        if (!previous) return;
+        ({ selected, incoming } = previous);
+        expanded = false;
+        render();
+        writeLocation();
+        focusDetail();
+      };
+      more.onclick = () => { expanded = !expanded; render(); };
+      query('picker').hidden = false;
+      query('workspace').hidden = false;
+      render();
+      this.resize = new ResizeObserver(draw);
+      this.resize.observe(map);
+    }
+
+    disconnectedCallback() { this.resize?.disconnect(); }
+  }
+  if (!customElements.get('reading-network')) customElements.define('reading-network', ReadingNetwork);
+</script>
 
 <style is:global>
-  .rp {
-    margin-bottom: var(--space-12);
+  .reading-network { display: block; }
+  .reading-network .reading-path-picker { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-block: .25rem 1.65rem; }
+  .reading-network .reading-path-picker [role="group"] { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .reading-network .reading-path-picker button,
+  .reading-network :is(.reading-back, .reading-more, .reading-next) {
+    min-height: 44px; padding: .35rem .75rem; font: 550 .875rem/1.3 var(--sans);
+    color: var(--ink); background: transparent; border: 1px solid var(--control-rule); border-radius: 2px; cursor: pointer;
   }
-
-  .rp-header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    margin-bottom: var(--space-6);
+  .reading-network .reading-path-picker button[aria-pressed="true"] { background: var(--rail); color: var(--rail-ink); border-color: var(--rail); }
+  .reading-network .reading-workspace { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(17rem, 1fr); column-gap: clamp(1.5rem, 4vw, 3.5rem); }
+  .reading-network .reading-section-title { font: 650 1.15rem/1.25 var(--sans); letter-spacing: -.028em; margin: 0 0 .35rem; }
+  .reading-network .reading-muted { color: var(--muted); font-size: .94rem; margin-block: 0 .75rem; }
+  .reading-network .reading-map { position: relative; isolation: isolate; }
+  .reading-network canvas { position: absolute; inset: 0; height: 100%; width: 100%; pointer-events: none; z-index: -1; }
+  .reading-network :is(.reading-nodes, .reading-steps) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.1rem; }
+  .reading-network :is(.reading-nodes, .reading-steps) li { display: flex; min-width: 0; }
+  .reading-network .reading-node {
+    width: 100%; text-align: left; padding: .65rem .78rem; min-height: 6rem;
+    display: flex; flex-direction: column; gap: .32rem;
+    border: 1px solid var(--control-rule); background: var(--paper); color: var(--ink); border-radius: 2px; cursor: pointer;
   }
-
-  .rp-label {
-    font-size: var(--text-xs);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-    white-space: nowrap;
+  .reading-network .reading-node[aria-pressed="true"] { background: var(--rail); border-color: var(--rail); color: var(--rail-ink); }
+  .reading-network .reading-node:hover { border-color: var(--green); }
+  .reading-network .reading-node-meta { color: var(--muted); font-size: .79rem; font-variant-numeric: tabular-nums; }
+  .reading-network .reading-node[aria-pressed="true"] .reading-node-meta { color: var(--rail-muted); }
+  .reading-network .reading-node-title { font-size: .91rem; line-height: 1.28; }
+  .reading-network .reading-node-relation { color: var(--muted); font-size: .77rem; line-height: 1.3; }
+  .reading-network .reading-detour { max-width: 23rem; margin: 1.1rem 0; }
+  .reading-network .reading-branches { margin-top: 1.4rem; }
+  .reading-network .reading-branches h3 { display: inline-block; position: relative; padding-right: .7rem; background: var(--paper); margin: 0 0 1rem; }
+  .reading-network .reading-more { margin-top: .8rem; }
+  .reading-network .reading-detail { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(1rem, 3vw, 2.5rem); min-width: 0; }
+  .reading-network .reading-detail-title { font: 650 1.45rem/1.14 var(--sans); letter-spacing: -.035em; margin: .25rem 0 .65rem; }
+  .reading-network .reading-detail p { margin-bottom: .5rem; }
+  .reading-network .reading-detail a { color: var(--green); text-decoration: underline; }
+  .reading-network .reading-next { display: block; margin-top: .9rem; }
+  .reading-network .reading-back { margin-bottom: .75rem; }
+  .reading-network .reading-record { margin: .85rem 0; padding: .45rem 0; border-block-start: 1px solid var(--line); font-size: .875rem; }
+  .reading-network .reading-record summary { padding-block: .4rem; color: var(--green); cursor: pointer; font-weight: 650; }
+  .reading-network .reading-record h3 { margin-block: .5rem; font: 650 1rem/1.2 var(--sans); }
+  .reading-network .reading-record dd { overflow-wrap: anywhere; }
+  .reading-network .reading-keywords { display: flex; flex-wrap: wrap; gap: .3rem .8rem; color: var(--muted); margin-bottom: .55rem; }
+  @media (max-width: 51rem) {
+    .reading-network .reading-workspace { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .reading-network .reading-detail { border-inline-start: 0; border-block-start: 1px solid var(--line); padding: 1.1rem 0 0; }
+    .reading-network .reading-branches { margin-top: 1.15rem; }
   }
-
-  .rp-divider {
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  .rp-row {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-8) var(--space-12);
-  }
-
-  @media (max-width: 640px) {
-    .rp-row { grid-template-columns: 1fr; gap: var(--space-6); }
-  }
-
-  .rp-col-title {
-    font-size: var(--text-sm);
-    font-weight: 600;
-    margin-bottom: var(--space-3);
-    padding-bottom: var(--space-2);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .rp-item {
-    margin-bottom: var(--space-3);
-  }
-
-  .rp-item-title {
-    font-size: var(--text-xs);
-    line-height: 1.4;
-  }
-
-  .rp-item-note {
-    font-size: 0.65rem;
-    color: var(--accent);
-    font-style: italic;
-    margin-top: 1px;
+  @media (max-width: 35rem) {
+    .reading-network .reading-steps { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+    .reading-network .reading-nodes { grid-template-columns: repeat(2,minmax(0, 1fr)); gap: .7rem; }
+    .reading-network .reading-node { min-height: 4.25rem; }
   }
 </style>

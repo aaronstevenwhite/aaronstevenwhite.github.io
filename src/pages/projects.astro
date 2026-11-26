@@ -1,18 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
-import { infrastructure } from '../lib/research-stack';
+import { labProjectUrl, researchProjects } from '../lib/research-projects';
+import { aspect } from '../lib/research-stack';
 ---
-<Base title="Projects" description="Research infrastructure for schemas, eprints, and linguistic data.">
+<Base title="Research projects" activeNav="projects" description="Research projects in computational semantics.">
   <div class="frame">
-    <header class="page-top"><h1>Projects</h1><p>Research infrastructure for schemas, eprints, and linguistic data.</p></header>
-    {infrastructure.map(project => <section class="split-section" id={project.id}>
+    <header class="page-top"><h1>Research projects</h1><p>Collaborative research in computational semantics.</p></header>
+    {researchProjects.map(project => <section class="split-section" id={project.id}>
       <h2>{project.title}</h2>
       <div class="prose">
         <p>{project.description}</p>
-        <p>{project.role}</p>
-        <a href={project.website}>{project.title} website</a>
-        <p><a href={'https://factslab.io/projects/' + project.id + '/'}>Project record at FACTS.lab</a></p>
+        <ul class="row-list">
+          <li><a href={labProjectUrl(project.id)}>Project page at FACTS.lab</a></li>
+          {project.datasetGroup && <li><a href={'/data/?' + new URLSearchParams({ filter: project.datasetGroup })}>Project datasets</a></li>}
+          {project.id === 'supermereo' && <li><a href={'https://factslab.io/data/' + aspect.id + '/'}>{aspect.title} (dataset)</a></li>}
+        </ul>
       </div>
     </section>)}
+    <p class="home-more"><a class="index-link" href="/data/">Dataset catalogue</a></p>
+    <p><a class="index-link" href="/papers/reading-paths/">Explore connections across papers, data, and code</a></p>
   </div>
 </Base>
+<script>
+  import { infrastructure } from '../lib/research-stack';
+  function openSoftwareAnchor() {
+    if (infrastructure.some(tool => location.hash === '#' + tool.id)) {
+      location.replace('/code/' + location.hash);
+    }
+  }
+  openSoftwareAnchor();
+  document.addEventListener('astro:page-load', openSoftwareAnchor);
+</script>

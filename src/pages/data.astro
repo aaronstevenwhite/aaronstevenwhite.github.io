@@ -11,9 +11,9 @@ const entries: Dataset[] = [{
 }, ...datasets];
 const groups = [...new Set(entries.map(dataset => dataset.project || 'Other'))];
 ---
-<Base title="Data" activeNav="data" description="Datasets and explorers by Aaron Steven White.">
+<Base title="Dataset catalogue" activeNav="projects" description="Datasets and explorers by Aaron Steven White.">
   <div class="frame">
-    <header class="page-top"><h1>Data</h1><p>Datasets, linguistic annotations, and tools for exploring them.</p></header>
+    <header class="page-top"><a class="back-link" href="/projects/">Research projects</a><h1>Dataset catalogue</h1><p>Datasets and linguistic annotations by project.</p></header>
     <RecordFilter field="Project" options={groups} subject="datasets" target="data-results" />
     <div id="data-results">
       {groups.map(group => <section class="split-section" data-filter-section>
@@ -29,6 +29,7 @@ const groups = [...new Set(entries.map(dataset => dataset.project || 'Other'))];
                 {Object.entries({ Task: item.task, Annotation: item.annotation, 'Source corpus': item.source_corpus, Platform: item.platform }).map(([label, value]) => value && <Fragment><dt>{label}</dt><dd>{value}</dd></Fragment>)}
                 {item.paper_url && <Fragment><dt>Paper</dt><dd><a href={item.paper_url}>{item.paper || 'Paper'}</a></dd></Fragment>}
               </dl>
+              <a href={'/papers/reading-paths/?' + new URLSearchParams({ node: 'dataset:' + (item.name === aspect.title ? aspect.id : item.name) })}>Explore connections</a>
             </details>}
           </li>)}
         </ul></div>
