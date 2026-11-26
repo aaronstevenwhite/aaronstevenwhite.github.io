@@ -149,7 +149,8 @@ img { display: block; max-width: 100%; height: auto; }
   .home-index a:nth-child(2) { border-block-start: 1px solid var(--line); }
   .wordmark { font-size: 1rem; }
   .split-section { grid-template-columns: 1fr; }
-  .site-links { column-gap: .85rem; }
+  .site-links { column-gap: .55rem; }
+  .site-links a { font-size: .8125rem; }
   .site-tools { gap: .25rem; }
   .site-tools a { padding-inline-end: .55rem; }
 }
