@@ -52,7 +52,6 @@ body :is(.repo-card, .course-card, .data-card, .data-feature):hover { box-shadow
 body .data-feature { background: var(--plate); }
 body .data-feature-viz, body .data-feature-eyebrow { display: none; }
 body :is(.code-stat, .paper-tag, .year-label, .now-date, .pres-year, .data-pill) { font-family: var(--sans); font-variant-numeric: tabular-nums; }
-body .site-search a { color: var(--green); }
 body .row-list > li > :first-child { margin-top: 0; }
 body .split-section > h2 { margin: 0; }
 body .home-news-date { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }

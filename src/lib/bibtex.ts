@@ -73,7 +73,9 @@ function formatPages(pages: string | undefined): string {
 function formatCitation(entry: BibEntry): string {
   const authors = entry.authors;
   let authorStr: string;
-  if (authors.length <= 3) {
+  if (!authors.length) {
+    authorStr = '';
+  } else if (authors.length <= 3) {
     authorStr = authors.length === 1
       ? authors[0]
       : authors.slice(0, -1).join(', ') + ' & ' + authors[authors.length - 1];
@@ -90,8 +92,8 @@ function formatCitation(entry: BibEntry): string {
   const num = entry.number ? `(${entry.number})` : '';
   const pages = formatPages(entry.pages);
   const pagesStr = pages ? `, ${pages}` : '';
-
-  return `${authorStr}. ${entry.year}. ${entry.title}. ${venue}${vol}${num}${pagesStr}.`.replace(/\.\.$/, '.');
+  return [authorStr, entry.year, entry.title, venue + vol + num + pagesStr].filter(Boolean)
+    .map(part => /[.!?]$/.test(part) ? part : part + '.').join(' ');
 }
 
 let _cache: Map<string, BibEntry> | null = null;

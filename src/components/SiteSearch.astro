@@ -25,8 +25,12 @@
   .site-search input { width: 100%; }
   .site-search p { margin: .8rem 0 .35rem; font-size: .875rem; color: var(--muted); }
   ul { padding: 0; margin: 0; list-style: none; }
-  li { border-top: 1px solid var(--line); }
-  li :global(a) { display: block; padding: .65rem 0; text-decoration: none; }
-  li :global(a:hover strong), li :global(a:focus-visible strong) { text-decoration: underline; }
-  li :global(small) { display: block; color: var(--muted); font-size: .83rem; margin-top: .12rem; }
+  .site-search[open] { display: flex; flex-direction: column; }
+  .site-search select { align-self: flex-start; }
+  ul { overflow: auto; min-height: 0; overscroll-behavior: contain; }
+  .site-search :global(li) { border-top: 1px solid var(--line); }
+  .site-search :global(li a) { display: block; padding: .65rem .25rem; color: var(--ink); text-decoration: none; }
+  .site-search :global(li a:hover strong), .site-search :global(li a:focus-visible strong) { text-decoration: underline; }
+  .site-search :global(li a:focus-visible) { outline-offset: -2px; }
+  .site-search :global(li small) { display: block; color: var(--muted); font-size: .83rem; margin-top: .12rem; }
 </style>
