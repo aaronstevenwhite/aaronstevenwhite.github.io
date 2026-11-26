@@ -1,5 +1,17 @@
 papers:
   - citation: "bib"
+    bib_key: "white_aspect_2026"
+    tags: ["semantic-theory", "computational-psycholinguistics", "datasets-evaluation"]
+    chive_uri: "at://did:plc:34mbm5v3umztwvvgnttvcz6e/pub.chive.eprint.submission/3n35m52m6ls2h"
+    links:
+    - label: "data"
+      href: "https://factslab.io/data/aspect-is-not-fixed/"
+    - label: "code"
+      href: "https://github.com/SuperMereo/aspect-is-not-fixed"
+    - label: "bib"
+      href: "/assets/bibliography/white_aspect_2026.bib"
+
+  - citation: "bib"
     bib_key: "walden_cross-document_2025"
     tags: ["information-extraction", "datasets-evaluation"]
     links:

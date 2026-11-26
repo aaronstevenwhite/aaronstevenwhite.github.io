@@ -28,7 +28,8 @@ export function GET() {
   const records: CatalogRecord[] = [...new Map(sourcePapers.map((paper, index) => [paper.bib_key || 'unkeyed-' + index, paper])).entries()].flatMap(([key, paper]) => {
     const entry = bibliography.get(key);
     if (!entry && paper.citation === 'bib') return [];
-    const chive = citeChive(paper.chive_uri);
+    const reference = citeChive(paper.chive_uri);
+    const chive = reference?.uri === aspect.chiveUri ? { ...reference, cid: aspect.chiveCid, pds: aspect.chivePds } : reference;
     return [{
       id: 'paper:' + key, kind: 'paper', title: entry?.title || paper.citation.replace(/<[^>]*>/g, ''),
       url: site + '/papers' + (paper.bib_key ? '#' + encodeURIComponent(key) : ''),
@@ -80,7 +81,7 @@ export function GET() {
     id: 'dataset:' + aspect.id, kind: 'dataset', title: aspect.title, url: 'https://factslab.io/data/' + aspect.id + '/',
     description: aspect.description, year: aspect.year, license: aspect.license, version: aspect.version, languages: aspect.languages, methods: aspect.methods,
     contributors: aspect.contributors.map(person => ({ ...person, role: 'author', record: person.name === 'Aaron Steven White' ? personId : undefined })),
-    relations: [{ type: 'relatedTo', target: 'project:layers' }],
+    relations: [{ type: 'relatedTo', target: 'project:layers' }, { type: 'describedBy', target: 'paper:white_aspect_2026' }],
     links: [{ label: 'Paper on Chive', url: chive.web }, { label: 'Source data', url: aspect.source }],
     provenance: { chive, source: aspect.source, layers: { pds: aspect.pds, handle: aspect.handle, collection: aspect.collection, uri: aspect.corpusUri, cid: aspect.corpusCid }, derivedFrom: [aspect.layersCatalogUri, aspect.layersEprintUri, ...aspect.ontologyRefs] },
   });
