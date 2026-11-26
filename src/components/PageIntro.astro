@@ -1,0 +1,9 @@
+---
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<header class="page-intro">
+  <div class:list={['frame', 'page-top', className]}>
+    <slot />
+  </div>
+</header>

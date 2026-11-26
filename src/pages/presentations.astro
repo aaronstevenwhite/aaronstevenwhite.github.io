@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
 import { loadYaml } from '../lib/data';
 import TalkMap from '../components/presentations/TalkMap.astro';
 import SlidePreview from '../components/presentations/SlidePreview.astro';
@@ -25,10 +26,10 @@ const years = yearGroups.map(g => g.year);
 ---
 
 <Base title="Presentations" activeNav="presentations" description="Presentations by Aaron Steven White.">
+  <PageIntro>
+    <h1>Presentations</h1>
+  </PageIntro>
   <div class="presentations-page container">
-    <header class="pres-header section">
-      <h1>Presentations</h1>
-    </header>
 
     <!-- Year filter -->
     <div class="year-filter" id="year-filter">
@@ -74,11 +75,6 @@ const years = yearGroups.map(g => g.year);
 </Base>
 
 <style>
-  .pres-header {
-    padding-top: clamp(2.75rem, 7vw, 6rem);
-    padding-bottom: clamp(1.8rem, 4vw, 3rem);
-  }
-
   .year-filter {
     display: flex;
     flex-wrap: wrap;

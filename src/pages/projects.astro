@@ -1,11 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
 import { labProjectUrl, researchProjects } from '../lib/research-projects';
 import { aspect } from '../lib/research-stack';
 ---
 <Base title="Research projects" activeNav="projects" description="Research projects in computational semantics.">
+  <PageIntro>
+    <h1>Research projects</h1>
+    <p>Collaborative research in computational semantics.</p>
+  </PageIntro>
   <div class="frame">
-    <header class="page-top"><h1>Research projects</h1><p>Collaborative research in computational semantics.</p></header>
     {researchProjects.map(project => <section class="split-section" id={project.id}>
       <h2>{project.title}</h2>
       <div class="prose">

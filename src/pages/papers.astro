@@ -1,6 +1,7 @@
 ---
 import { citeChive } from '../lib/catalog';
 import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
 import PaperViews from '../components/papers/PaperViews.astro';
 import readingGraph from '../data/paper-graph.json';
 import AbstractTooltip from '../components/papers/AbstractTooltip.astro';
@@ -15,6 +16,7 @@ interface PaperLink {
 
 interface Paper {
   citation: string;
+  title?: string;
   bib_key?: string;
   tags: string[];
   links: PaperLink[];
@@ -54,6 +56,10 @@ const resolvedPapers = papers
       citationText = p.citation;
     }
     const year = bibEntry?.year || citationText.match(/\b(19|20)\d{2}\b/)?.[0] || '????';
+    const title = (p.title || bibEntry?.title || '').trim();
+    const titleStart = title ? citationText.indexOf(title, citationText.indexOf(year) + year.length) : -1;
+    const citationDetails = titleStart < 0 ? '' :
+      citationText.slice(0, titleStart) + citationText.slice(titleStart + title.length).replace(/^\./, '').trimStart();
     const abstract = p.bib_key ? getAbstract(p.bib_key) : undefined;
     const rawBib = p.bib_key ? getRawBibtex(p.bib_key) : '';
     const apa = bibEntry ? formatAPA(bibEntry) : '';
@@ -61,7 +67,7 @@ const resolvedPapers = papers
     const chive = citeChive(p.chive_uri);
     const links = [...(p.links || []).map((l: PaperLink) => ({ ...l, label: decodeLabel(l.label) })), ...(chive ? [{ href: chive.web, label: 'Chive' }] : [])];
 
-    return { ...p, citationText, year, abstract, rawBib, apa, links, relatedPapers: [] as { citationText: string; bib_key: string }[] };
+    return { ...p, title: titleStart < 0 ? '' : title, citationText, citationDetails, year, abstract, rawBib, apa, links, relatedPapers: [] as { citationText: string; bib_key: string }[] };
   })
   .filter((p): p is NonNullable<typeof p> => p !== null);
 
@@ -104,10 +110,10 @@ for (const topic of topics) {
 ---
 
 <Base title="Papers" activeNav="papers" description="Publications by Aaron Steven White.">
+  <PageIntro>
+    <h1>Papers</h1>
+  </PageIntro>
   <div class="papers-page container">
-    <header class="papers-header section">
-      <h1>Papers</h1>
-    </header>
 
     <PaperViews />
 
@@ -150,9 +156,12 @@ for (const topic of topics) {
                   data-bib-key={paper.bib_key || ''}
                 >
                   <div class="paper-citation">
-                    <button class="paper-title-btn" aria-expanded="false">
-                      <span set:html={paper.citationText} />
-                    </button>
+                    <h2 class="paper-title">
+                      <button type="button" class:list={['paper-title-btn', { 'citation-fallback': !paper.title }]} aria-expanded="false" aria-controls={`paper-detail-${year}-${i}`}>
+                        {paper.title ? <span>{paper.title}</span> : <span set:html={paper.citationText} />}
+                      </button>
+                    </h2>
+                    {paper.citationDetails && <p class="paper-attribution" set:html={paper.citationDetails} />}
                     <div class="paper-meta">
                       <span class="paper-links">
                         {paper.links?.map(link => (
@@ -171,7 +180,7 @@ for (const topic of topics) {
                   </div>
 
                   <!-- Expandable detail card -->
-                  <div class="paper-detail" hidden>
+                  <div id={`paper-detail-${year}-${i}`} class="paper-detail" hidden>
                     {paper.tags?.length > 0 && <div class="paper-topic-list">{paper.tags?.map(tag => {
                         const topic = topics.find(t => t.tag === tag);
                         return topic ? <span class="paper-tag">{topic.name}</span> : null;
@@ -240,11 +249,6 @@ for (const topic of topics) {
 </Base>
 
 <style>
-  .papers-header {
-    padding-top: clamp(2.75rem, 7vw, 6rem);
-    padding-bottom: clamp(1.8rem, 4vw, 3rem);
-  }
-
   .papers-layout {
     display: grid;
     grid-template-columns: var(--sidebar-width) 1fr;
@@ -254,7 +258,8 @@ for (const topic of topics) {
 
   @media (max-width: 960px) {
     .papers-layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
     }
   }
 
@@ -327,6 +332,7 @@ for (const topic of topics) {
   @media (max-width: 640px) {
     .year-group {
       grid-template-columns: 1fr;
+      gap: .65rem;
     }
   }
 
@@ -374,20 +380,41 @@ for (const topic of topics) {
     transition: all var(--transition-normal);
   }
 
+  .paper-title {
+    margin: 0;
+    font: 650 clamp(1.12rem, 1.9vw, 1.4rem)/1.25 var(--display);
+    letter-spacing: -.03em;
+  }
+
   .paper-title-btn {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) .55rem;
+    gap: .85rem;
+    align-items: baseline;
+    width: 100%;
     background: none;
     border: none;
     text-align: left;
     cursor: pointer;
-    font-family: var(--font-sans);
-    font-size: var(--text-sm);
     color: var(--text);
-    line-height: 1.6;
+    font: inherit;
+    letter-spacing: inherit;
     padding: 0;
     transition: color var(--transition-fast);
   }
 
   .paper-title-btn:hover { color: var(--accent); }
+  .paper-title-btn::after {
+    content: '';
+    width: .43rem;
+    height: .43rem;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: translateY(-.2em) rotate(45deg);
+  }
+  .paper-title-btn[aria-expanded="true"]::after { transform: rotate(225deg); }
+  .paper-title-btn.citation-fallback { font: var(--text-sm)/1.6 var(--sans); letter-spacing: normal; }
+  .paper-attribution { margin: .3rem 0 0; color: var(--muted); font-size: var(--text-sm); }
 
   .paper-meta {
     display: flex;

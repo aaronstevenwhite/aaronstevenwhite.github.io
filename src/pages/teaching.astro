@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
 import { loadYamlSafe } from '../lib/data';
 
 interface Course {
@@ -19,10 +20,10 @@ const teaching = loadYamlSafe<TeachingData>('teaching.yml', { current: [], previ
 ---
 
 <Base title="Teaching" activeNav="teaching" description="Courses taught by Aaron Steven White.">
+  <PageIntro>
+    <h1>Teaching</h1>
+  </PageIntro>
   <div class="teaching-page container">
-    <header class="teaching-header section">
-      <h1>Teaching</h1>
-    </header>
 
     <div class="teaching-content content">
       {teaching.current.length > 0 && (
@@ -73,11 +74,6 @@ const teaching = loadYamlSafe<TeachingData>('teaching.yml', { current: [], previ
 </Base>
 
 <style>
-  .teaching-header {
-    padding-top: clamp(2.75rem, 7vw, 6rem);
-    padding-bottom: clamp(1.8rem, 4vw, 3rem);
-  }
-
   .course-section {
     margin-bottom: var(--space-16);
   }

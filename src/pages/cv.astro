@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
 import { loadYaml, loadYamlSafe } from '../lib/data';
 
 const contact = loadYamlSafe<any>('cv/contact.yml', null);
@@ -41,15 +42,15 @@ const sections = [
 ---
 
 <Base title="CV" activeNav="cv" description="Curriculum Vitae of Aaron Steven White.">
+  <PageIntro>
+    <div class="cv-header-row">
+      <h1>Curriculum Vitae</h1>
+      <a href="/cv.pdf" class="btn" target="_blank" rel="noopener noreferrer">
+        Download PDF &#8599;
+      </a>
+    </div>
+  </PageIntro>
   <div class="cv-page container">
-    <header class="cv-header section">
-      <div class="cv-header-row">
-        <h1>Curriculum Vitae</h1>
-        <a href="/cv.pdf" class="btn" target="_blank" rel="noopener noreferrer">
-          Download PDF &#8599;
-        </a>
-      </div>
-    </header>
 
     {!hasData ? (
       <div class="cv-content content">
@@ -476,11 +477,6 @@ const sections = [
 </Base>
 
 <style>
-  .cv-header {
-    padding-top: clamp(2.75rem, 7vw, 6rem);
-    padding-bottom: clamp(1.8rem, 4vw, 3rem);
-  }
-
   .cv-header-row {
     display: flex;
     align-items: baseline;

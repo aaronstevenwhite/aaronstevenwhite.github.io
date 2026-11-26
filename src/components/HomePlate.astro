@@ -7,8 +7,8 @@ interface Props {
 }
 const { title, description, affiliation, links } = Astro.props;
 ---
-<section class="home-plate" aria-labelledby="home-title">
-  <div class="home-layout frame">
+<section class="page-intro" aria-labelledby="home-title">
+  <div class="home-layout page-top frame">
     <div class="home-name">
       <h1 id="home-title">{title}</h1>
       <p class="home-deck">{description}</p>

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
 import RecordFilter from '../components/RecordFilter.astro';
 import { loadYamlSafe } from '../lib/data';
 import { aspect } from '../lib/research-stack';
@@ -12,8 +13,12 @@ const entries: Dataset[] = [{
 const groups = [...new Set(entries.map(dataset => dataset.project || 'Other'))];
 ---
 <Base title="Dataset catalogue" activeNav="projects" description="Datasets and explorers by Aaron Steven White.">
+  <PageIntro>
+    <a class="back-link" href="/projects/">Research projects</a>
+    <h1>Dataset catalogue</h1>
+    <p>Datasets and linguistic annotations by project.</p>
+  </PageIntro>
   <div class="frame">
-    <header class="page-top"><a class="back-link" href="/projects/">Research projects</a><h1>Dataset catalogue</h1><p>Datasets and linguistic annotations by project.</p></header>
     <RecordFilter field="Project" options={groups} subject="datasets" target="data-results" />
     <div id="data-results">
       {groups.map(group => <section class="split-section" data-filter-section>

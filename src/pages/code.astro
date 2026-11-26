@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
 import { loadYaml } from '../lib/data';
 import { infrastructure } from '../lib/research-stack';
 import RecordFilter from '../components/RecordFilter.astro';
@@ -82,8 +83,11 @@ for (const repos of Object.values(langToRepos)) {
 ---
 
 <Base title="Code" activeNav="code" description="Open source projects by Aaron Steven White.">
+  <PageIntro>
+    <h1>Code</h1>
+    <p>Research software and open-source projects.</p>
+  </PageIntro>
   <div class="frame">
-    <header class="page-top"><h1>Code</h1><p>Research software and open-source projects.</p></header>
     <details class="optional-view">
       <summary>Languages across repositories</summary>
       <div class="language-list">

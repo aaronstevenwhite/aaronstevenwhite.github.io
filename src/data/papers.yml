@@ -241,6 +241,7 @@ papers:
       save: "/bibliography/kane_intensional_2022.bib"
       
   - citation: "Huang, Nick, Aaron Steven White, Chia-Hsuan Liao, Valentine Hacquard, and Jeffrey Lidz. 2022. Syntactic bootstrapping attitude verbs despite impoverished morphosyntax. <i>Language Acquisition</i> 29(1): 27--53."
+    title: "Syntactic bootstrapping attitude verbs despite impoverished morphosyntax"
     tags: ["language-acquisition", "semantic-theory", "computational-psycholinguistics"]
     links:
     - label: "pdf&nbsp;(preprint)"
@@ -479,6 +480,7 @@ papers:
       save: "/bibliography/yan_framework_2019.bib"
     
   - citation: "Yan, Shaorong, and Aaron Steven White. 2019. Understanding Event Related Potentials during Reading Using Pre-Compiled Abstractive Decoders."
+    title: "Understanding Event Related Potentials during Reading Using Pre-Compiled Abstractive Decoders"
     tags: ["computational-psycholinguistics"]
     links:
     - label: "pdf"
@@ -653,6 +655,7 @@ papers:
       save: "/bibliography/white_computational_2016.bib"
 
   - citation: "White, Aaron Steven, Philip Resnik, Valentine Hacquard, and Jeffrey Lidz. 2016. The Contextual Modulation of Semantic Information."
+    title: "The Contextual Modulation of Semantic Information"
     tags: ["computational-psycholinguistics", "language-acquisition"]
     links:
     - label: "pdf"
@@ -661,6 +664,7 @@ papers:
       href: "https://github.com/aaronstevenwhite/SpatialHumanSimulationExperiments"
 
   - citation: "White, Aaron Steven. 2016. The Interaction of Implicativity with the Form and Scope of Negation."
+    title: "The Interaction of Implicativity with the Form and Scope of Negation"
     tags: ["semantic-theory", "computational-psycholinguistics"]
     links:
     - label: "pdf"

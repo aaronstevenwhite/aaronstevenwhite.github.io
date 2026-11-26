@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
 import { loadYaml } from '../../lib/data';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -39,15 +40,15 @@ if (syllabus.assessment?.tracks) {
 ---
 
 <Base title={`${course.number}: ${course.title}`} activeNav="teaching">
+  <PageIntro>
+    <div class="syllabus-meta">
+      <span class="course-number">{course.number}</span>
+      <span class="course-semester">{course.semester}</span>
+    </div>
+    <h1>{course.title}</h1>
+    <p class="syllabus-university">{course.university} &middot; {course.department}</p>
+  </PageIntro>
   <div class="syllabus-page container">
-    <header class="syllabus-header section">
-      <div class="syllabus-meta">
-        <span class="course-number">{course.number}</span>
-        <span class="course-semester">{course.semester}</span>
-      </div>
-      <h1>{course.title}</h1>
-      <p class="syllabus-university">{course.university} &middot; {course.department}</p>
-    </header>
 
     <div class="syllabus-layout">
       <!-- Sticky sidebar TOC -->
@@ -291,11 +292,6 @@ if (syllabus.assessment?.tracks) {
 </Base>
 
 <style>
-  .syllabus-header {
-    padding-top: clamp(2.75rem, 7vw, 6rem);
-    padding-bottom: clamp(1.8rem, 4vw, 3rem);
-  }
-
   .syllabus-meta {
     display: flex;
     gap: var(--space-4);
@@ -322,13 +318,13 @@ if (syllabus.assessment?.tracks) {
 
   .syllabus-layout {
     display: grid;
-    grid-template-columns: 10rem 1fr;
+    grid-template-columns: 10rem minmax(0, 1fr);
     gap: var(--space-12);
     padding-bottom: var(--space-24);
   }
 
   @media (max-width: 960px) {
-    .syllabus-layout { grid-template-columns: 1fr; }
+    .syllabus-layout { grid-template-columns: minmax(0, 1fr); }
   }
 
   .syllabus-toc {
