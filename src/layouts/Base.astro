@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import SiteSignature from '../components/SiteSignature.astro';
 import SiteMast from '../components/SiteMast.astro';
 import SiteSearch from '../components/SiteSearch.astro';
 import ScrollProgress from '../components/ScrollProgress.astro';
@@ -57,7 +58,7 @@ const jsonLd = JSON.stringify(structuredData || { '@context': 'https://schema.or
     <main id="main-content" tabindex="-1"><slot /></main>
     <footer class="site-end">
       <div class="frame">
-        <a class="wordmark" href="/">{name}</a>
+        <a class="wordmark" href="/"><SiteSignature name={name} /></a>
         <nav aria-label="Additional links">
           <a href="/projects/">Research projects</a>
           <a href={sibling.href}>FACTS.lab</a>

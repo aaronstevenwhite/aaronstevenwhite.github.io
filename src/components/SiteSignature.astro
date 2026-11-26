@@ -1,0 +1,33 @@
+---
+interface Props {
+  name: string;
+  display?: boolean;
+}
+const { name, display = false } = Astro.props;
+---
+<span class="signature-text">{name}</span>
+<svg class="signature-art" viewBox={display ? '0 0 480 186' : '0 0 784 92'} aria-hidden="true" focusable="false">
+  <!-- Rounded engraving with a return stroke from the last letter. -->
+  <g transform="translate(10 0) skewX(-7)" fill="none" stroke="currentColor" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 69 25 17 Q27 12 29 17 L51 69 M12 51H42
+             M90 69V39 M90 50C86 42 80 38 73 38 63 38 56 45 56 54S63 70 73 70C80 70 87 65 90 58
+             M103 69V39 M103 53C106 42 113 36 123 40
+             M163 54C163 63 155 70 145 70S127 63 127 54 135 38 145 38 163 45 163 54Z
+             M176 69V39 M176 53C180 43 186 38 194 38 203 38 208 44 208 52V69
+             M271 22C264 16 257 14 249 15 238 16 232 22 232 30 232 39 241 43 250 46 261 50 270 53 270 60 270 68 260 71 251 70 242 70 234 66 229 61
+             M283 24V59C283 67 287 71 294 69 M274 39H296
+             M303 54H333C333 43 327 38 318 38 308 38 302 45 302 54 302 64 310 70 320 70 325 70 330 68 333 65
+             M342 39 358 69 375 39
+             M384 54H414C414 43 408 38 399 38 389 38 383 45 383 54 383 64 391 70 401 70 406 70 411 68 414 65
+             M426 69V39 M426 53C430 43 436 38 444 38 453 38 458 44 458 52V65
+             C458 77 452 82 437 82H39" />
+  </g>
+  <!-- Inscription capitals with fine serifs and asymmetric strokes. -->
+  <g transform={display ? 'translate(0 88) scale(1.26)' : 'translate(486 -3) scale(.82 1.02)'} fill="currentColor">
+    <path d="M0 13H34V15H25L42 60 55 32 48 15H40V13H73V15H66L83 60 102 15H92V13H110V15H105L79 76H76L57 36 39 76H36L12 15H0Z" />
+    <path d="M116 13H147V15H139V42H167V15H159V13H190V15H182V73H190V75H159V73H167V44H139V73H147V75H116V73H124V15H116Z" />
+    <path d="M197 13H228V15H220V73H228V75H197V73H205V15H197Z" />
+    <path d="M234 13H297V31H295C292 20 286 15 278 15H273V73H282V75H249V73H258V15H253C245 15 239 20 236 31H234Z" />
+    <path d="M304 13H358V29H356C353 19 347 15 336 15H327V42H334C342 42 345 39 347 32H349V54H347C345 47 342 44 334 44H327V73H338C350 73 356 67 359 56H361V75H304V73H312V15H304Z" />
+  </g>
+</svg>

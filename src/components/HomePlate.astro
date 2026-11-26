@@ -1,6 +1,8 @@
 ---
+import SiteSignature from './SiteSignature.astro';
+
 interface Props {
-  title: string[];
+  title: string;
   description: string;
   affiliation?: string;
   links: { href: string; label: string }[];
@@ -10,7 +12,7 @@ const { title, description, affiliation, links } = Astro.props;
 <div class="frame">
   <section class="home-plate" aria-labelledby="home-title">
     <div class="home-name">
-      <h1 id="home-title">{title.map((line, index) => <span>{index > 0 && ' '}{line}</span>)}</h1>
+      <h1 id="home-title"><SiteSignature name={title} display /></h1>
       <p class="home-deck">{description}</p>
       {affiliation && <p class="home-affiliation">{affiliation}</p>}
     </div>
