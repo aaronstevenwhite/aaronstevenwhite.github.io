@@ -1,6 +1,4 @@
 ---
-import SiteSignature from './SiteSignature.astro';
-
 interface Props {
   title: string;
   description: string;
@@ -9,16 +7,15 @@ interface Props {
 }
 const { title, description, affiliation, links } = Astro.props;
 ---
-<div class="frame">
-  <section class="home-plate" aria-labelledby="home-title">
+<section class="home-plate" aria-labelledby="home-title">
+  <div class="home-layout frame">
     <div class="home-name">
-      <h1 id="home-title"><SiteSignature name={title} display /></h1>
+      <h1 id="home-title">{title}</h1>
       <p class="home-deck">{description}</p>
       {affiliation && <p class="home-affiliation">{affiliation}</p>}
     </div>
-    <nav class="home-index" aria-labelledby="home-index-title">
-      <h2 id="home-index-title">Browse</h2>
+    <nav class="home-index" aria-label="Browse">
       {links.map(({ href, label }) => <a href={href}>{label}</a>)}
     </nav>
-  </section>
-</div>
+  </div>
+</section>
