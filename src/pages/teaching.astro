@@ -74,8 +74,8 @@ const teaching = loadYamlSafe<TeachingData>('teaching.yml', { current: [], previ
 
 <style>
   .teaching-header {
-    padding-top: calc(var(--space-32) + 60px);
-    padding-bottom: var(--space-8);
+    padding-top: clamp(2.75rem, 7vw, 6rem);
+    padding-bottom: clamp(1.8rem, 4vw, 3rem);
   }
 
   .course-section {

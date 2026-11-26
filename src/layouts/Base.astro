@@ -1,62 +1,73 @@
 ---
 import { ClientRouter } from 'astro:transitions';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-import SearchPalette from '../components/SearchPalette.astro';
+import SiteMast from '../components/SiteMast.astro';
+import SiteSearch from '../components/SiteSearch.astro';
 import ScrollProgress from '../components/ScrollProgress.astro';
 import KeyboardNav from '../components/KeyboardNav.astro';
 import '../styles/global.css';
+import '../styles/konica.css';
+import '../styles/personal.css';
 
-interface Props {
-  title?: string;
-  description?: string;
-  activeNav?: string;
-}
-
-const {
-  title = 'Aaron Steven White',
-  description = 'Computational semantics at the University of Rochester.',
-  activeNav = ''
-} = Astro.props;
-
-const fullTitle = title === 'Aaron Steven White' ? title : `${title} — Aaron Steven White`;
+interface Props { title?: string; description?: string; activeNav?: string; structuredData?: Record<string, unknown> }
+const name = 'Aaron Steven White';
+const { title = name, description = 'Computational semantics at the University of Rochester.', activeNav = '', structuredData } = Astro.props;
+const fullTitle = title === name ? name : title + ' | ' + name;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+const sibling = { href: 'https://factslab.io/', label: 'FACTS.lab' };
+const links = [
+  { href: '/papers', label: 'Papers', id: 'papers' },
+  { href: '/presentations', label: 'Presentations', id: 'presentations' },
+  { href: '/code', label: 'Code', id: 'code' },
+  { href: '/data', label: 'Data', id: 'data' },
+  { href: '/teaching', label: 'Teaching', id: 'teaching' },
+  { href: '/cv', label: 'CV', id: 'cv' },
+];
+const jsonLd = JSON.stringify(structuredData || { '@context': 'https://schema.org', '@type': 'WebSite', name, url: Astro.site?.href }).replace(/</g, '\\u003c');
 ---
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta name="author" content="Aaron Steven White" />
-    <link rel="icon" href="/favicon.ico" />
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-
-    <!-- Theme initialization (prevent flash) -->
-    <script is:inline>
-      (function() {
-        const saved = localStorage.getItem('theme');
-        if (saved) {
-          document.documentElement.setAttribute('data-theme', saved);
-        }
-      })();
-    </script>
-
     <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={name} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/json" title="Research catalogue" href="/research-catalog.json" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <script type="application/ld+json" set:html={jsonLd} />
+    <script is:inline>
+      function restoreAppearance() {
+        try {
+          const saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+        } catch {}
+      }
+      restoreAppearance();
+      document.addEventListener('astro:after-swap', restoreAppearance);
+    </script>
     <ClientRouter />
   </head>
   <body>
     <ScrollProgress />
-    <Nav active={activeNav} />
-    <main>
-      <slot />
-    </main>
-    <Footer />
-    <SearchPalette />
+    <SiteMast name={name} active={activeNav} links={links} sibling={sibling} />
+    <main id="main-content" tabindex="-1"><slot /></main>
+    <footer class="site-end">
+      <div class="frame">
+        <a class="wordmark" href="/">{name}</a>
+        <nav aria-label="Additional links">
+          <a href="/projects/">Projects</a>
+          <a href={sibling.href}>FACTS.lab</a>
+          <a href="mailto:aaron.white@rochester.edu">Email</a>
+          <a href="/research-catalog.json">Research metadata</a>
+        </nav>
+        <small>511A Lattimore Hall, University of Rochester</small>
+      </div>
+    </footer>
+    <SiteSearch />
     <KeyboardNav />
   </body>
 </html>

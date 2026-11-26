@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { infrastructure } from '../lib/research-stack';
+---
+<Base title="Projects" description="Research infrastructure for schemas, eprints, and linguistic data.">
+  <div class="frame">
+    <header class="page-top"><h1>Projects</h1><p>Research infrastructure for schemas, eprints, and linguistic data.</p></header>
+    {infrastructure.map(project => <section class="split-section" id={project.id}>
+      <h2>{project.title}</h2>
+      <div class="prose">
+        <p>{project.description}</p>
+        <p>{project.role}</p>
+        <a href={project.website}>{project.title} website</a>
+        <p><a href={'https://factslab.io/projects/' + project.id + '/'}>Project record at FACTS.lab</a></p>
+      </div>
+    </section>)}
+  </div>
+</Base>

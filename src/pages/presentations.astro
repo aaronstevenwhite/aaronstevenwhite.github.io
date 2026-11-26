@@ -38,7 +38,7 @@ const years = yearGroups.map(g => g.year);
       ))}
     </div>
 
-    <TalkMap />
+    <details class="optional-view"><summary>Map of talks and presentations</summary><TalkMap /></details>
 
     <!-- Presentations list -->
     <div class="pres-list">
@@ -75,8 +75,8 @@ const years = yearGroups.map(g => g.year);
 
 <style>
   .pres-header {
-    padding-top: calc(var(--space-32) + 60px);
-    padding-bottom: var(--space-8);
+    padding-top: clamp(2.75rem, 7vw, 6rem);
+    padding-bottom: clamp(1.8rem, 4vw, 3rem);
   }
 
   .year-filter {

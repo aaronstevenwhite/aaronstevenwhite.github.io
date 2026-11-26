@@ -5,7 +5,7 @@ Personal academic website for Aaron Steven White, built with [Astro](https://ast
 ## Development
 
 ```bash
-npm install
+npm ci
 npm run dev          # http://localhost:4321
 npm run build        # Build to dist/
 ```
@@ -34,6 +34,8 @@ npx tsx scripts/generate-slide-thumbs.ts   # Generate PDF slide thumbnails
 ```
 
 GitHub language stats and commit activity are cached in `src/data/github_languages.json` and `src/data/github_stats.json`.
+
+See [Design and metadata](DESIGN.md) for the shared catalogue, Chive and Layers provenance, and panproto schema generation.
 
 ## Deploy
 

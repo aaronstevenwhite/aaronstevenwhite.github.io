@@ -1,4 +1,5 @@
 ---
+import { citeChive } from '../lib/catalog';
 import Base from '../layouts/Base.astro';
 import ReadingPaths from '../components/papers/ReadingPaths.astro';
 import TopicTimeline from '../components/papers/TopicTimeline.astro';
@@ -57,7 +58,8 @@ const resolvedPapers = papers
     const rawBib = p.bib_key ? getRawBibtex(p.bib_key) : '';
     const apa = bibEntry ? formatAPA(bibEntry) : '';
     // Decode link labels
-    const links = p.links?.map((l: PaperLink) => ({ ...l, label: decodeLabel(l.label) }));
+    const chive = citeChive(p.chive_uri);
+    const links = [...(p.links || []).map((l: PaperLink) => ({ ...l, label: decodeLabel(l.label) })), ...(chive ? [{ href: chive.web, label: 'Chive' }] : [])];
 
     return { ...p, citationText, year, abstract, rawBib, apa, links, relatedPapers: [] as { citationText: string; bib_key: string }[] };
   })
@@ -107,9 +109,7 @@ for (const topic of topics) {
       <h1>Papers</h1>
     </header>
 
-    <ReadingPaths />
-    <TopicTimeline />
-    <CoAuthorGraph />
+    <details class="optional-view"><summary>Reading paths and publication maps</summary><ReadingPaths /><TopicTimeline /><CoAuthorGraph /></details>
 
     <div class="papers-layout">
       <!-- Sidebar filter -->
@@ -135,6 +135,7 @@ for (const topic of topics) {
 
       <!-- Paper list -->
       <div class="papers-list">
+        <div class="personal-paper-filter" hidden><label for="paper-query">Filter by title, author, or keyword</label><input id="paper-query" type="search" autocomplete="off" /><p id="paper-filter-status" role="status"></p></div>
         {years.map(year => (
           <div class="year-group" data-year={year}>
             <div class="year-label">{year}</div>
@@ -143,7 +144,9 @@ for (const topic of topics) {
                 <article
                   class="paper-row"
                   data-tags={paper.tags?.join(',') || ''}
+                  data-search-text={[paper.citationText?.replace(/<[^>]*>/g, ''), paper.tags?.join(' '), paper.abstract].filter(Boolean).join(' ')}
                   data-key={paper.bib_key || `paper-${year}-${i}`}
+                  id={paper.bib_key || undefined}
                   data-bib-key={paper.bib_key || ''}
                 >
                   <div class="paper-citation">
@@ -151,10 +154,6 @@ for (const topic of topics) {
                       <span set:html={paper.citationText} />
                     </button>
                     <div class="paper-meta">
-                      {paper.tags?.map(tag => {
-                        const topic = topics.find(t => t.tag === tag);
-                        return topic ? <span class="paper-tag">{topic.name}</span> : null;
-                      })}
                       <span class="paper-links">
                         {paper.links?.map(link => (
                           <a
@@ -173,6 +172,10 @@ for (const topic of topics) {
 
                   <!-- Expandable detail card -->
                   <div class="paper-detail" hidden>
+                    {paper.tags?.length > 0 && <div class="paper-topic-list">{paper.tags?.map(tag => {
+                        const topic = topics.find(t => t.tag === tag);
+                        return topic ? <span class="paper-tag">{topic.name}</span> : null;
+                      })}</div>}
                     {paper.abstract && (
                       <div class="paper-abstract">
                         <strong>Abstract:</strong> {paper.abstract}
@@ -236,8 +239,8 @@ for (const topic of topics) {
 
 <style>
   .papers-header {
-    padding-top: calc(var(--space-32) + 60px);
-    padding-bottom: var(--space-8);
+    padding-top: clamp(2.75rem, 7vw, 6rem);
+    padding-bottom: clamp(1.8rem, 4vw, 3rem);
   }
 
   .papers-layout {
@@ -270,8 +273,6 @@ for (const topic of topics) {
   .sidebar-heading {
     font-size: var(--text-xs);
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--text-muted);
     margin-bottom: var(--space-2);
   }
@@ -406,7 +407,7 @@ for (const topic of topics) {
   .paper-links {
     display: inline-flex;
     gap: var(--space-2);
-    margin-left: auto;
+    flex-wrap: wrap;
   }
 
   /* Detail card */
@@ -542,28 +543,53 @@ document.addEventListener('astro:page-load', () => {
   const paperRows = document.querySelectorAll('.paper-row');
   const yearGroups = document.querySelectorAll('.year-group');
 
-  topicBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const topic = (btn as HTMLElement).dataset.topic;
+  const filter = document.querySelector<HTMLElement>('.personal-paper-filter');
+  const input = document.querySelector<HTMLInputElement>('#paper-query');
+  const status = document.getElementById('paper-filter-status');
+  if (!filter || !input || !status) return;
+  filter.hidden = false;
+  const supported = new Set(Array.from(topicBtns, button => (button as HTMLElement).dataset.topic));
+  const initial = new URLSearchParams(location.search);
+  let topic = initial.get('topic') || 'all';
+  if (!supported.has(topic)) topic = 'all';
+  input.value = initial.get('q') || '';
+  const fold = (text: string) => text.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  const indexed = Array.from(paperRows, row => fold((row as HTMLElement).dataset.searchText || ''));
 
-      // Update active states
-      topicBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      // Filter papers
-      paperRows.forEach(row => {
-        const tags = (row as HTMLElement).dataset.tags || '';
-        const show = topic === 'all' || tags.split(',').includes(topic!);
-        row.classList.toggle('hidden', !show);
-      });
-
-      // Hide empty year groups
-      yearGroups.forEach(group => {
-        const visible = group.querySelectorAll('.paper-row:not(.hidden)');
-        (group as HTMLElement).style.display = visible.length === 0 ? 'none' : '';
-      });
+  function applyFilters(updateUrl = false) {
+    const words = fold(input!.value.trim()).split(/\s+/).filter(Boolean);
+    let matches = 0;
+    topicBtns.forEach(button => {
+      const selected = (button as HTMLElement).dataset.topic === topic;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', String(selected));
     });
-  });
+    paperRows.forEach((row, index) => {
+      const tags = (row as HTMLElement).dataset.tags?.split(',') || [];
+      const show = (topic === 'all' || tags.includes(topic)) && words.every(word => indexed[index].includes(word));
+      row.classList.toggle('hidden', !show);
+      (row as HTMLElement).hidden = !show;
+      if (show) matches++;
+    });
+    yearGroups.forEach(group => {
+      (group as HTMLElement).hidden = !group.querySelector('.paper-row:not([hidden])');
+    });
+    status!.textContent = matches ? matches + (matches === 1 ? ' paper' : ' papers') : 'No papers match these filters.';
+    if (updateUrl) {
+      const url = new URL(location.href);
+      if (topic === 'all') url.searchParams.delete('topic');
+      else url.searchParams.set('topic', topic);
+      if (input!.value.trim()) url.searchParams.set('q', input!.value.trim());
+      else url.searchParams.delete('q');
+      history.replaceState(history.state, '', url);
+    }
+  }
+  applyFilters();
+  topicBtns.forEach(button => button.addEventListener('click', () => {
+    topic = (button as HTMLElement).dataset.topic || 'all';
+    applyFilters(true);
+  }));
+  input.addEventListener('input', () => applyFilters(true));
 
   // Paper expansion
   document.querySelectorAll('.paper-title-btn').forEach(btn => {
@@ -586,7 +612,12 @@ document.addEventListener('astro:page-load', () => {
       if (!key) return;
       const target = document.querySelector(`.paper-row[data-key="${key}"]`);
       if (!target) return;
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if ((target as HTMLElement).hidden) {
+        topic = 'all';
+        input.value = '';
+        applyFilters(true);
+      }
+      target.scrollIntoView({ block: 'center' });
       const detail = target.querySelector('.paper-detail');
       const btn = target.querySelector('.paper-title-btn');
       if (detail && detail.hasAttribute('hidden')) {
@@ -595,6 +626,14 @@ document.addEventListener('astro:page-load', () => {
       }
     });
   });
+
+  if (location.hash) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.classList.contains('paper-row')) {
+      (target.querySelector('.paper-title-btn') as HTMLButtonElement)?.click();
+      target.scrollIntoView({ block: 'center' });
+    }
+  }
 
   // Cite format copy
   document.querySelectorAll('.cite-option').forEach(btn => {

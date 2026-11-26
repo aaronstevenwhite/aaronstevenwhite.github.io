@@ -1,0 +1,374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Research catalogue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "site",
+    "records"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "site": {
+      "type": "string",
+      "format": "uri"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "url"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "person",
+            "project",
+            "paper",
+            "talk",
+            "software",
+            "dataset",
+            "explorer"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string"
+        },
+        "abstract": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1800
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "venue": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "current",
+            "alumni",
+            "archived",
+            "released",
+            "in-development"
+          ]
+        },
+        "role": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bibliographic": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "volume": {
+              "type": "string"
+            },
+            "issue": {
+              "type": "string"
+            },
+            "pages": {
+              "type": "string"
+            },
+            "publisher": {
+              "type": "string"
+            }
+          }
+        },
+        "contributors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "role"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "record": {
+                "type": "string"
+              },
+              "orcid": {
+                "type": "string",
+                "format": "uri"
+              },
+              "affiliation": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "target"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "memberOf",
+                  "hasMember",
+                  "hasProduct",
+                  "productOf",
+                  "authored",
+                  "cites",
+                  "describedBy",
+                  "sourceOf",
+                  "exploredBy",
+                  "relatedTo"
+                ]
+              },
+              "target": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "identifiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "scheme",
+              "value"
+            ],
+            "properties": {
+              "scheme": {
+                "enum": [
+                  "doi",
+                  "bibtex",
+                  "at-uri",
+                  "orcid",
+                  "github",
+                  "url"
+                ]
+              },
+              "value": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "url"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "mediaType": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "string",
+              "format": "uri"
+            },
+            "snapshot": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "derivedFrom": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "layers": {
+              "$ref": "#/$defs/layers"
+            },
+            "chive": {
+              "$ref": "#/$defs/chive"
+            }
+          }
+        },
+        "funding": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "program": {
+                "type": "string"
+              },
+              "award": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        }
+      }
+    },
+    "layers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pds",
+        "collection"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "handle"
+          ]
+        },
+        {
+          "required": [
+            "uri"
+          ]
+        }
+      ],
+      "properties": {
+        "pds": {
+          "type": "string",
+          "format": "uri"
+        },
+        "collection": {
+          "type": "string",
+          "pattern": "^pub[.]layers[.]"
+        },
+        "handle": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string",
+          "pattern": "^at://"
+        },
+        "cid": {
+          "type": "string"
+        },
+        "projection": {
+          "type": "string",
+          "format": "uri"
+        },
+        "manifest": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "chive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uri"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "pattern": "^at://"
+        },
+        "cid": {
+          "type": "string"
+        },
+        "pds": {
+          "type": "string",
+          "format": "uri"
+        },
+        "web": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    }
+  }
+}

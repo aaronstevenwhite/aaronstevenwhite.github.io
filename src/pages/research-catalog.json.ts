@@ -1,0 +1,88 @@
+import { catalogResponse, citeChive, webUrl, type CatalogRecord, type RecordLink } from '../lib/catalog';
+import { getSearchItems } from '../lib/search-index';
+import { loadBibliography } from '../lib/bibtex';
+import { loadYaml, loadYamlSafe } from '../lib/data';
+import { aspect, infrastructure } from '../lib/research-stack';
+
+const site = 'https://aaronstevenwhite.io';
+const personId = 'person:aswhite';
+type Link = { label: string; href: string };
+type Paper = { bib_key?: string; citation: string; tags?: string[]; links?: Link[]; chive_uri?: string };
+type Dataset = { name: string; version?: string; description?: string; task?: string; annotation?: string; url: string; paper_url?: string };
+
+function linksFor(links: Link[] | undefined): RecordLink[] {
+  return (links || []).flatMap(link => {
+    if (link.label.toLowerCase() === 'bib') return [];
+    const url = webUrl(link.href, site);
+    return url ? [{ label: link.label.replace(/&nbsp;/g, ' '), url }] : [];
+  });
+}
+
+const year = (value: string | undefined) => /^\d{4}$/.test(value ?? '') ? Number(value) : undefined;
+
+export function GET() {
+  const bibliography = loadBibliography();
+  const paperData = loadYaml<Paper[] | { papers: Paper[] }>('papers.yml');
+  const sourcePapers = Array.isArray(paperData) ? paperData : paperData.papers;
+  const { datasets } = loadYamlSafe<{ datasets: Dataset[] }>('cv/resources.yml', { datasets: [] });
+  const records: CatalogRecord[] = [...new Map(sourcePapers.map((paper, index) => [paper.bib_key || 'unkeyed-' + index, paper])).entries()].flatMap(([key, paper]) => {
+    const entry = bibliography.get(key);
+    if (!entry && paper.citation === 'bib') return [];
+    const chive = citeChive(paper.chive_uri);
+    return [{
+      id: 'paper:' + key, kind: 'paper', title: entry?.title || paper.citation.replace(/<[^>]*>/g, ''),
+      url: site + '/papers' + (paper.bib_key ? '#' + encodeURIComponent(key) : ''),
+      year: year(entry?.year), abstract: entry?.abstract, venue: entry?.journal || entry?.booktitle,
+      topics: paper.tags, links: linksFor(paper.links),
+      bibliographic: { key, type: entry?.type, volume: entry?.volume, issue: entry?.number, pages: entry?.pages, publisher: entry?.publisher },
+      contributors: entry?.authors.map(name => ({ name, role: 'author', record: name === 'Aaron Steven White' ? personId : undefined })),
+      identifiers: [
+        ...(paper.bib_key ? [{ scheme: 'bibtex' as const, value: paper.bib_key }] : []),
+        ...(entry?.doi ? [{ scheme: 'doi' as const, value: entry.doi }] : []),
+        ...(chive ? [{ scheme: 'at-uri' as const, value: chive.uri }] : []),
+      ],
+      provenance: chive ? { chive } : undefined,
+    }];
+  });
+  const authored = records.filter(record => record.contributors?.some(contributor => contributor.record === personId));
+  records.push({
+    id: personId, kind: 'person', title: 'Aaron Steven White', url: site + '/', role: 'Associate Professor of Linguistics',
+    relations: [{ type: 'relatedTo', target: 'https://factslab.io/people/aaron-steven-white/' }, ...authored.map(record => ({ type: 'authored' as const, target: record.id }))],
+  });
+  for (const project of infrastructure) records.push({
+    id: 'project:' + project.id, kind: 'project', title: project.title, url: site + '/projects/#' + project.id, description: project.description,
+    links: [{ label: 'Website', url: project.website }, { label: 'Source code', url: project.repository }],
+    relations: [{ type: 'relatedTo', target: 'https://factslab.io/projects/' + project.id + '/' }],
+  });
+  for (const item of getSearchItems().filter(item => item.type === 'Talk' || item.type === 'Code')) {
+    const url = webUrl(item.url, site);
+    if (!url) continue;
+    const kind = item.type === 'Talk' ? 'talk' : 'software';
+    const id = kind + ':' + (item.type === 'Code' ? url : [item.description, item.title, url].join(':'));
+    if (!records.some(record => record.id === id)) records.push({
+      id, kind, title: item.title, url, year: kind === 'talk' ? year(item.description) : undefined,
+      description: kind === 'talk' ? item.keywords : item.description,
+    });
+  }
+  for (const dataset of datasets) {
+    const url = webUrl(dataset.url, site);
+    if (!url) continue;
+    const id = 'dataset:' + dataset.name;
+    if (records.some(record => record.id === id)) continue;
+    const citation = webUrl(dataset.paper_url, site);
+    records.push({ id, kind: 'dataset', title: dataset.name, url, description: dataset.description, version: dataset.version || undefined,
+      methods: [dataset.task, dataset.annotation].flatMap(item => item ? [item] : []),
+      links: citation ? [{ label: 'Paper', url: citation }] : undefined,
+    });
+  }
+  const chive = { ...citeChive(aspect.chiveUri)!, cid: aspect.chiveCid, pds: aspect.chivePds };
+  records.push({
+    id: 'dataset:' + aspect.id, kind: 'dataset', title: aspect.title, url: 'https://factslab.io/data/' + aspect.id + '/',
+    description: aspect.description, year: aspect.year, license: aspect.license, version: aspect.version, languages: aspect.languages, methods: aspect.methods,
+    contributors: aspect.contributors.map(person => ({ ...person, role: 'author', record: person.name === 'Aaron Steven White' ? personId : undefined })),
+    relations: [{ type: 'relatedTo', target: 'project:layers' }],
+    links: [{ label: 'Paper on Chive', url: chive.web }, { label: 'Source data', url: aspect.source }],
+    provenance: { chive, source: aspect.source, layers: { pds: aspect.pds, handle: aspect.handle, collection: aspect.collection, uri: aspect.corpusUri, cid: aspect.corpusCid }, derivedFrom: [aspect.layersCatalogUri, aspect.layersEprintUri, ...aspect.ontologyRefs] },
+  });
+  return catalogResponse(site, records);
+}

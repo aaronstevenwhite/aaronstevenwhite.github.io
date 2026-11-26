@@ -3,7 +3,10 @@
 ---
 
 <script>
+  let binding: AbortController | undefined;
   document.addEventListener('astro:page-load', () => {
+    binding?.abort();
+    binding = new AbortController();
     // Only activate on pages with navigable items
     const items = document.querySelectorAll('.paper-row, .pres-item, .repo-card, .course-card');
     if (items.length === 0) return;
@@ -32,8 +35,8 @@
     document.addEventListener('keydown', (e) => {
       // Don't interfere with search or inputs
       const target = e.target as HTMLElement;
-      if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') return;
-      if (document.getElementById('search-overlay')?.hidden === false) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || target.closest('input, textarea, select, button, a, [contenteditable]')) return;
+      if (document.querySelector('#site-search[open]')) return;
 
       switch (e.key) {
         case 'j':
@@ -60,15 +63,11 @@
           // Also close any expanded paper
           document.querySelectorAll('.paper-detail:not([hidden])').forEach(d => {
             d.setAttribute('hidden', '');
+            d.closest('.paper-row')?.querySelector('.paper-title-btn')?.setAttribute('aria-expanded', 'false');
           });
           break;
-        case '/':
-          // Open search
-          e.preventDefault();
-          document.getElementById('search-trigger')?.click();
-          break;
       }
-    });
+    }, { signal: binding.signal });
   });
 </script>
 
