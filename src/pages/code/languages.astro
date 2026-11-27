@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import CodeViews from '../../components/code/CodeViews.astro';
+import { libraries, catalogueDate } from '../../lib/code-catalogue';
+
+const byLanguage = new Map<string, { name: string; owner: string; path: string; share: number }[]>();
+for (const library of libraries) {
+  const total = library.languages.reduce((sum, item) => sum + item.bytes, 0);
+  for (const { language, bytes } of library.languages) {
+    const rows = byLanguage.get(language) || [];
+    rows.push({ name: library.title, owner: library.owner, path: library.path, share: 100 * bytes / total });
+    byLanguage.set(language, rows);
+  }
+}
+const languages = [...byLanguage.keys()].sort((a, b) => byLanguage.get(b)!.length - byLanguage.get(a)!.length || a.localeCompare(b));
+for (const rows of byLanguage.values()) rows.sort((a,b) => b.share - a.share || a.name.localeCompare(b.name));
+---
+<Base title="Languages" activeNav="code" description="Compare the share of each language across open-source libraries.">
+  <PageIntro>
+    <h1>Languages</h1>
+    <p>Compare each language’s share of a library’s code by GitHub-reported bytes.</p>
+  </PageIntro>
+  <div class="frame" data-language-explorer>
+    <CodeViews active="languages" />
+    <div class="language-options" role="group" aria-label="Language to compare" hidden>
+      {languages.map((language, index) => <button type="button" data-language={language}
+        hidden={index >= 8} data-extra-language={index >= 8 ? '' : undefined}
+        aria-controls="language-comparison" aria-pressed={index === 0 ? 'true' : 'false'}>{language}</button>)}
+      {languages.length > 8 && <button type="button" data-more-languages aria-expanded="false">More languages</button>}
+    </div>
+    {languages.map((language, index) => <section class="language-comparison" id={index === 0 ? 'language-comparison' : undefined}
+      data-language-chart={language} hidden={index !== 0}>
+      <h2>{language}</h2>
+      <ol>
+        {byLanguage.get(language)!.map(({ name, owner, path, share }) => <li>
+          <div class="language-repo"><a href={path}>{name}</a><small>{owner}</small></div>
+          <span class="chart-track" aria-hidden="true"><span style={'inline-size:' + share + '%'}></span></span>
+          <span class="language-share">{share < .1 ? '<0.1%' : share.toFixed(1) + '%'}</span>
+        </li>)}
+      </ol>
+    </section>)}
+    <p class="language-date">GitHub snapshot from <time datetime={catalogueDate}>{catalogueDate}</time></p>
+  </div>
+</Base>
+<style>
+  .language-options { display: flex; flex-wrap: wrap; gap: .15rem .75rem; margin-block: 0 1.4rem; }
+  button { min-height: 44px; padding: .25rem .2rem; border: 0; background: none; color: var(--green); font-size: .92rem; }
+  button[aria-pressed="true"] { color: var(--ink); font-weight: 650; text-decoration: underline; text-decoration-color: var(--index-mark); text-underline-offset: .3em; }
+  .language-comparison { max-width: 53rem; }
+  h2 { margin: 0 0 .9rem; font-size: 1.32rem; }
+  ol { display: grid; gap: .95rem; margin: 0; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: minmax(8rem, 1.1fr) minmax(4rem, 2fr) 4.15rem; align-items: center; gap: .4rem 1rem; }
+  .language-repo { overflow-wrap: anywhere; }
+  small { display: block; color: var(--muted); font-size: .8rem; }
+  .chart-track { display: block; height: .45rem; background: var(--plate); }
+  .chart-track span { display: block; height: 100%; background: var(--green); }
+  .language-share { text-align: end; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .language-date { margin-block: 1.65rem 0; color: var(--muted); font-size: .86rem; }
+  @media (max-width: 32rem) {
+    li { grid-template-columns: minmax(0, 1fr) auto; gap: .35rem .7rem; }
+    .chart-track { grid-column: 1/-1; grid-row: 2; }
+  }
+</style>
+<script>
+  function bindLanguageExplorer() {
+    const root = document.querySelector<HTMLElement>('[data-language-explorer]');
+    if (!root || root.dataset.bound) return;
+    root.dataset.bound = 'true';
+    const controls = root.querySelector<HTMLElement>('.language-options')!;
+    const buttons = [...controls.querySelectorAll<HTMLButtonElement>('[data-language]')];
+    const more = controls.querySelector<HTMLButtonElement>('[data-more-languages]');
+    const toggleMore = (expanded: boolean) => {
+      for (const button of buttons) if (button.hasAttribute('data-extra-language')) button.hidden = !expanded;
+      more?.setAttribute('aria-expanded', String(expanded));
+      if (more) more.textContent = expanded ? 'Fewer languages' : 'More languages';
+    };
+    const charts = [...root.querySelectorAll<HTMLElement>('[data-language-chart]')];
+    const select = (language: string) => {
+      if (!charts.some(chart => chart.dataset.languageChart === language)) return;
+      for (const chart of charts) {
+        chart.hidden = chart.dataset.languageChart !== language;
+        chart.id = chart.hidden ? '' : 'language-comparison';
+      }
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.language === language));
+    };
+    controls.addEventListener('click', event => {
+      if (event.target === more && more) {
+        toggleMore(more.getAttribute('aria-expanded') !== 'true');
+        return;
+      }
+      if (!(event.target instanceof HTMLButtonElement) || !event.target.dataset.language) return;
+      const language = event.target.dataset.language;
+      select(language);
+      const url = new URL(location.href);
+      url.searchParams.set('language', language);
+      history.replaceState(history.state, '', url);
+    });
+    const requested = new URLSearchParams(location.search).get('language');
+    if (requested) {
+      if (buttons.some(button => button.dataset.language === requested && button.hidden)) toggleMore(true);
+      select(requested);
+    }
+    controls.hidden = false;
+  }
+  bindLanguageExplorer();
+  document.addEventListener('astro:page-load', bindLanguageExplorer);
+</script>

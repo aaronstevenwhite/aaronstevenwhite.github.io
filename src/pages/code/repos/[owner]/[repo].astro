@@ -1,0 +1,91 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import PageIntro from '../../../../components/PageIntro.astro';
+import Sparkline from '../../../../components/code/Sparkline.astro';
+import { loadYamlSafe } from '../../../../lib/data';
+import { libraries, connectionsUrl, connections, codeNodes, type Library } from '../../../../lib/code-catalogue';
+
+export function getStaticPaths() {
+  return libraries.map(library => ({
+    params: { owner: library.owner.toLowerCase(), repo: library.name.toLowerCase() },
+    props: { library },
+  }));
+}
+const { library } = Astro.props as { library: Library };
+const activity = loadYamlSafe<Record<string, number[]>>('github_stats.json', {})[library.name];
+const languageBytes = library.languages.reduce((sum, item) => sum + item.bytes, 0);
+const node = codeNodes.find(item => item.id === library.id)!;
+const documented = connections(node).filter(edge => edge.kind === 'documented');
+const homepage = /^https?:\/\//i.test(library.homepage || '') ? library.homepage : null;
+---
+<Base title={library.title} activeNav="code" description={library.description}>
+  <PageIntro>
+    <a class="back-link" href="/code/">All libraries</a>
+    <h1>{library.title}</h1>
+    <p>{library.id}</p>
+    {library.description && <p>{library.description}</p>}
+  </PageIntro>
+  <div class="frame">
+    <p class="library-actions">
+      <a href={library.url}>Open on GitHub</a>
+      {library.tool ? <a href={library.tool.website}>Project website</a> : homepage && <a href={homepage}>Project website</a>}
+      <a href={connectionsUrl(library.id)}>Explore connections</a>
+      {library.bluesky && <a href={library.bluesky}>Bluesky</a>}
+    </p>
+    {(documented.length > 0 || library.tool) && <section class="split-section">
+      <h2>Research connections</h2>
+      <div>
+        {library.tool && <p>{library.tool.role}</p>}
+        {documented.length > 0 && <ul class="library-evidence">
+          {documented.map(edge => <li><a href={edge.node.path}>{edge.node.title}</a><p>{edge.reason} {edge.source && <a href={edge.source}>Evidence</a>}</p></li>)}
+        </ul>}
+      </div>
+    </section>}
+    {library.subjects.length > 0 && <section class="split-section">
+      <h2>Subjects in the documentation</h2>
+      <div>
+        <ul class="library-evidence">
+          {library.subjects.map(subject => <li>{subject.label} <span class="library-muted">· <a href={subject.url}>{subject.term}</a></span></li>)}
+        </ul>
+      </div>
+    </section>}
+    {languageBytes > 0 && <section class="split-section">
+      <h2>Languages</h2>
+      <div>
+        <ul class="library-evidence library-languages">
+          {library.languages.map(({ language, bytes }) => {
+            const share = 100 * bytes / languageBytes;
+            return <li>
+              <a href={'/code/languages/?' + new URLSearchParams({ language })}>{language}</a>
+              <span aria-hidden="true" class="library-bar"><span style={'inline-size:' + share + '%'}></span></span>
+              <span>{share < .1 ? '<0.1%' : share.toFixed(1) + '%'}</span>
+            </li>;
+          })}
+        </ul>
+      </div>
+    </section>}
+    {(library.sources.length > 0 || library.license || activity?.length > 1) && <section class="split-section">
+      <h2>Repository</h2>
+      <div>
+        {library.license && library.license !== 'NOASSERTION' && <p>License <strong>{library.license}</strong></p>}
+        {library.sources.length > 0 && <ul class="library-evidence">
+          {library.sources.map(source => <li><a href={source.url}>{source.file}</a></li>)}
+        </ul>}
+        {activity?.length > 1 && <p class="library-activity">Commit activity snapshot <Sparkline data={activity} /></p>}
+      </div>
+    </section>}
+  </div>
+</Base>
+<style>
+  .library-actions { display: flex; flex-wrap: wrap; gap: .35rem 1.35rem; margin: 0 0 1.9rem; }
+  .library-actions a { display: inline-flex; align-items: center; min-height: 44px; }
+  .library-evidence { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  .library-evidence p { margin: .2rem 0 .45rem; color: var(--muted); }
+  .library-muted { color: var(--muted); font-size: .9rem; }
+  .library-languages { max-width: 34rem; }
+  .library-languages li { display: grid; grid-template-columns: minmax(6.5rem, 1fr) minmax(0, 1.6fr) 3.75rem; gap: .5rem; align-items: center; }
+  .library-languages li > :last-child { text-align: end; font-variant-numeric: tabular-nums; font-size: .9rem; }
+  .library-bar { height: .4rem; background: var(--plate); }
+  .library-bar span { height: 100%; display: block; background: var(--green); }
+  .library-activity { display: flex; align-items: center; gap: .75rem; margin-top: .65rem; }
+</style>

@@ -3,7 +3,6 @@ import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import CoAuthorGraph from '../../components/papers/CoAuthorGraph.astro';
 import PaperViews from '../../components/papers/PaperViews.astro';
-import ReadingPaths from '../../components/papers/ReadingPaths.astro';
 import TopicTimeline from '../../components/papers/TopicTimeline.astro';
 import { paperViews, type PaperView } from '../../lib/paper-views';
 
@@ -21,7 +20,6 @@ const { view }: { view: PaperView } = Astro.props;
   </PageIntro>
   <div class="frame">
     <PaperViews active={view.id} />
-    {view.id === 'reading-paths' && <ReadingPaths />}
     {view.id === 'topics' && <TopicTimeline />}
     {view.id === 'coauthors' && <CoAuthorGraph />}
   </div>

@@ -1,146 +1,42 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
-import { loadYaml } from '../lib/data';
-import { infrastructure } from '../lib/research-stack';
+import CodeViews from '../components/code/CodeViews.astro';
 import RecordFilter from '../components/RecordFilter.astro';
-import Sparkline from '../components/code/Sparkline.astro';
+import { libraries } from '../lib/code-catalogue';
 
-const statsRaw = fs.readFileSync(path.join(process.cwd(), 'src/data/github_stats.json'), 'utf-8');
-const stats: Record<string, number[]> = JSON.parse(statsRaw);
-
-interface Repo {
-  name: string;
-  owner: string;
-  description: string;
-  url: string;
-  language: string;
-  bluesky?: string;
-}
-
-const data = loadYaml<{ repos: Repo[] }>('code.yml');
-const repos = data.repos;
-const toolsByRepository = new Map<string, (typeof infrastructure)[number]>(
-  infrastructure.map(tool => [tool.repository, tool]),
-);
-
-// Load real GitHub language stats (bytes per language per repo)
-const ghLangsRaw = fs.readFileSync(path.join(process.cwd(), 'src/data/github_languages.json'), 'utf-8');
-const ghLangs: Record<string, Record<string, number>> = JSON.parse(ghLangsRaw);
-
-// Aggregate language bytes across all repos for the global bar
-const globalLangBytes = new Map<string, number>();
-for (const repoLangs of Object.values(ghLangs)) {
-  for (const [lang, bytes] of Object.entries(repoLangs)) {
-    globalLangBytes.set(lang, (globalLangBytes.get(lang) || 0) + bytes);
-  }
-}
-
-// Filter to top languages (>0.5% of total)
-const totalBytes = [...globalLangBytes.values()].reduce((a, b) => a + b, 0);
-const significantLangs = [...globalLangBytes.entries()]
-  .filter(([, bytes]) => bytes / totalBytes > 0.005)
-  .sort((a, b) => b[1] - a[1]);
-
-// Pre-compute per-repo language breakdowns
-const repoLangBars = new Map<string, { lang: string; bytes: number; pct: number }[]>();
-for (const repo of repos) {
-  const repoLangs = ghLangs[repo.name];
-  if (!repoLangs) continue;
-  const repoTotal = Object.values(repoLangs).reduce((a, b) => a + b, 0);
-  const topLangs = Object.entries(repoLangs)
-    .sort((a, b) => b[1] - a[1])
-    .filter(([, b]) => b / repoTotal > 0.01);
-  repoLangBars.set(repo.name, topLangs.map(([lang, bytes]) => ({
-    lang, bytes,
-    pct: Math.round(bytes / repoTotal * 1000) / 10,
-  })));
-}
-
-// Build language→repos breakdown for click panel
-const langToRepos: Record<string, { name: string; owner: string; pct: number; bytes: number; url: string }[]> = {};
-for (const repo of repos) {
-  const repoLangs = ghLangs[repo.name];
-  if (!repoLangs) continue;
-  const repoTotal = Object.values(repoLangs).reduce((a, b) => a + b, 0);
-  for (const [lang, bytes] of Object.entries(repoLangs)) {
-    if (!langToRepos[lang]) langToRepos[lang] = [];
-    langToRepos[lang].push({
-      name: repo.name,
-      owner: repo.owner,
-      pct: Math.round(bytes / repoTotal * 1000) / 10,
-      bytes,
-      url: repo.url,
-    });
-  }
-}
-// Sort repos within each language by bytes descending
-for (const repos of Object.values(langToRepos)) {
-  repos.sort((a, b) => b.bytes - a.bytes);
-}
+const languages = [...new Set(libraries.flatMap(repo => repo.language ? [repo.language] : []))].sort();
+const owners = [...new Set(libraries.map(repo => repo.owner))].sort((a, b) => a.localeCompare(b));
 ---
-
-<Base title="Code" activeNav="code" description="Open source projects by Aaron Steven White.">
+<Base title="Code" activeNav="code" description="Reusable software libraries by Aaron Steven White and collaborators.">
   <PageIntro>
     <h1>Code</h1>
-    <p>Research software and open-source projects.</p>
+    <p>Open-source libraries, frameworks, and SDKs.</p>
   </PageIntro>
   <div class="frame">
-    <details class="optional-view">
-      <summary>Languages across repositories</summary>
-      <div class="language-list">
-        {significantLangs.map(([lang, bytes]) => <details class="home-more">
-          <summary>{lang} ({(bytes / totalBytes * 100).toFixed(1)}%)</summary>
-          <ul class="row-list">
-            {langToRepos[lang].map(repo => <li><a href={repo.url}>{repo.owner}/{repo.name}</a> <span class="repo-shares">{repo.pct}% of repository</span></li>)}
-          </ul>
-        </details>)}
-      </div>
-    </details>
-    <RecordFilter field="Primary language" options={[...new Set(repos.map(repo => repo.language).filter(Boolean))].sort()} subject="repositories" target="repo-grid" />
-    <div id="repo-grid" class="repo-grid">
-      {repos.map(repo => {
-        const tool = toolsByRepository.get(repo.url);
-        return <article class="repo-card" id={tool?.id} data-record data-kind={repo.language} data-text={[repo.name, repo.owner, repo.description, repo.language, tool?.role].join(' ')}>
-          <h2><a class="repo-name" href={repo.url}>{tool?.title || repo.name}</a><small>{repo.owner}</small></h2>
-          <div class="repo-body">
-            <p class="repo-desc">{repo.description}</p>
-            {(repo.language || stats[repo.name] || repo.bluesky || tool) && <details class="home-more">
-              <summary>Repository details</summary>
-              {tool && <p>{tool.role} <a href={tool.website}>Software website</a></p>}
-              {repo.language && <p>Primary language <strong>{repo.language}</strong></p>}
-              {repoLangBars.get(repo.name)?.length && <ul class="repo-breakdown">
-                {repoLangBars.get(repo.name)?.map(({ lang, pct }) => <li><span>{lang}</span><span>{pct}%</span></li>)}
-              </ul>}
-              {stats[repo.name] && <div class="repo-activity"><span>Recent commit activity</span><Sparkline data={stats[repo.name]} /></div>}
-              {repo.bluesky && <p><a href={repo.bluesky}>Bluesky</a></p>}
-              <p><a href={'/papers/reading-paths/?' + new URLSearchParams({ node: 'software:' + repo.owner + '/' + repo.name })}>Explore connections</a></p>
-            </details>}
-          </div>
-        </article>;
-      })}
+    <CodeViews active="libraries" />
+    <RecordFilter field="Primary language" options={languages} ownerOptions={owners} subject="libraries" target="repo-grid" />
+    <div id="repo-grid" class="library-list">
+      {libraries.map(repo => <article id={repo.tool?.id}
+        data-record data-kind={repo.language} data-owner={repo.owner}
+        data-text={[repo.title, repo.id, repo.description, repo.language, ...repo.topics, ...repo.subjects.map(subject => subject.label)].filter(Boolean).join(' ')}
+      >
+        <div>
+          <h2><a href={repo.path}>{repo.title}</a></h2>
+          <p class="library-owner">{repo.owner}</p>
+        </div>
+        {repo.description && <p class="library-description">{repo.description}</p>}
+      </article>)}
     </div>
   </div>
 </Base>
 <style>
-  .repo-grid { border-block-start: 1px solid var(--rule); }
-  .repo-card {
-    display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.8fr); align-items: baseline;
-    gap: .65rem clamp(1.5rem, 5vw, 5rem); padding-block: 1.25rem; border-block-end: 1px solid var(--line);
-  }
-  .repo-card h2 { margin: 0; }
-  .repo-card .repo-name { font: 650 clamp(1.25rem, 2vw, 1.55rem)/1.24 var(--sans); overflow-wrap: anywhere; }
-  .repo-card h2 small { display:block; color: var(--muted); font: .86rem/1.3 var(--sans); letter-spacing: 0; margin-top: .25rem; overflow-wrap: anywhere; }
-  .repo-body .repo-desc { margin: 0; max-width: var(--measure); }
-  .repo-body details { margin-top: .35rem; font-size: .9rem; }
-  .repo-body summary { min-height: 36px; padding-top: .45rem; }
-  .repo-body details p { margin: .45rem 0; }
-  .repo-breakdown { max-width: 18rem; }
-  .repo-breakdown li { display: flex; justify-content: space-between; gap: 1.25rem; border-bottom: 1px solid var(--line); padding-block: .3rem; }
-  .repo-activity { display:flex; align-items:center; gap:1rem; margin-top:.7rem; }
-  .language-list { padding-inline: 1rem; max-width: 42rem; }
-  .repo-shares { font-size: .9rem; color: var(--muted); margin-inline-start: 1rem; }
-  @media (max-width: 43rem) { .repo-card { grid-template-columns: 1fr; } }
+  .library-list { display: grid; gap: clamp(1.3rem, 3vw, 2.5rem); margin-block-start: clamp(1.7rem, 4.4vw, 3.5rem); }
+  article { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.8fr); align-items: baseline; gap: .4rem clamp(1.4rem, 5vw, 5rem); }
+  h2 { margin: 0; font: 650 clamp(1.15rem, 2vw, 1.45rem)/1.2 var(--sans); }
+  h2 a { text-decoration: none; overflow-wrap: anywhere; }
+  h2 a:hover { text-decoration: underline; }
+  .library-owner { margin: .25rem 0 0; color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+  .library-description { margin: 0; max-width: var(--measure); }
+  @media (max-width: 43rem) { article { grid-template-columns: 1fr; } }
 </style>

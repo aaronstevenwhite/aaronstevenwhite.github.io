@@ -5,6 +5,7 @@ import { loadYaml, loadYamlSafe } from '../lib/data';
 import { loadBibliography } from '../lib/bibtex';
 import * as chrono from 'chrono-node';
 import { researchProjects } from '../lib/research-projects';
+import { libraries } from '../lib/code-catalogue';
 interface News { date: string; text: string; links?: { label: string; url: string }[] }
 const news = (loadYamlSafe<News[] | null>('news.yml', []) ?? []).sort((a, b) => b.date.localeCompare(a.date));
 const bib = loadBibliography();
@@ -14,11 +15,10 @@ const talks = loadYaml<{ presentations: { citation: string; links?: { href: stri
   return date === null || date <= new Date();
 }).slice(0, featured.recent_talks || 4);
 const activity = loadYamlSafe<Record<string, number[]>>('github_stats.json', {});
-const { repos } = loadYaml<{ repos: { name: string; url: string; description: string }[] }>('code.yml');
 const score = (name: string) => (activity[name] || []).reduce((sum, value) => sum + value, 0);
 const picks = featured.projects?.length
-  ? featured.projects.flatMap(name => repos.filter(repo => repo.name === name))
-  : [...repos].filter(repo => activity[repo.name]).sort((a, b) => score(b.name) - score(a.name)).slice(0, 4);
+  ? featured.projects.flatMap(name => libraries.filter(repo => repo.name === name))
+  : [...libraries].filter(repo => activity[repo.name]).sort((a, b) => score(b.name) - score(a.name)).slice(0, 4);
 const papers = featured.papers.flatMap(key => bib.has(key) ? [bib.get(key)!] : []);
 const identity = { '@context': 'https://schema.org', '@type': 'Person', name: 'Aaron Steven White', affiliation: { '@type': 'Organization', name: 'University of Rochester' }, url: Astro.site?.href, jobTitle: 'Associate Professor of Linguistics' };
 const links = [
@@ -48,7 +48,7 @@ const links = [
       <div>
         <ul class="row-list">
           {picks.map(repo => <li>
-            <h3><a class="home-title-link" href={repo.url}>{repo.name}</a></h3>
+            <h3><a class="home-title-link" href={repo.path}>{repo.title}</a></h3>
             <p>{repo.description}</p>
           </li>)}
         </ul>

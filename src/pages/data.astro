@@ -34,7 +34,6 @@ const groups = [...new Set(entries.map(dataset => dataset.project || 'Other'))];
                 {Object.entries({ Task: item.task, Annotation: item.annotation, 'Source corpus': item.source_corpus, Platform: item.platform }).map(([label, value]) => value && <Fragment><dt>{label}</dt><dd>{value}</dd></Fragment>)}
                 {item.paper_url && <Fragment><dt>Paper</dt><dd><a href={item.paper_url}>{item.paper || 'Paper'}</a></dd></Fragment>}
               </dl>
-              <a href={'/papers/reading-paths/?' + new URLSearchParams({ node: 'dataset:' + (item.name === aspect.title ? aspect.id : item.name) })}>Explore connections</a>
             </details>}
           </li>)}
         </ul></div>

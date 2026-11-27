@@ -1,0 +1,73 @@
+---
+import { connections, type CodeNode } from '../../lib/code-catalogue';
+
+interface Props { node: CodeNode }
+const { node } = Astro.props;
+const edges = connections(node);
+const groups = [
+  { label: 'Documented connections', kind: 'documented' },
+  { label: 'Shared subjects', kind: 'subject' },
+].map(group => ({ ...group, edges: edges.filter(edge => edge.kind === group.kind) })).filter(group => group.edges.length);
+---
+<div class="connection-map" class:list={{ 'has-edges': groups.length > 0 }}>
+  <div class="connection-focus">
+    <p class="node-kind">{node.kind === 'project' ? 'Research project' : 'Library'}</p>
+    <h2 tabindex="-1" data-focus-title>{node.title}</h2>
+    {node.description && <p>{node.description}</p>}
+    <a href={node.path}>{node.kind === 'project' ? 'Open project at FACTS.lab' : 'Library details'}</a>
+  </div>
+  <div class="connection-branches">
+    {groups.length === 0 && <p>No indexed connections for this {node.kind}.</p>}
+    {groups.map(group => <section class="connection-branch" class:list={{ 'shared-branch': group.kind === 'subject' }}>
+      <h3>{group.label}</h3>
+      <ul>
+        {group.edges.map((edge, index) => <li data-extra-connection={index >= 3 ? '' : undefined} hidden={index >= 3}>
+          <a class="connection-name" href={edge.node.path} data-node-select={edge.node.id}>
+            {edge.node.title}
+          </a>
+          <div class="connection-reason">
+            <span>{edge.node.kind === 'project' && 'Research project · '}{edge.reason}</span>
+            {edge.source && <a class="connection-source" href={edge.source} aria-label={'Evidence for ' + edge.node.title}>Evidence</a>}
+          </div>
+        </li>)}
+      </ul>
+      {group.edges.length > 3 && <button class="more-connections" type="button" data-more-connection={group.edges.length - 3} aria-expanded="false">Show {group.edges.length - 3} more</button>}
+    </section>)}
+  </div>
+</div>
+<style>
+  .connection-map {
+    --branch-gap: clamp(1.4rem, 5vw, 4.5rem);
+    display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.4fr);
+    align-items: start; column-gap: var(--branch-gap); max-width: 64rem;
+  }
+  .connection-focus { position: relative; }
+  .connection-focus h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); margin: .2rem 0 .55rem; overflow-wrap: anywhere; }
+  .connection-focus p { max-width: 34ch; margin: 0 0 .45rem; color: var(--muted); font-size: .95rem; }
+  .connection-focus .node-kind { font-size: .82rem; margin: 0; }
+  .connection-focus a { font-size: .9rem; display: inline-flex; min-height: 44px; align-items: center; }
+  .connection-branches { display: grid; gap: 1.5rem; }
+  .connection-branch { position: relative; padding-inline-start: 1rem; border-inline-start: 1px solid var(--rule); }
+  .connection-branch::before, .has-edges .connection-focus::after {
+    content: ''; position: absolute; width: calc(var(--branch-gap) / 2); top: .8rem;
+    border-block-start: 1px solid var(--rule);
+  }
+  .connection-branch::before { right: 100%; }
+  .has-edges .connection-focus::after { left: 100%; }
+  .connection-branch:not(:last-child)::after {
+    content: ''; position: absolute; right: calc(100% + var(--branch-gap) / 2);
+    top: .8rem; bottom: -2.3rem; border-inline-end: 1px solid var(--rule);
+  }
+  .shared-branch { border-inline-start-style: dashed; }
+  .shared-branch::before { border-block-start-style: dashed; }
+  .connection-branch h3 { margin: 0 0 .65rem; font-size: .875rem; color: var(--muted); letter-spacing: 0; }
+  ul { display: grid; gap: .8rem; padding: 0; margin: 0; list-style: none; }
+  .connection-name { display: inline-block; font-weight: 650; overflow-wrap: anywhere; }
+  .connection-reason { color: var(--muted); font-size: .9rem; line-height: 1.45; }
+  .connection-source { margin-inline-start: .4rem; }
+  .more-connections { margin-block-start: .4rem; background: none; border: 0; padding: 0; min-height: 44px; text-decoration: underline; color: var(--green); font-size: .9rem; }
+  @media (max-width: 42rem) {
+    .connection-map { grid-template-columns: 1fr; row-gap: 1.35rem; }
+    .connection-branch::before, .connection-branch::after, .has-edges .connection-focus::after { display: none; }
+  }
+</style>

@@ -2,286 +2,165 @@
 import { loadYaml } from '../../lib/data';
 import { loadBibliography } from '../../lib/bibtex';
 
-const papersData = loadYaml<any>('papers.yml');
-const papers = Array.isArray(papersData) ? papersData : papersData.papers;
-const topicsData = loadYaml<any>('topics.yml');
-const topics = Array.isArray(topicsData) ? topicsData : topicsData.topics;
-const bib = loadBibliography();
+interface Paper { citation: string; bib_key?: string; tags?: string[] }
+interface Topic { tag: string; name: string }
+interface Publication { title: string; year: number; tags: string[]; path?: string }
 
-// Resolve papers with titles
-const resolved = papers
-  .map((p: any) => {
-    const entry = p.bib_key ? bib.get(p.bib_key) : null;
-    if (p.citation === 'bib' && !entry) return null;
-    const title = entry?.title || p.citation;
-    const year = entry?.year || (p.citation.match(/\b(19|20)\d{2}\b/)?.[0]);
-    const url = entry?.url || (entry?.doi ? `https://doi.org/${entry.doi}` : null);
-    if (!year) return null;
-    return { title, year, tags: p.tags || [], url };
-  })
-  .filter(Boolean);
-
-const activeYears = resolved.map(paper => Number(paper.year)).filter(Number.isInteger);
-const startYear = Math.min(...activeYears);
-const endYear = Math.max(...activeYears);
-const yearRange: number[] = [];
-for (let y = startYear; y <= endYear; y++) yearRange.push(y);
-
-// Build grid: count + paper list per (topic, year)
-const grid = new Map<string, Map<number, any[]>>();
-let maxCount = 1;
-
-for (const topic of topics) {
-  const row = new Map<number, any[]>();
-  for (const y of yearRange) row.set(y, []);
-  grid.set(topic.tag, row);
-}
-
-for (const paper of resolved) {
-  const y = parseInt(paper.year, 10);
-  if (y < startYear || y > endYear) continue;
-  for (const tag of paper.tags) {
-    const row = grid.get(tag);
-    if (row) {
-      row.get(y)!.push({ title: paper.title, url: paper.url });
-      if (row.get(y)!.length > maxCount) maxCount = row.get(y)!.length;
-    }
-  }
-}
-
-// Build dot data for client-side click handling
-const dotData: Record<string, { topic: string; year: number; papers: { title: string; url?: string }[] }> = {};
-for (const topic of topics) {
-  const row = grid.get(topic.tag)!;
-  for (const y of yearRange) {
-    const papers = row.get(y)!;
-    if (papers.length > 0) {
-      dotData[`${topic.tag}-${y}`] = { topic: topic.name, year: y, papers };
-    }
-  }
-}
-const dotDataJson = JSON.stringify(dotData).replace(/</g, '\\u003c');
-
-// SVG layout
-const leftMargin = 180;
-const topMargin = 10;
-const cellWidth = 40;
-const cellHeight = 30;
-const svgWidth = leftMargin + yearRange.length * cellWidth + 10;
-const svgHeight = topMargin + topics.length * cellHeight + 25;
-const maxRadius = 10;
-const minRadius = 3;
+const paperData = loadYaml<{ papers: Paper[] } | Paper[]>('papers.yml');
+const topicData = loadYaml<{ topics: Topic[] } | Topic[]>('topics.yml');
+const papers = Array.isArray(paperData) ? paperData : paperData.papers;
+const topics = Array.isArray(topicData) ? topicData : topicData.topics;
+const bibliography = loadBibliography();
+const publications: Publication[] = papers.flatMap(paper => {
+  const entry = paper.bib_key ? bibliography.get(paper.bib_key) : undefined;
+  if (paper.citation === 'bib' && !entry) return [];
+  const year = Number(entry?.year || paper.citation.match(/\b(19|20)\d{2}\b/)?.[0]);
+  if (!Number.isInteger(year)) return [];
+  return [{
+    title: entry?.title || paper.citation.replace(/<[^>]*>/g, ''),
+    year,
+    tags: paper.tags || [],
+    path: paper.bib_key ? '/papers/#' + encodeURIComponent(paper.bib_key) : undefined,
+  }];
+});
+const activeYears = publications.map(paper => paper.year);
+const first = Math.min(...activeYears);
+const years = activeYears.length ? Array.from({ length: Math.max(...activeYears) - first + 1 }, (_, index) => first + index) : [];
+const dotKey = (topic: Topic, year: number) => topic.tag + '-' + year;
+const records = new Map(topics.flatMap(topic => years.flatMap(year => {
+  const matches = publications.filter(paper => paper.year === year && paper.tags.includes(topic.tag));
+  return matches.length ? [[dotKey(topic, year), { topic: topic.name, year, papers: matches }] as const] : [];
+})));
+const maxCount = Math.max(1, ...[...records.values()].map(record => record.papers.length));
+const narrowBands = Array.from({ length: Math.ceil(years.length / 7) }, (_, index) => years.slice(index * 7, index * 7 + 7));
+const views = [{ className: 'tl-wide', bands: [years] }, { className: 'tl-narrow', bands: narrowBands }];
+const serialized = JSON.stringify(Object.fromEntries(records)).replace(/</g, '\\u003c');
 ---
-
-<div class="tl-container">
-  <div class="tl-wrap">
-    <div class="tl-scroll">
-      <svg
-        viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-        width="100%"
-        preserveAspectRatio="xMidYMid meet"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {yearRange.map((y, i) => (
-          <text
-            x={leftMargin + i * cellWidth + cellWidth / 2}
-            y={topMargin + topics.length * cellHeight + 20}
-            text-anchor="middle"
-            class="tl-axis"
-          >{y}</text>
-        ))}
-
-        {topics.map((topic: any, rowIdx: number) => {
-          const cy = topMargin + rowIdx * cellHeight + cellHeight / 2;
-          const row = grid.get(topic.tag)!;
-          return (
-            <g>
-              <text x={leftMargin - 12} y={cy + 4} text-anchor="end" class="tl-topic">{topic.name}</text>
-              <line x1={leftMargin} y1={cy} x2={leftMargin + yearRange.length * cellWidth} y2={cy} class="tl-guide" />
-              {yearRange.map((y, colIdx) => {
-                const papers = row.get(y)!;
-                if (papers.length === 0) return null;
-                const count = papers.length;
-                const r = minRadius + (count / maxCount) * (maxRadius - minRadius);
-                const opacity = 0.3 + (count / maxCount) * 0.7;
-                const cx = leftMargin + colIdx * cellWidth + cellWidth / 2;
-                return (
-                  <circle
-                    cx={cx} cy={cy} r={r}
-                    fill="var(--accent)"
-                    opacity={opacity}
-                    class="tl-dot"
-                    role="button"
-                    tabindex="0"
-                    aria-label={topic.name + ', ' + y + ', ' + count + (count === 1 ? ' paper' : ' papers')}
-                    data-dot-id={`${topic.tag}-${y}`}
-                    style="cursor: pointer;"
-                  />
-                );
-              })}
-            </g>
-          );
+<div class="topic-timeline" data-topic-timeline>
+  {views.map(view => <div class={view.className}>
+    {view.bands.map(band => <section class="tl-band" style={'--years:' + band.length}
+      aria-label={'Papers by topic, ' + band[0] + ' to ' + band.at(-1)}>
+      <div class="tl-axis"><span class="tl-label-spacer" aria-hidden="true"></span>
+        {band.map(year => <span>{year}</span>)}
+      </div>
+      {topics.map(topic => <div class="tl-row">
+        <span class="tl-topic">{topic.name}</span>
+        {band.map(year => {
+          const id = dotKey(topic, year);
+          const count = records.get(id)?.papers.length || 0;
+          const size = 7 + 14 * Math.sqrt(count / maxCount);
+          return count > 0
+            ? <button type="button" class="tl-dot" data-dot-id={id} style={'--dot-size:' + size + 'px'}
+                aria-pressed="false" aria-controls="tl-popover"
+                aria-label={topic.name + ', ' + year + ', ' + count + (count === 1 ? ' paper' : ' papers')}>
+                <span aria-hidden="true"></span>
+              </button>
+            : <span aria-hidden="true" class="tl-empty"></span>;
         })}
-      </svg>
-    </div>
-    <div class="tl-popover" id="tl-popover" hidden>
-      <button class="tl-popover-close" id="tl-popover-close" type="button" aria-label="Close topic details">&times;</button>
-      <div id="tl-popover-content"></div>
-    </div>
-  </div>
+      </div>)}
+    </section>)}
+  </div>)}
+  <section class="tl-popover" id="tl-popover" aria-label="Papers for the selected topic and year" hidden>
+    <button id="tl-popover-close" type="button">Close</button>
+    <div id="tl-popover-content"></div>
+  </section>
+  <script type="application/json" id="tl-dot-data" set:html={serialized} />
 </div>
-
-<script type="application/json" id="tl-dot-data" set:html={dotDataJson} />
 
 <script>
   function bindTimeline() {
-    const data = document.getElementById('tl-dot-data');
-    const popover = document.getElementById('tl-popover');
-    const content = document.getElementById('tl-popover-content');
-    const close = document.getElementById('tl-popover-close');
-    if (!data || !popover || !content || !close || popover.dataset.ready) return;
-    popover.dataset.ready = 'true';
-    const dots = Array.from(document.querySelectorAll<SVGElement>('.tl-dot'));
-    const records: Record<string, { topic: string; year: number; papers: { title: string; url?: string }[] }> =
-      JSON.parse(data.textContent || '{}');
-    let active: SVGElement | undefined;
-    const clear = () => dots.forEach(dot => dot.classList.remove('selected'));
-    dots.forEach(dot => {
-      const open = () => {
-        const record = records[dot.dataset.dotId || ''];
-        if (!record) return;
-        active = dot;
-        clear();
-        dot.classList.add('selected');
-        const heading = document.createElement('h2');
-        heading.className = 'tl-pop-heading';
-        heading.textContent = record.topic + ' · ' + record.year;
-        const list = document.createElement('ul');
-        list.className = 'tl-pop-list';
-        for (const paper of record.papers) {
-          const row = document.createElement('li');
-          if (paper.url && /^https?:\/\//i.test(paper.url)) {
-            const link = document.createElement('a');
-            link.href = paper.url;
-            link.textContent = paper.title;
-            row.append(link);
-          } else row.textContent = paper.title;
-          list.append(row);
-        }
-        content.replaceChildren(heading, list);
-        popover.hidden = false;
-        close.focus({ preventScroll: true });
-      };
-      dot.addEventListener('click', open);
-      dot.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          open();
-        }
-      });
-    });
-    close.addEventListener('click', () => {
+    const timeline = document.querySelector<HTMLElement>('[data-topic-timeline]');
+    if (!timeline || timeline.dataset.ready) return;
+    timeline.dataset.ready = 'true';
+    const popover = timeline.querySelector<HTMLElement>('#tl-popover')!;
+    const content = timeline.querySelector<HTMLElement>('#tl-popover-content')!;
+    const close = timeline.querySelector<HTMLButtonElement>('#tl-popover-close')!;
+    const payload = timeline.querySelector('#tl-dot-data')!;
+    const records: Record<string, { topic: string; year: number; papers: { title: string; path?: string }[] }> =
+      JSON.parse(payload.textContent || '{}');
+    let active: HTMLButtonElement | undefined;
+
+    function dismiss() {
       popover.hidden = true;
-      clear();
+      active?.setAttribute('aria-pressed', 'false');
       active?.focus();
+      active = undefined;
+    }
+
+    timeline.addEventListener('click', event => {
+      if (!(event.target instanceof Element)) return;
+      const dot = event.target.closest<HTMLButtonElement>('[data-dot-id]');
+      if (!dot) return;
+      const record = records[dot.dataset.dotId || ''];
+      if (!record) return;
+      if (active === dot) return dismiss();
+      active?.setAttribute('aria-pressed', 'false');
+      active = dot;
+      active.setAttribute('aria-pressed', 'true');
+      const heading = document.createElement('h2');
+      heading.textContent = record.topic + ' · ' + record.year;
+      const list = document.createElement('ul');
+      for (const paper of record.papers) {
+        const item = document.createElement('li');
+        if (paper.path) {
+          const link = document.createElement('a');
+          link.href = paper.path;
+          link.textContent = paper.title;
+          item.append(link);
+        } else item.textContent = paper.title;
+        list.append(item);
+      }
+      content.replaceChildren(heading, list);
+      dot.closest('.tl-row')?.after(popover);
+      popover.hidden = false;
+      close.focus({ preventScroll: true });
+      popover.scrollIntoView({ block: 'nearest' });
+    });
+    close.addEventListener('click', dismiss);
+    popover.addEventListener('keydown', event => {
+      if (event.key === 'Escape') dismiss();
     });
   }
   bindTimeline();
   document.addEventListener('astro:page-load', bindTimeline);
 </script>
 
-<style is:global>
-  .tl-container { margin: var(--space-6) 0; }
-
-  .tl-wrap { position: relative; }
-
-  .tl-scroll {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .tl-scroll svg { min-width: 41rem; max-width: none; }
-
-  .tl-axis {
-    font-family: var(--font-sans);
-    font-size: 11px;
-    fill: var(--text-muted);
-  }
-
-  .tl-topic {
-    font-family: var(--font-sans);
-    font-size: 12px;
-    fill: var(--text);
-  }
-
-  .tl-guide {
-    stroke: var(--border);
-    stroke-width: 1;
-    stroke-dasharray: 2 4;
-  }
-
-  .tl-dot:is(:hover, :focus-visible, .selected) {
-    stroke: var(--text);
-    stroke-width: 1.5;
-  }
-
-  .tl-popover {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: min(300px, 100%);
-    max-height: 100%;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    padding: var(--space-6);
-    overflow-y: auto;
-    z-index: 10;
-  }
-
-  .tl-popover[hidden] { display: none; }
-
-  .tl-popover-close {
-    position: absolute;
-    top: var(--space-2);
-    right: var(--space-3);
-    background: none;
-    border: none;
-    font-size: var(--text-xl);
-    color: var(--text-muted);
-    cursor: pointer;
-    min-width: 44px;
-    min-height: 44px;
-    display: flex;
+<style>
+  .topic-timeline { margin-block: 1rem 2rem; }
+  .tl-narrow { display: none; }
+  .tl-band + .tl-band { margin-block-start: 2.4rem; }
+  .tl-axis, .tl-row {
+    display: grid;
+    grid-template-columns: minmax(10rem, 15.5rem) repeat(var(--years), minmax(0, 1fr));
     align-items: center;
-    justify-content: center;
   }
-
-  .tl-pop-heading {
-    font-weight: 600;
-    font-size: var(--text-sm);
-    margin-bottom: var(--space-3);
+  .tl-axis { color: var(--muted); font-size: .78rem; text-align: center; font-variant-numeric: tabular-nums; margin-block-end: .35rem; }
+  .tl-topic { padding-inline-end: .65rem; font-size: .9rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .tl-dot, .tl-empty { position: relative; display: grid; place-items: center; min-width: 0; min-height: 38px; }
+  .tl-empty::before, .tl-dot::before { position: absolute; inset-inline: 0; top: 50%; content: ''; border-block-start: 1px dotted var(--line); }
+  .tl-dot { border: 0; background: transparent; padding: 0; }
+  .tl-dot span { position: relative; width: var(--dot-size); height: var(--dot-size); border-radius: 50%; background: var(--green); opacity: .82; }
+  .tl-dot:hover span, .tl-dot[aria-pressed="true"] span { opacity: 1; box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--green); }
+  .tl-dot:focus-visible { outline-offset: -2px; }
+  .tl-popover { padding: .85rem 1rem; margin-block: .3rem .65rem; background: var(--plate); max-width: 52rem; }
+  .tl-popover button { float: right; padding: .35rem; min-height: 36px; background: none; border: 0; color: var(--green); text-decoration: underline; }
+  @media (max-width: 53rem) {
+    .tl-narrow { display: block; }
+    .tl-wide { display: none; }
+    .tl-axis, .tl-row { grid-template-columns: repeat(var(--years), minmax(0, 1fr)); }
+    .tl-label-spacer { display: none; }
+    .tl-topic { grid-column: 1/-1; margin-block-start: .55rem; }
+    .tl-dot, .tl-empty { min-height: 36px; }
   }
-
-  .tl-pop-list {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+  @media (min-width: 40rem) and (max-width: 53rem) {
+    .tl-axis, .tl-row { grid-template-columns: minmax(9rem, 14rem) repeat(var(--years), minmax(0, 1fr)); }
+    .tl-label-spacer { display: block; }
+    .tl-topic { grid-column: auto; margin-block-start: 0; }
   }
+</style>
 
-  .tl-pop-list li {
-    font-size: var(--text-xs);
-    line-height: 1.4;
-    padding-bottom: var(--space-2);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .tl-pop-list a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  .tl-pop-list a:hover { text-decoration: underline; }
+<style is:global>
+  #tl-popover-content h2 { margin: .3rem 3.2rem .55rem 0; font-size: 1.13rem; }
+  #tl-popover-content ul { margin: 0; padding-inline-start: 1.2rem; }
+  #tl-popover-content li { font-size: .92rem; padding-block: .15rem; }
 </style>

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import { labProjectUrl, researchProjects } from '../lib/research-projects';
 import { aspect } from '../lib/research-stack';
+import { projectCodeUrl } from '../lib/code-catalogue';
 ---
 <Base title="Research projects" activeNav="projects" description="Research projects in computational semantics.">
   <PageIntro>
@@ -18,11 +19,11 @@ import { aspect } from '../lib/research-stack';
           <li><a href={labProjectUrl(project.id)}>Project page at FACTS.lab</a></li>
           {project.datasetGroup && <li><a href={'/data/?' + new URLSearchParams({ filter: project.datasetGroup })}>Project datasets</a></li>}
           {project.id === 'supermereo' && <li><a href={'https://factslab.io/data/' + aspect.id + '/'}>{aspect.title} (dataset)</a></li>}
+          <li><a href={projectCodeUrl(project.id)}>Explore library connections</a></li>
         </ul>
       </div>
     </section>)}
     <p class="home-more"><a class="index-link" href="/data/">Dataset catalogue</a></p>
-    <p><a class="index-link" href="/papers/reading-paths/">Explore connections across papers, data, and code</a></p>
   </div>
 </Base>
 <script>

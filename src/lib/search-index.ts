@@ -1,14 +1,14 @@
 import { loadYaml, loadYamlSafe } from './data';
 import { loadBibliography } from './bibtex';
 import type { SearchItem } from './site-search';
-import { infrastructure, aspect } from './research-stack';
+import { aspect } from './research-stack';
+import { libraries } from './code-catalogue';
 import { researchProjects } from './research-projects';
 import { paperViews } from './paper-views';
 
 interface Link { label: string; href: string }
 interface Paper { bib_key?: string; citation: string; tags?: string[] }
 interface Talk { citation: string; links?: Link[] }
-interface Repo { name: string; owner: string; language: string; description: string; url: string }
 interface Dataset { name: string; description: string; task: string; annotation: string; project?: string; url: string }
 
 const plain = (text: string) => text.replace(/<[^>]*>/g, '').trim();
@@ -19,7 +19,6 @@ export function getSearchItems(): SearchItem[] {
   const paperData = loadYaml<Paper[] | { papers: Paper[] }>('papers.yml');
   const papers = Array.isArray(paperData) ? paperData : paperData.papers;
   const talks = loadYaml<{ year: number; presentations: Talk[] }[]>('presentations.yml');
-  const { repos } = loadYaml<{ repos: Repo[] }>('code.yml');
   const { datasets } = loadYamlSafe<{ datasets: Dataset[] }>('cv/resources.yml', { datasets: [] });
 
   return [
@@ -42,12 +41,15 @@ export function getSearchItems(): SearchItem[] {
       const title = citation.match(/\d{4}\.\s*(.+?)(?:\.\s*(?:Talk|Poster|Presented|System))/)?.[1] || citation;
       return { type: 'Talk', title, description: String(group.year), keywords: citation, url: talk.links?.find(link => link.label === 'slides')?.href || '/presentations' };
     })),
-    ...repos.filter(repo => !infrastructure.some(tool => tool.repository === repo.url)).map(repo => ({
-      type: 'Code', title: repo.name, description: repo.description, keywords: repo.owner + ' ' + repo.language, url: repo.url,
+    ...libraries.map(repo => ({
+      type: 'Code', title: repo.title, description: repo.description,
+      keywords: [repo.owner, repo.language, ...repo.topics, ...repo.subjects.map(subject => subject.label)].filter(Boolean).join(' '),
+      url: repo.tool ? '/code/#' + repo.tool.id : repo.path,
     })),
     ...datasets.map(dataset => ({ type: 'Dataset', title: dataset.name, description: dataset.description, keywords: [dataset.task, dataset.annotation, dataset.project].filter(Boolean).join(' '), url: dataset.url })),
     { type: 'Dataset', title: aspect.title, description: aspect.description, keywords: 'telicity durativity Layers', url: 'https://factslab.io/data/aspect-is-not-fixed/' },
     ...researchProjects.map(project => ({ type: 'Project', title: project.title, description: project.description, url: '/projects/#' + project.id })),
-    ...infrastructure.map(tool => ({ type: 'Code', title: tool.title, description: tool.description, keywords: tool.role, url: '/code/#' + tool.id })),
+    { type: 'Explorer', title: 'Code connections', description: 'Relationships among libraries and research projects', url: '/code/connections/' },
+    { type: 'Explorer', title: 'Languages across libraries', url: '/code/languages/' },
   ];
 }

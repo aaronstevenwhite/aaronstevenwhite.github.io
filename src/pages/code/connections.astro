@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import CodeViews from '../../components/code/CodeViews.astro';
+import ConnectionFocus from '../../components/code/ConnectionFocus.astro';
+import { codeNodes } from '../../lib/code-catalogue';
+
+const first = codeNodes.find(node => node.id === 'decompositional-semantics-initiative/decomp') || codeNodes[0];
+const byTitle = [...codeNodes].sort((a, b) => a.title.localeCompare(b.title));
+---
+<Base title="Code connections" activeNav="code" description="Explore relationships among libraries and FACTS.lab research projects.">
+  <PageIntro>
+    <h1>Code connections</h1>
+    <p>Explore libraries and their connections to research.</p>
+  </PageIntro>
+  <div class="frame" data-code-explorer>
+    <CodeViews active="connections" />
+    <div class="connection-search" hidden>
+      <label for="connection-query">Find a library or research project</label>
+      <input id="connection-query" type="search" autocomplete="off" aria-controls="connection-results" />
+      <p role="status" data-connection-status></p>
+      <ul id="connection-results" hidden>
+        {byTitle.map(node => <li hidden data-match={[node.title, node.kind === 'library' && node.owner, node.description, ...node.labels].filter(Boolean).join(' ').toLowerCase()}>
+          <a href={node.path} data-node-select={node.id}>{node.title}</a>
+          <small>{node.kind === 'project' ? 'Research project' : node.owner}</small>
+        </li>)}
+      </ul>
+    </div>
+    <div data-connection-stage data-initial-node={first.id}><ConnectionFocus node={first} /></div>
+    {codeNodes.map(node => <template data-code-node={node.id}><ConnectionFocus node={node} /></template>)}
+  </div>
+</Base>
+<style>
+  .connection-search { display: grid; gap: .35rem; max-width: 24rem; margin-block: 0 clamp(1.3rem, 3vw, 2rem); }
+  label, [role="status"] { font-size: .875rem; }
+  input { min-height: 44px; background: var(--plate); border: 1px solid var(--control-rule); border-radius: 2px; padding: .45rem .65rem; min-width: 0; }
+  [role="status"] { margin: 0; color: var(--muted); }
+  #connection-results { list-style: none; margin: 0; padding: 0 0 .6rem; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+  #connection-results a { display: inline-flex; align-items: center; min-height: 32px; font-size: .95rem; }
+  #connection-results small { display: block; color: var(--muted); }
+</style>
+<script>
+  function bindCodeExplorer() {
+    const explorer = document.querySelector<HTMLElement>('[data-code-explorer]');
+    if (!explorer || explorer.dataset.bound) return;
+    explorer.dataset.bound = 'true';
+    const stage = explorer.querySelector<HTMLElement>('[data-connection-stage]')!;
+    const search = explorer.querySelector<HTMLElement>('.connection-search')!;
+    const query = search.querySelector<HTMLInputElement>('input')!;
+    const results = search.querySelector<HTMLUListElement>('ul')!;
+    const status = search.querySelector<HTMLElement>('[role=status]')!;
+    const templates = new Map([...explorer.querySelectorAll<HTMLTemplateElement>('template[data-code-node]')]
+      .map(template => [template.dataset.codeNode!, template]));
+    let active = stage.dataset.initialNode!;
+    const select = (id: string, focus: boolean) => {
+      const template = templates.get(id);
+      if (template && id !== active) {
+        stage.replaceChildren(template.content.cloneNode(true));
+        active = id;
+      }
+      if (focus) stage.querySelector<HTMLElement>('[data-focus-title]')?.focus();
+    };
+    const load = () => select(new URLSearchParams(location.search).get('node') || stage.dataset.initialNode!, false);
+    const updateSearch = () => {
+      const terms = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let matches = 0;
+      for (const item of results.querySelectorAll<HTMLElement>('[data-match]')) {
+        const match = terms.length > 0 && terms.every(term => item.dataset.match!.includes(term));
+        if (match) matches++;
+        item.hidden = !match || matches > 7;
+      }
+      results.hidden = !terms.length || !matches;
+      status.textContent = terms.length ? (matches ? (matches > 7 ? 'Showing 7 of ' + matches + ' matches' : '') : 'No matches') : '';
+    };
+    explorer.addEventListener('click', event => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>('[data-node-select]');
+      if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        const id = link.dataset.nodeSelect!;
+        const url = new URL(location.href);
+        if (url.searchParams.get('node') !== id) {
+          url.searchParams.set('node', id);
+          history.pushState(history.state, '', url);
+        }
+        query.value = '';
+        updateSearch();
+        select(id, true);
+        return;
+      }
+      const toggle = event.target.closest<HTMLButtonElement>('[data-more-connection]');
+      if (!toggle) return;
+      const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.closest('section')?.querySelectorAll<HTMLElement>('[data-extra-connection]').forEach(item => item.hidden = !expanded);
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? 'Show fewer' : 'Show ' + toggle.dataset.moreConnection + ' more';
+    });
+    query.addEventListener('input', updateSearch);
+    const controller = new AbortController();
+    window.addEventListener('popstate', load, { signal: controller.signal });
+    document.addEventListener('astro:before-swap', () => controller.abort(), { once: true });
+    load();
+    search.hidden = false;
+  }
+  bindCodeExplorer();
+  document.addEventListener('astro:page-load', bindCodeExplorer);
+</script>

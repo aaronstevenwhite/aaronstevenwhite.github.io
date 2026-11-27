@@ -3,7 +3,6 @@ import { citeChive } from '../lib/catalog';
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import PaperViews from '../components/papers/PaperViews.astro';
-import readingGraph from '../data/paper-graph.json';
 import AbstractTooltip from '../components/papers/AbstractTooltip.astro';
 import { loadYaml } from '../lib/data';
 import { loadBibliography, getCitation, getAbstract, getRawBibtex, formatAPA } from '../lib/bibtex';
@@ -33,7 +32,6 @@ const papers = Array.isArray(papersData) ? papersData : papersData.papers;
 const topicsData = loadYaml<{ topics: Topic[] } | Topic[]>('topics.yml');
 const topics = Array.isArray(topicsData) ? topicsData : topicsData.topics;
 const bib = loadBibliography();
-const graphIds = new Set(readingGraph.nodes.filter(node => node.kind === 'paper').map(node => node.id));
 
 // Decode HTML entities in link labels
 function decodeLabel(label: string): string {
@@ -234,8 +232,6 @@ for (const topic of topics) {
                         </ul>
                       </div>
                     )}
-                    {paper.bib_key && graphIds.has('paper:' + paper.bib_key) &&
-                      <p class="home-more"><a class="link" href={'/papers/reading-paths/?' + new URLSearchParams({ node: 'paper:' + paper.bib_key })}>Explore connections</a></p>}
                   </div>
                 </article>
               ))}
@@ -311,10 +307,17 @@ for (const topic of topics) {
   /* Mobile pills */
   .topic-pills {
     display: none;
-    overflow-x: auto;
+    flex-wrap: wrap;
     gap: var(--space-2);
     padding-bottom: var(--space-4);
-    -webkit-overflow-scrolling: touch;
+  }
+
+  .topic-pills .pill {
+    min-height: 36px;
+    max-width: 100%;
+    padding: .35rem .65rem;
+    white-space: normal;
+    text-align: left;
   }
 
   @media (max-width: 960px) {

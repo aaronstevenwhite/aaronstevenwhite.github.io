@@ -91,7 +91,7 @@ repos:
     language: TypeScript
 
   - name: quivers
-    owner: FACTSlab
+    owner: quivers-dev
     description: "A functional probabilistic programming language for PyTorch, with surface syntax familiar from Pyro, NumPyro, Stan, and PyMC."
-    url: https://github.com/FACTSlab/quivers
+    url: https://github.com/quivers-dev/quivers
     language: Python
