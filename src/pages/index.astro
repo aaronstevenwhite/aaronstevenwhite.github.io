@@ -32,7 +32,7 @@ const links = [
   <HomePlate title={["Aaron Steven", "White"]} description="Computational semanticist" affiliation="University of Rochester" links={links} />
   <div class="frame">
     <section class="split-section">
-      <h2>Selected papers</h2>
+      <h2>Selected Papers</h2>
       <div>
         <ol class="row-list">
           {papers.map(paper => <li>
@@ -41,6 +41,30 @@ const links = [
           </li>)}
         </ol>
         <p class="home-more"><a class="index-link" href="/papers">All papers</a></p>
+      </div>
+    </section>
+    <section class="split-section">
+      <h2>Selected Code</h2>
+      <div>
+        <ul class="row-list">
+          {picks.map(repo => <li>
+            <h3><a class="home-title-link" href={repo.url}>{repo.name}</a></h3>
+            <p>{repo.description}</p>
+          </li>)}
+        </ul>
+        <p class="home-more"><a class="index-link" href="/code/">All code</a></p>
+      </div>
+    </section>
+    <section class="split-section">
+      <h2>Recent Presentations</h2>
+      <div>
+        <ol class="row-list">
+          {talks.map(talk => <li>
+            <p set:html={talk.citation} />
+            {talk.links && <div class="home-news-links">{talk.links.map(link => <a class="link" href={link.href}>{link.label}</a>)}</div>}
+          </li>)}
+        </ol>
+        <p class="home-more"><a class="index-link" href="/presentations/">All presentations</a></p>
       </div>
     </section>
     <section class="split-section">
@@ -80,20 +104,5 @@ const links = [
         </details>}
       </div>
     </section>}
-    <section class="split-section">
-      <h2>Code and talks</h2>
-      <div>
-        <details class="home-more"><summary>Selected code</summary>
-          <ul class="row-list">{picks.map(repo => <li><h3><a class="home-title-link" href={repo.url}>{repo.name}</a></h3><p>{repo.description}</p></li>)}</ul>
-          <a class="link" href="/code">All code</a>
-        </details>
-        <details class="home-more"><summary>Recent talks</summary>
-          <ul class="row-list">{talks.map(talk => <li><p set:html={talk.citation} />
-            {talk.links && <div class="home-news-links">{talk.links.map(link => <a class="link" href={link.href}>{link.label}</a>)}</div>}
-          </li>)}</ul>
-          <a class="link" href="/presentations">All presentations</a>
-        </details>
-      </div>
-    </section>
   </div>
 </Base>
