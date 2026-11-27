@@ -1,7 +1,8 @@
-import { catalogResponse, citeChive, webUrl, type CatalogRecord, type RecordLink } from '../lib/catalog';
+import { catalogResponse, webUrl, type CatalogRecord, type RecordLink } from '../lib/catalog';
 import { getSearchItems } from '../lib/search-index';
 import { loadBibliography } from '../lib/bibtex';
 import { loadYaml, loadYamlSafe } from '../lib/data';
+import { chiveMetadata, paperMetadata } from '../lib/paper-metadata';
 import { aspect, infrastructure } from '../lib/research-stack';
 import { labProjectUrl, researchProjects } from '../lib/research-projects';
 
@@ -26,24 +27,26 @@ export function GET() {
   const paperData = loadYaml<Paper[] | { papers: Paper[] }>('papers.yml');
   const sourcePapers = Array.isArray(paperData) ? paperData : paperData.papers;
   const { datasets } = loadYamlSafe<{ datasets: Dataset[] }>('cv/resources.yml', { datasets: [] });
+  const aspectReference = { cid: aspect.chiveCid, pds: aspect.chivePds };
   const records: CatalogRecord[] = [...new Map(sourcePapers.map((paper, index) => [paper.bib_key || 'unkeyed-' + index, paper])).entries()].flatMap(([key, paper]) => {
     const entry = bibliography.get(key);
     if (!entry && paper.citation === 'bib') return [];
-    const reference = citeChive(paper.chive_uri);
-    const chive = reference?.uri === aspect.chiveUri ? { ...reference, cid: aspect.chiveCid, pds: aspect.chivePds } : reference;
+    const { doi, publication, source } = paperMetadata(entry?.doi, paper.links);
+    const { chive, abstract, keywords } = chiveMetadata(paper.chive_uri, paper.chive_uri === aspect.chiveUri ? aspectReference : undefined);
     return [{
       id: 'paper:' + key, kind: 'paper', title: entry?.title || paper.citation.replace(/<[^>]*>/g, ''),
       url: site + '/papers' + (paper.bib_key ? '#' + encodeURIComponent(key) : ''),
-      year: year(entry?.year), abstract: entry?.abstract, venue: entry?.journal || entry?.booktitle,
-      topics: paper.tags, links: linksFor(paper.links),
-      bibliographic: { key, type: entry?.type, volume: entry?.volume, issue: entry?.number, pages: entry?.pages, publisher: entry?.publisher },
+      date: publication?.date, year: year(entry?.year), abstract: abstract || entry?.abstract, venue: entry?.journal || entry?.booktitle || publication?.venue,
+      topics: keywords?.length ? [...new Set([...(paper.tags || []), ...keywords])] : paper.tags,
+      links: linksFor(paper.links),
+      bibliographic: { key, type: entry?.type, volume: entry?.volume || publication?.volume, issue: entry?.number || publication?.issue, pages: entry?.pages || publication?.pages, publisher: entry?.publisher || publication?.publisher },
       contributors: entry?.authors.map(name => ({ name, role: 'author', record: name === 'Aaron Steven White' ? personId : undefined })),
       identifiers: [
         ...(paper.bib_key ? [{ scheme: 'bibtex' as const, value: paper.bib_key }] : []),
-        ...(entry?.doi ? [{ scheme: 'doi' as const, value: entry.doi }] : []),
+        ...(doi ? [{ scheme: 'doi' as const, value: doi }] : []),
         ...(chive ? [{ scheme: 'at-uri' as const, value: chive.uri }] : []),
       ],
-      provenance: chive ? { chive } : undefined,
+      provenance: chive || source ? { chive, source } : undefined,
     }];
   });
   const authored = records.filter(record => record.contributors?.some(contributor => contributor.record === personId));
@@ -84,13 +87,13 @@ export function GET() {
       relations: project ? [{ type: 'productOf', target: 'project:' + project.id }] : undefined,
     });
   }
-  const chive = { ...citeChive(aspect.chiveUri)!, cid: aspect.chiveCid, pds: aspect.chivePds };
+  const { chive } = chiveMetadata(aspect.chiveUri, aspectReference);
   records.push({
     id: 'dataset:' + aspect.id, kind: 'dataset', title: aspect.title, url: 'https://factslab.io/data/' + aspect.id + '/',
     description: aspect.description, year: aspect.year, license: aspect.license, version: aspect.version, languages: aspect.languages, methods: aspect.methods,
     contributors: aspect.contributors.map(person => ({ ...person, role: 'author', record: person.name === 'Aaron Steven White' ? personId : undefined })),
     relations: [{ type: 'productOf', target: 'project:supermereo' }, { type: 'relatedTo', target: 'software:layers' }, { type: 'describedBy', target: 'paper:white_aspect_2026' }],
-    links: [{ label: 'Paper on Chive', url: chive.web }, { label: 'Source data', url: aspect.source }],
+    links: [{ label: 'Paper on Chive', url: chive!.web }, { label: 'Source data', url: aspect.source }],
     provenance: { chive, source: aspect.source, layers: { pds: aspect.pds, handle: aspect.handle, collection: aspect.collection, uri: aspect.corpusUri, cid: aspect.corpusCid }, derivedFrom: [aspect.layersCatalogUri, aspect.layersEprintUri, ...aspect.ontologyRefs] },
   });
   return catalogResponse(site, records);

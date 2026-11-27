@@ -6,6 +6,7 @@ import PaperViews from '../components/papers/PaperViews.astro';
 import AbstractTooltip from '../components/papers/AbstractTooltip.astro';
 import { loadYaml } from '../lib/data';
 import { loadBibliography, getCitation, getAbstract, getRawBibtex, formatAPA } from '../lib/bibtex';
+import { chiveMetadata } from '../lib/paper-metadata';
 
 interface PaperLink {
   label: string;
@@ -58,7 +59,7 @@ const resolvedPapers = papers
     const titleStart = title ? citationText.indexOf(title, citationText.indexOf(year) + year.length) : -1;
     const citationDetails = titleStart < 0 ? '' :
       citationText.slice(0, titleStart) + citationText.slice(titleStart + title.length).replace(/^\./, '').trimStart();
-    const abstract = p.bib_key ? getAbstract(p.bib_key) : undefined;
+    const abstract = chiveMetadata(p.chive_uri).abstract || (p.bib_key ? getAbstract(p.bib_key) : undefined);
     const rawBib = p.bib_key ? getRawBibtex(p.bib_key) : '';
     const apa = bibEntry ? formatAPA(bibEntry) : '';
     // Decode link labels

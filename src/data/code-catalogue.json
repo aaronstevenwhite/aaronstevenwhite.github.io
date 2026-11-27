@@ -1,6 +1,6 @@
 {
   "account": "aaronstevenwhite",
-  "retrieved": "2026-11-27",
+  "organizationsChecked": 19,
   "repositories": [
     {
       "id": "aaronstevenwhite/aaronstevenwhite.github.io",
@@ -2120,22 +2120,22 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-11-26T15:10:34Z",
+      "updated": "2026-11-27T14:13:42Z",
       "size": 30714,
       "languages": {
         "C": 62473717,
-        "Python": 24934196,
-        "JavaScript": 1124371,
         "C++": 278649,
-        "R": 263687,
-        "Tree-sitter Query": 206175,
-        "Julia": 89027,
-        "Scheme": 56669,
-        "Stan": 6751,
         "Dockerfile": 4997,
-        "TypeScript": 3796,
+        "JavaScript": 1124371,
+        "Julia": 89027,
+        "Python": 24934196,
+        "R": 263687,
         "Rust": 1702,
-        "Shell": 664
+        "Scheme": 56669,
+        "Shell": 664,
+        "Stan": 6751,
+        "Tree-sitter Query": 206175,
+        "TypeScript": 3796
       },
       "sources": [
         {
@@ -2355,5 +2355,5 @@
       "references": []
     }
   ],
-  "organizationsChecked": 22
+  "retrieved": "2026-11-27"
 }

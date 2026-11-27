@@ -10,6 +10,8 @@ from subprocess import run
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'src/data/code-catalogue.json'
+PUBLIC_ORGANIZATIONS = ROOT / 'src/data/code-organizations.json'
+EVIDENCE_FIELDS = ('languages', 'sources', 'subjects', 'references')
 REPOSITORY_URL = re.compile(r'https://github\.com/([\w.-]+/[\w.-]+)', re.I)
 TOPICS = {
     'AT Protocol': r'\bat\s*proto(?:col)?\b|\bbluesky\b',
@@ -106,10 +108,10 @@ def evidence(repo, repository_ids):
             match = re.search(pattern, source['text'], re.I)
             if match and not any(item['label'] == topic for item in subjects):
                 subjects.append({'label': topic, 'term': match[0], 'url': source['url']})
-    languages = github(f'repos/{repo["id"]}/languages', missing=True) if repo['language'] else {}
+    languages = github(f'repos/{repo["id"]}/languages') if repo['language'] else {}
     return {
         **repo,
-        'languages': languages or {},
+        'languages': dict(sorted(languages.items())),
         'sources': [{'file': item['file'], 'url': item['url']} for item in sources],
         'subjects': subjects,
         'references': sorted(
@@ -119,32 +121,79 @@ def evidence(repo, repository_ids):
     }
 
 
+def check_snapshot(snapshot):
+    repositories = snapshot['repositories']
+    if not isinstance(repositories, list) or not repositories:
+        raise ValueError('The code catalogue needs a nonempty repository inventory.')
+    ids = set()
+    for repo in repositories:
+        identifier = repo['id']
+        if not re.fullmatch(r'[\w.-]+/[\w.-]+', identifier) or identifier.lower() in ids:
+            raise ValueError(f'Invalid or duplicate repository ID: {identifier}')
+        ids.add(identifier.lower())
+        if repo['url'].lower() != 'https://github.com/' + identifier.lower():
+            raise ValueError(f'Unexpected GitHub URL for {identifier}')
+        if not isinstance(repo['languages'], dict) or any(
+            type(size) is not int or size < 0 for size in repo['languages'].values()
+        ):
+            raise ValueError(f'Invalid language totals for {identifier}')
+        if any(not isinstance(repo[field], list) for field in ('sources', 'subjects', 'references')):
+            raise ValueError(f'Invalid evidence for {identifier}')
+    print(f'Validated {len(ids)} repository records.')
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--account', default='aaronstevenwhite')
+    parser.add_argument('--ci', action='store_true', help='Use only public inventory sources.')
+    parser.add_argument('--check', action='store_true', help='Validate the checked-in snapshot without network requests.')
     args = parser.parse_args()
-    if github('user')['login'].lower() != args.account.lower():
-        raise RuntimeError('Use a GitHub CLI session for the website account to enumerate its organizations.')
-    memberships = github('user/orgs?per_page=100', paginated=True)
-    organizations = sorted({org['login'] for page in memberships for org in page}, key=str.lower)
+    previous = loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
+    if args.check:
+        check_snapshot(previous)
+        return
+    if args.ci:
+        memberships = github(f'users/{args.account}/orgs?per_page=100', paginated=True)
+        known = loads(PUBLIC_ORGANIZATIONS.read_text())
+    else:
+        if github('user')['login'].lower() != args.account.lower():
+            raise RuntimeError('Use a GitHub CLI session for the website account to enumerate its organizations.')
+        memberships = github('user/orgs?per_page=100', paginated=True)
+        known = []
+    organizations = sorted({
+        login.lower(): login for login in [*known, *(org['login'] for page in memberships for org in page)]
+    }.values(), key=str.lower)
     endpoints = [
         f'users/{args.account}/repos?type=owner&per_page=100',
         *(f'orgs/{name}/repos?type=public&per_page=100' for name in organizations),
     ]
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    previous_repos = {repo['id']: repo for repo in previous.get('repositories', [])}
+    with ThreadPoolExecutor(max_workers=4) as pool:
         repositories = sorted(
             [repo for group in pool.map(public_repositories, endpoints) for repo in group],
             key=lambda repo: repo['id'].lower(),
         )
-        inventory = {
-            'account': args.account,
-            'organizationsChecked': len(organizations),
-            'retrieved': datetime.now(timezone.utc).date().isoformat(),
-        }
         print(f'Found {len(repositories)} public repositories across the account and {len(organizations)} organizations.', flush=True)
         ids = {repo['id'].lower(): repo['id'] for repo in repositories}
-        repositories = list(pool.map(lambda repo: evidence(repo, ids), repositories))
-    OUTPUT.write_text(dumps({**inventory, 'repositories': repositories}, indent=2, ensure_ascii=False) + '\n')
+        same_targets = ids == {key.lower(): key for key in previous_repos}
+
+        def refresh(repo):
+            saved = previous_repos.get(repo['id'], {})
+            # Recheck documentation references whenever the set of public targets changes.
+            if args.ci and same_targets and all(
+                saved.get(field) == repo[field] for field in ('id', 'updated', 'language', 'size', 'fork')
+            ) and all(field in saved for field in EVIDENCE_FIELDS):
+                return {**repo, **{field: saved[field] for field in EVIDENCE_FIELDS}}
+            return evidence(repo, ids)
+
+        repositories = list(pool.map(refresh, repositories))
+    result = {'account': args.account, 'organizationsChecked': len(organizations), 'repositories': repositories}
+    check_snapshot(result)
+    if all(previous.get(field) == value for field, value in result.items()):
+        print('Repository metadata is current.')
+        return
+    result['retrieved'] = datetime.now(timezone.utc).date().isoformat()
+    OUTPUT.write_text(dumps(result, indent=2, ensure_ascii=False) + '\n')
     print(f'Indexed repository documentation and language snapshots in {OUTPUT.relative_to(ROOT)}.')
 
 
