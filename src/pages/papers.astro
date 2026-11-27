@@ -3,7 +3,6 @@ import { citeChive } from '../lib/catalog';
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import PaperViews from '../components/papers/PaperViews.astro';
-import AbstractTooltip from '../components/papers/AbstractTooltip.astro';
 import FundingSources from '../components/FundingSources.astro';
 import { loadYaml } from '../lib/data';
 import { loadBibliography, getCitation, getAbstract, getRawBibtex, formatAPA } from '../lib/bibtex';
@@ -67,7 +66,11 @@ const resolvedPapers = papers
     const apa = bibEntry ? formatAPA(bibEntry) : '';
     // Decode link labels
     const chive = citeChive(p.chive_uri);
-    const links = [...(p.links || []).map((l: PaperLink) => ({ ...l, label: decodeLabel(l.label) })), ...(chive ? [{ href: chive.web, label: 'Chive' }] : [])];
+    const links = (p.links || []).flatMap(link => {
+      if (link.label.toLowerCase() === 'bib' && !/^(https?:\/\/|\/)/.test(link.href)) return [];
+      return [{ ...link, label: decodeLabel(link.label) }];
+    });
+    if (chive) links.push({ href: chive.web, label: 'Chive' });
 
     const projects = researchProjects.filter(project => p.bib_key && project.papers?.includes(p.bib_key));
     return { ...p, title: titleStart < 0 ? '' : title, citationText, citationDetails, year, abstract, rawBib, apa, links, projects, relatedPapers: [] as { citationText: string; bib_key: string }[] };
@@ -156,17 +159,19 @@ for (const topic of topics) {
                   data-search-text={[paper.citationText?.replace(/<[^>]*>/g, ''), paper.tags?.join(' '), paper.abstract, ...paper.projects.flatMap(project => [project.title, project.datasetGroup, project.explorer?.label])].filter(Boolean).join(' ')}
                   data-key={paper.bib_key || `paper-${year}-${i}`}
                   id={paper.bib_key || undefined}
-                  data-bib-key={paper.bib_key || ''}
                 >
                   <div class="paper-citation">
-                    <h2 class="paper-title">
-                      <button type="button" class:list={['paper-title-btn', { 'citation-fallback': !paper.title }]} aria-expanded="false" aria-controls={`paper-detail-${year}-${i}`}>
-                        {paper.title ? <span>{paper.title}</span> : <span set:html={paper.citationText} />}
-                      </button>
+                    <h2 id={`paper-title-${year}-${i}`} class:list={['paper-title', { 'citation-fallback': !paper.title }]}>
+                      {paper.title ? paper.title : <Fragment set:html={paper.citationText} />}
                     </h2>
                     {paper.citationDetails && <p class="paper-attribution" set:html={paper.citationDetails} />}
                     <div class="paper-meta">
                       <span class="paper-links">
+                        <button type="button" class="icon-link paper-details-toggle" aria-expanded="false"
+                          aria-controls={`paper-detail-${year}-${i}`}
+                          aria-labelledby={`paper-toggle-${year}-${i} paper-title-${year}-${i}`}>
+                          <span id={`paper-toggle-${year}-${i}`}>Details</span>
+                        </button>
                         {paper.projects.map(project =>
                           <a class="icon-link" href={'/projects/#' + project.id} aria-label={project.title + ' research project'}>{project.title}</a>
                         )}
@@ -193,7 +198,8 @@ for (const topic of topics) {
                       })}</div>}
                     {paper.abstract && (
                       <div class="paper-abstract">
-                        <strong>Abstract:</strong> {paper.abstract}
+                        <h3>Abstract</h3>
+                        <p>{paper.abstract}</p>
                       </div>
                     )}
                     {paper.bib_key && fundingFor('paper:' + paper.bib_key).length > 0 && <div class="paper-funding">
@@ -202,40 +208,30 @@ for (const topic of topics) {
                     </div>}
                     {(paper.rawBib || paper.apa || paper.citationText) && (
                       <div class="paper-cite-section">
-                        <div class="cite-formats">
-                          <strong>Cite</strong>
-                          <div class="cite-dropdown-wrap">
-                            <details class="cite-dropdown">
-                              <summary class="btn cite-btn">Copy as...</summary>
-                              <div class="cite-menu">
-                                {paper.rawBib && (
-                                  <button class="cite-option" data-cite={paper.rawBib} data-format="BibTeX">BibTeX</button>
-                                )}
-                                {paper.apa && (
-                                  <button class="cite-option" data-cite={paper.apa} data-format="APA">APA</button>
-                                )}
-                                <button class="cite-option" data-cite={paper.citationText.replace(/<[^>]*>/g, '')} data-format="Plain text">Plain text</button>
-                              </div>
-                            </details>
-                          </div>
+                        <div class="cite-formats" role="group" aria-labelledby={`copy-citation-${year}-${i}`}>
+                          <h3 id={`copy-citation-${year}-${i}`}>Copy citation</h3>
+                          {paper.rawBib && <button type="button" class="icon-link cite-option" data-cite={paper.rawBib} data-format="BibTeX">BibTeX</button>}
+                          {paper.apa && <button type="button" class="icon-link cite-option" data-cite={paper.apa} data-format="APA">APA</button>}
+                          <button type="button" class="icon-link cite-option" data-cite={paper.citationText.replace(/<[^>]*>/g, '')} data-format="plain text">Plain text</button>
                         </div>
+                        <p class="cite-status" role="status"></p>
                         {paper.rawBib && (
-                          <div class="paper-bibtex">
+                          <details class="paper-bibtex">
+                            <summary>View BibTeX</summary>
                             <pre><code>{paper.rawBib}</code></pre>
-                          </div>
+                          </details>
                         )}
                       </div>
                     )}
                     {paper.relatedPapers.length > 0 && (
                       <div class="paper-related">
-                        <strong>Related</strong>
+                        <h3>Related papers</h3>
                         <ul class="related-list">
                           {paper.relatedPapers.map(rp => (
                             <li>
                               <a
-                                href="#"
+                                href={'#' + rp.bib_key}
                                 class="related-link"
-                                data-related-key={rp.bib_key}
                               >
                                 <span set:html={rp.citationText} />
                               </a>
@@ -253,13 +249,12 @@ for (const topic of topics) {
       </div>
     </div>
   </div>
-  <AbstractTooltip />
 </Base>
 
 <style>
   .papers-layout {
     display: grid;
-    grid-template-columns: var(--sidebar-width) 1fr;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
     gap: var(--space-12);
     padding-bottom: var(--space-24);
   }
@@ -339,14 +334,14 @@ for (const topic of topics) {
   /* Year groups */
   .year-group {
     display: grid;
-    grid-template-columns: 4.5rem 1fr;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
     gap: var(--space-6);
     margin-bottom: var(--space-12);
   }
 
   @media (max-width: 640px) {
     .year-group {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: .65rem;
     }
   }
@@ -379,6 +374,7 @@ for (const topic of topics) {
   .paper-row {
     padding: var(--space-4) 0;
     border-bottom: 1px solid var(--border);
+    scroll-margin-block-start: 7rem;
     transition: opacity var(--transition-normal);
   }
 
@@ -399,37 +395,14 @@ for (const topic of topics) {
     margin: 0;
     font: 600 clamp(1.08rem, 1.55vw, 1.26rem)/1.28 var(--sans);
     letter-spacing: -.02em;
+    overflow-wrap: anywhere;
   }
 
-  .paper-title-btn {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) .55rem;
-    gap: .85rem;
-    align-items: baseline;
-    width: 100%;
-    background: none;
-    border: none;
-    text-align: left;
-    cursor: pointer;
-    color: var(--text);
-    font: inherit;
-    letter-spacing: inherit;
-    padding: 0;
-    transition: color var(--transition-fast);
-  }
-
-  .paper-title-btn:hover { color: var(--accent); }
-  .paper-title-btn::after {
-    content: '';
-    width: .43rem;
-    height: .43rem;
-    border: solid currentColor;
-    border-width: 0 1px 1px 0;
-    transform: translateY(-.2em) rotate(45deg);
-  }
-  .paper-title-btn[aria-expanded="true"]::after { transform: rotate(225deg); }
-  .paper-title-btn.citation-fallback { font: var(--text-sm)/1.6 var(--sans); letter-spacing: normal; }
+  .paper-title.citation-fallback { font: var(--text-sm)/1.6 var(--sans); letter-spacing: normal; }
   .paper-attribution { margin: .3rem 0 0; color: var(--muted); font-size: var(--text-sm); }
+  .paper-details-toggle, .cite-option { background: transparent; text-transform: none; }
+  .paper-details-toggle { color: var(--green); font-weight: 600; }
+  .paper-details-toggle[aria-expanded="true"] { background: var(--plate); border-color: var(--control-rule); }
 
   .paper-meta {
     display: flex;
@@ -457,19 +430,21 @@ for (const topic of topics) {
   /* Detail card */
   .paper-detail {
     margin-top: var(--space-4);
-    padding: var(--space-6);
+    padding: clamp(.85rem, 3vw, 1.5rem);
     background-color: var(--surface);
-    border-radius: 6px;
+    border-radius: 2px;
+    overflow-wrap: anywhere;
   }
 
   .paper-detail[hidden] { display: none; }
 
   .paper-abstract {
-    margin-bottom: var(--space-6);
     font-size: var(--text-sm);
     line-height: var(--leading-relaxed);
     color: var(--text-muted);
   }
+  .paper-abstract p { max-width: var(--measure); margin: .25rem 0 0; }
+  .paper-detail h3 { color: var(--ink); font-size: .94rem; margin: 0; }
 
   .paper-cite-section {
     margin-top: var(--space-4);
@@ -477,80 +452,25 @@ for (const topic of topics) {
 
   .cite-formats {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3);
-    margin-bottom: var(--space-2);
+    gap: .3rem .55rem;
   }
-
-  .cite-dropdown-wrap {
-    position: relative;
-  }
-
-  .cite-dropdown {
-    position: relative;
-  }
-
-  .cite-btn {
-    cursor: pointer;
-    font-size: var(--text-xs);
-    padding: var(--space-1) var(--space-3);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    background: var(--bg);
-    color: var(--text-muted);
-    transition: all var(--transition-fast);
-  }
-
-  .cite-btn:hover {
-    color: var(--text);
-    border-color: var(--accent);
-  }
-
-  .cite-btn::marker,
-  .cite-btn::-webkit-details-marker {
-    display: none;
-  }
-
-  .cite-menu {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 0;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    z-index: 20;
-    min-width: 140px;
-    padding: var(--space-1) 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .cite-option {
-    background: none;
-    border: none;
-    text-align: left;
-    padding: var(--space-2) var(--space-3);
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-    cursor: pointer;
-    transition: all var(--transition-fast);
-    white-space: nowrap;
-  }
-
-  .cite-option:hover {
-    background: var(--surface);
-    color: var(--text);
-  }
+  .cite-formats h3 { margin-inline-end: .25rem; }
+  .cite-status { margin: .25rem 0 0; color: var(--muted); font-size: var(--text-xs); }
+  .cite-status:empty { margin: 0; }
 
   .paper-bibtex {
     margin-top: var(--space-2);
   }
+  .paper-bibtex summary { width: fit-content; min-height: 2.1rem; color: var(--green); cursor: pointer; font-size: var(--text-sm); }
 
   .paper-bibtex pre {
     font-size: var(--text-xs);
-    max-height: 200px;
-    overflow-y: auto;
+    max-height: 18rem;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   /* Related papers */
@@ -636,7 +556,7 @@ document.addEventListener('astro:page-load', () => {
   input.addEventListener('input', () => applyFilters(true));
 
   // Paper expansion
-  document.querySelectorAll('.paper-title-btn').forEach(btn => {
+  document.querySelectorAll<HTMLButtonElement>('.paper-details-toggle').forEach(btn => {
     btn.addEventListener('click', () => {
       const row = btn.closest('.paper-row');
       const detail = row?.querySelector('.paper-detail');
@@ -644,39 +564,36 @@ document.addEventListener('astro:page-load', () => {
         const isHidden = detail.hasAttribute('hidden');
         detail.toggleAttribute('hidden', !isHidden);
         btn.setAttribute('aria-expanded', String(isHidden));
+        btn.querySelector('span')!.textContent = isHidden ? 'Hide details' : 'Details';
       }
     });
   });
 
-  // Related paper links — scroll to and expand the target paper
-  document.querySelectorAll('.related-link').forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const key = (link as HTMLElement).dataset.relatedKey;
-      if (!key) return;
-      const target = document.querySelector(`.paper-row[data-key="${key}"]`);
-      if (!target) return;
-      if ((target as HTMLElement).hidden) {
-        topic = 'all';
-        input.value = '';
-        applyFilters(true);
-      }
-      target.scrollIntoView({ block: 'center' });
-      const detail = target.querySelector('.paper-detail');
-      const btn = target.querySelector('.paper-title-btn');
-      if (detail && detail.hasAttribute('hidden')) {
-        detail.removeAttribute('hidden');
-        btn?.setAttribute('aria-expanded', 'true');
-      }
+  function revealPaper(row: HTMLElement, focus: boolean) {
+    if (row.hidden) {
+      topic = 'all';
+      input!.value = '';
+      applyFilters(true);
+    }
+    const control = row.querySelector<HTMLButtonElement>('.paper-details-toggle');
+    if (control?.getAttribute('aria-expanded') === 'false') control.click();
+    row.scrollIntoView({ block: 'start' });
+    if (focus) control?.focus({ preventScroll: true });
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>('.related-link').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target?.classList.contains('paper-row')) return;
+      event.preventDefault();
+      revealPaper(target, true);
     });
   });
 
   if (location.hash) {
     const target = document.getElementById(location.hash.slice(1));
-    if (target?.classList.contains('paper-row')) {
-      (target.querySelector('.paper-title-btn') as HTMLButtonElement)?.click();
-      target.scrollIntoView({ block: 'center' });
-    }
+    if (target?.classList.contains('paper-row')) revealPaper(target, false);
   }
 
   // Cite format copy
@@ -684,23 +601,13 @@ document.addEventListener('astro:page-load', () => {
     btn.addEventListener('click', async () => {
       const text = (btn as HTMLElement).dataset.cite || '';
       const format = (btn as HTMLElement).dataset.format || '';
-      await navigator.clipboard.writeText(text);
-      const details = btn.closest('details');
-      const summary = details?.querySelector('summary');
-      if (summary) {
-        const original = summary.textContent;
-        summary.textContent = `Copied ${format}!`;
-        if (details) details.removeAttribute('open');
-        setTimeout(() => { summary.textContent = original; }, 1500);
-      }
-    });
-  });
-
-  // Close cite dropdown when clicking outside
-  document.addEventListener('click', (e) => {
-    document.querySelectorAll('.cite-dropdown[open]').forEach(details => {
-      if (!details.contains(e.target as Node)) {
-        details.removeAttribute('open');
+      const status = btn.closest('.paper-cite-section')?.querySelector('.cite-status');
+      if (!status) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = `Copied ${format}.`;
+      } catch {
+        status.textContent = 'Could not copy the citation.';
       }
     });
   });

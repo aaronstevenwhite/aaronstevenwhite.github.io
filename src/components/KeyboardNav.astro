@@ -52,7 +52,7 @@
             e.preventDefault();
             const item = items[activeIndex] as HTMLElement;
             // Try clicking the expand button or the link
-            const btn = item.querySelector('.paper-title-btn') as HTMLElement;
+            const btn = item.querySelector('.paper-details-toggle') as HTMLElement;
             const link = item.querySelector('a') as HTMLElement;
             if (btn) btn.click();
             else if (link) link.click();
@@ -61,10 +61,7 @@
         case 'Escape':
           clearActive();
           // Also close any expanded paper
-          document.querySelectorAll('.paper-detail:not([hidden])').forEach(d => {
-            d.setAttribute('hidden', '');
-            d.closest('.paper-row')?.querySelector('.paper-title-btn')?.setAttribute('aria-expanded', 'false');
-          });
+          document.querySelectorAll<HTMLButtonElement>('.paper-details-toggle[aria-expanded="true"]').forEach(button => button.click());
           break;
       }
     }, { signal: binding.signal });
