@@ -3,10 +3,16 @@ import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import CodeViews from '../../components/code/CodeViews.astro';
 import ConnectionFocus from '../../components/code/ConnectionFocus.astro';
-import { codeNodes } from '../../lib/code-catalogue';
+import { codeNodes, connections, connectionKinds } from '../../lib/code-catalogue';
 
-const first = codeNodes.find(node => node.id === 'decompositional-semantics-initiative/decomp') || codeNodes[0];
 const byTitle = [...codeNodes].sort((a, b) => a.title.localeCompare(b.title));
+const edges = codeNodes.flatMap(node => connections(node)
+  .filter(edge => node.id < edge.node.id)
+  .map(edge => ({ source: node.id, target: edge.node.id, kind: edge.kind })));
+const payload = JSON.stringify({
+  nodes: codeNodes.map(({ id, title, kind }) => ({ id, title, kind })),
+  edges,
+}).replace(/</g, '\\u003c');
 ---
 <Base title="Code connections" activeNav="code" description="Explore relationships among libraries and FACTS.lab research projects.">
   <PageIntro>
@@ -15,53 +21,149 @@ const byTitle = [...codeNodes].sort((a, b) => a.title.localeCompare(b.title));
   </PageIntro>
   <div class="frame" data-code-explorer>
     <CodeViews active="connections" />
-    <div class="connection-search" hidden>
-      <label for="connection-query">Find a library or research project</label>
-      <input id="connection-query" type="search" autocomplete="off" aria-controls="connection-results" />
-      <p role="status" data-connection-status></p>
-      <ul id="connection-results" hidden>
-        {byTitle.map(node => <li hidden data-match={[node.title, node.kind === 'library' && node.owner, node.description, ...node.labels].filter(Boolean).join(' ').toLowerCase()}>
-          <a href={node.path} data-node-select={node.id}>{node.title}</a>
-          <small>{node.kind === 'project' ? 'Research project' : node.owner}</small>
-        </li>)}
-      </ul>
+    <div class="network-tools" hidden>
+      <div class="connection-search">
+        <label for="connection-query">Find a library or research project</label>
+        <input id="connection-query" type="search" autocomplete="off" aria-controls="connection-results" />
+      </div>
+      <div class="edge-filters" role="group" aria-label="Relationship types">
+        {connectionKinds.map(kind => <label>
+          <input type="checkbox" value={kind.id} data-edge-filter aria-controls="code-network-plot" checked />
+          <span class="code-edge-key" data-kind={kind.id} aria-hidden="true"></span>{kind.label}
+        </label>)}
+      </div>
+      <div class="connection-results">
+        <p role="status" data-connection-status></p>
+        <ul id="connection-results" hidden>
+          {byTitle.map(node => <li hidden data-match={[node.title, node.kind === 'library' && node.owner, node.description, ...node.labels].filter(Boolean).join(' ').toLowerCase()}>
+            <a href={node.path} data-node-select={node.id}>{node.title}</a>
+            <small>{node.kind === 'project' ? 'Research project' : node.owner}</small>
+          </li>)}
+        </ul>
+      </div>
     </div>
-    <div data-connection-stage data-initial-node={first.id}><ConnectionFocus node={first} /></div>
+    <div class="code-network" hidden>
+      <div class="code-network-plot" id="code-network-plot" data-network-plot></div>
+      <div class="network-footer">
+        <div class="node-legend" aria-label="Node types">
+          <span><span class="node-key library-key" aria-hidden="true"></span>Library</span>
+          <span><span class="node-key project-key" aria-hidden="true"></span>Research project</span>
+        </div>
+        <button type="button" data-clear-node hidden>Clear selection</button>
+      </div>
+    </div>
+    <p class="visually-hidden" role="status" data-selection-status></p>
+    <section id="connection-evidence" aria-label="Connection evidence" data-connection-stage hidden></section>
+    <noscript><p><a href="/code/">Browse the library catalogue</a></p></noscript>
     {codeNodes.map(node => <template data-code-node={node.id}><ConnectionFocus node={node} /></template>)}
+    <script type="application/json" data-network-data set:html={payload} />
   </div>
 </Base>
 <style>
-  .connection-search { display: grid; gap: .35rem; max-width: 24rem; margin-block: 0 clamp(1.3rem, 3vw, 2rem); }
+  .network-tools { display: grid; grid-template-columns: minmax(12.5rem, 22rem) minmax(0, 1fr); align-items: end; gap: .05rem clamp(1rem, 3vw, 2rem); margin-block-end: .8rem; }
+  .connection-search { display: grid; gap: .3rem; }
   label, [role="status"] { font-size: .875rem; }
-  input { min-height: 44px; background: var(--plate); border: 1px solid var(--control-rule); border-radius: 2px; padding: .45rem .65rem; min-width: 0; }
-  [role="status"] { margin: 0; color: var(--muted); }
-  #connection-results { list-style: none; margin: 0; padding: 0 0 .6rem; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+  input[type="search"] { min-height: 44px; background: var(--paper); border: 1px solid var(--control-rule); border-radius: 2px; padding: .45rem .65rem; min-width: 0; }
+  .edge-filters { display: flex; flex-wrap: wrap; gap: 0 .85rem; }
+  .edge-filters label { display: inline-flex; align-items: center; gap: .33rem; min-height: 36px; }
+  .edge-filters input { margin: 0; accent-color: var(--green); }
+  .connection-results { grid-column: 1/-1; }
+  [data-connection-status] { margin: 0; color: var(--muted); }
+  #connection-results { list-style: none; margin: 0; padding: .4rem 0; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
   #connection-results a { display: inline-flex; align-items: center; min-height: 32px; font-size: .95rem; }
   #connection-results small { display: block; color: var(--muted); }
+  .code-network { background: var(--plate); border-radius: 2px; }
+  .code-network-plot { margin-inline: .4rem; }
+  .network-footer { padding: 0 .9rem .45rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: 44px; }
+  .node-legend { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .95rem; font-size: .84rem; }
+  .node-legend > span { display: inline-flex; align-items: center; gap: .42rem; }
+  .node-key { width: .59rem; height: .59rem; background: var(--green); }
+  .library-key { border-radius: 50%; }
+  .project-key { background: transparent; border: 1.5px solid var(--ink); }
+  [data-clear-node] { padding: 0; border: 0; background: none; color: var(--green); min-height: 40px; font-size: .87rem; text-decoration: underline; }
+  [data-connection-stage] { margin-block-start: clamp(1.4rem, 3vw, 2.2rem); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+  @media (max-width: 50rem) {
+    .network-tools { grid-template-columns: 1fr; row-gap: .35rem; }
+    .connection-search { max-width: 26rem; }
+  }
+</style>
+<style is:global>
+  .code-edge-key { display: inline-block; flex: none; width: 1.25rem; border-block-start: 2px solid var(--green); }
+  .code-edge-key[data-kind="reference"] { border-block-start-style: dashed; border-block-start-color: var(--muted); }
+  .code-edge-key[data-kind="subject"] { border-block-start-style: dotted; border-block-start-color: var(--control-rule); }
+  .code-network-svg { display: block; max-width: 100%; }
+  .code-network-edge { stroke: var(--green); stroke-width: 1.7; opacity: .72; }
+  .code-network-edge[data-kind="reference"] { stroke: var(--muted); stroke-width: 1.35; stroke-dasharray: 5 4; opacity: .75; }
+  .code-network-edge[data-kind="subject"] { stroke: var(--control-rule); stroke-width: 1.35; stroke-dasharray: 1 4; stroke-linecap: round; opacity: .82; }
+  .code-network-edge.muted { opacity: .18; }
+  .code-network-edge.incident { opacity: 1; stroke-width: 2; }
+  .code-network-node { cursor: pointer; outline: 0; }
+  .code-network-target { fill: transparent; }
+  .code-network-halo { fill: none; stroke: transparent; stroke-width: 1.4; }
+  .code-network-node .code-network-mark { fill: var(--green); stroke: var(--plate); stroke-width: 1; }
+  .code-network-node[data-kind="project"] .code-network-mark { fill: var(--plate); stroke: var(--ink); stroke-width: 1.5; }
+  .code-network-node text { font: 500 12px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--plate); stroke-width: 3.5; stroke-linejoin: round; }
+  .code-network-node.muted .code-network-mark { opacity: .45; }
+  .code-network-node.muted text { fill: var(--muted); }
+  .code-network-node:is(:hover, :focus-visible, [aria-pressed="true"]) .code-network-halo { stroke: var(--green); }
+  .code-network-node[aria-pressed="true"] text { font-weight: 700; }
 </style>
 <script>
+  import { createCodeNetwork, type NetworkEdge, type NetworkNode } from '../../lib/code-network-client';
+  import type { ConnectionKind } from '../../lib/code-catalogue';
+
   function bindCodeExplorer() {
     const explorer = document.querySelector<HTMLElement>('[data-code-explorer]');
     if (!explorer || explorer.dataset.bound) return;
     explorer.dataset.bound = 'true';
     const stage = explorer.querySelector<HTMLElement>('[data-connection-stage]')!;
-    const search = explorer.querySelector<HTMLElement>('.connection-search')!;
-    const query = search.querySelector<HTMLInputElement>('input')!;
-    const results = search.querySelector<HTMLUListElement>('ul')!;
-    const status = search.querySelector<HTMLElement>('[role=status]')!;
+    const graph = explorer.querySelector<HTMLElement>('.code-network')!;
+    const plot = explorer.querySelector<HTMLElement>('[data-network-plot]')!;
+    const tools = explorer.querySelector<HTMLElement>('.network-tools')!;
+    const query = tools.querySelector<HTMLInputElement>('input[type=search]')!;
+    const results = tools.querySelector<HTMLUListElement>('ul')!;
+    const status = tools.querySelector<HTMLElement>('[data-connection-status]')!;
+    const clear = explorer.querySelector<HTMLButtonElement>('[data-clear-node]')!;
+    const selectionStatus = explorer.querySelector<HTMLElement>('[data-selection-status]')!;
+    const filters = [...tools.querySelectorAll<HTMLInputElement>('[data-edge-filter]')];
     const templates = new Map([...explorer.querySelectorAll<HTMLTemplateElement>('template[data-code-node]')]
       .map(template => [template.dataset.codeNode!, template]));
-    let active = stage.dataset.initialNode!;
-    const select = (id: string, focus: boolean) => {
-      const template = templates.get(id);
-      if (template && id !== active) {
-        stage.replaceChildren(template.content.cloneNode(true));
-        active = id;
+    const { nodes, edges }: { nodes: NetworkNode[]; edges: NetworkEdge[] } =
+      JSON.parse(explorer.querySelector('[data-network-data]')!.textContent || '{}');
+    graph.hidden = false;
+    const network = createCodeNetwork(plot, nodes, edges, id => choose(id, false));
+    let active: string | null = null;
+
+    function select(id: string | null, focus: boolean) {
+      const template = id ? templates.get(id) : undefined;
+      const next = template ? id : null;
+      if (next !== active) {
+        if (template) stage.replaceChildren(template.content.cloneNode(true));
+        else stage.replaceChildren();
+        active = next;
+        stage.hidden = !active;
+        clear.hidden = !active;
+        network.select(active);
+        const title = nodes.find(node => node.id === active)?.title;
+        selectionStatus.textContent = title ? title + ' selected. Connection evidence follows the graph.' : 'Selection cleared.';
       }
-      if (focus) stage.querySelector<HTMLElement>('[data-focus-title]')?.focus();
-    };
-    const load = () => select(new URLSearchParams(location.search).get('node') || stage.dataset.initialNode!, false);
-    const updateSearch = () => {
+      if (focus && active) plot.querySelector<SVGGElement>('[data-node-id="' + CSS.escape(active) + '"]')?.focus();
+    }
+
+    function choose(id: string | null, focus: boolean) {
+      const url = new URL(location.href);
+      if (url.searchParams.get('node') !== id) {
+        if (id) url.searchParams.set('node', id);
+        else url.searchParams.delete('node');
+        history.pushState(history.state, '', url);
+      }
+      query.value = '';
+      updateSearch();
+      select(id, focus);
+    }
+
+    function updateSearch() {
       const terms = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       let matches = 0;
       for (const item of results.querySelectorAll<HTMLElement>('[data-match]')) {
@@ -71,21 +173,18 @@ const byTitle = [...codeNodes].sort((a, b) => a.title.localeCompare(b.title));
       }
       results.hidden = !terms.length || !matches;
       status.textContent = terms.length ? (matches ? (matches > 7 ? 'Showing 7 of ' + matches + ' matches' : '') : 'No matches') : '';
-    };
+    }
+
+    const load = () => select(new URLSearchParams(location.search).get('node'), false);
+    const setFilters = () => network.filter(new Set(filters.filter(input => input.checked).map(input => input.value as ConnectionKind)));
+    for (const filter of filters) filter.addEventListener('change', setFilters);
+
     explorer.addEventListener('click', event => {
       if (!(event.target instanceof Element)) return;
       const link = event.target.closest<HTMLAnchorElement>('[data-node-select]');
       if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
         event.preventDefault();
-        const id = link.dataset.nodeSelect!;
-        const url = new URL(location.href);
-        if (url.searchParams.get('node') !== id) {
-          url.searchParams.set('node', id);
-          history.pushState(history.state, '', url);
-        }
-        query.value = '';
-        updateSearch();
-        select(id, true);
+        choose(link.dataset.nodeSelect!, true);
         return;
       }
       const toggle = event.target.closest<HTMLButtonElement>('[data-more-connection]');
@@ -95,12 +194,20 @@ const byTitle = [...codeNodes].sort((a, b) => a.title.localeCompare(b.title));
       toggle.setAttribute('aria-expanded', String(expanded));
       toggle.textContent = expanded ? 'Show fewer' : 'Show ' + toggle.dataset.moreConnection + ' more';
     });
+    clear.addEventListener('click', () => {
+      choose(null, false);
+      query.focus();
+    });
     query.addEventListener('input', updateSearch);
     const controller = new AbortController();
     window.addEventListener('popstate', load, { signal: controller.signal });
-    document.addEventListener('astro:before-swap', () => controller.abort(), { once: true });
+    document.addEventListener('astro:before-swap', () => {
+      controller.abort();
+      network.disconnect();
+    }, { once: true });
+    tools.hidden = false;
+    setFilters();
     load();
-    search.hidden = false;
   }
   bindCodeExplorer();
   document.addEventListener('astro:page-load', bindCodeExplorer);

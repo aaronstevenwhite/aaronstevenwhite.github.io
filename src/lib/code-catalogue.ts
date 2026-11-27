@@ -61,9 +61,15 @@ export const codeNodes = [
   ...projectNodes,
 ];
 export type CodeNode = typeof codeNodes[number];
+export type ConnectionKind = 'research' | 'reference' | 'subject';
+export const connectionKinds: { id: ConnectionKind; label: string }[] = [
+  { id: 'research', label: 'Research link' },
+  { id: 'reference', label: 'Repository reference' },
+  { id: 'subject', label: 'Shared subject' },
+];
 export interface Connection {
   node: CodeNode;
-  kind: 'documented' | 'subject';
+  kind: ConnectionKind;
   reason: string;
   source?: string;
   score: number;
@@ -78,13 +84,13 @@ export function connections(node: CodeNode): Connection[] {
     );
     const projectLink = node.kind === 'project' ? pair(other.id, node.id) : pair(node.id, other.id);
     if (projectLink) return [{
-      node: other, kind: 'documented', reason: projectLink.reason, source: projectLink.source, score: 3,
+      node: other, kind: 'research', reason: projectLink.reason, source: projectLink.source, score: 3,
     }];
     const otherLib = librariesById.get(other.id.toLowerCase());
     const forward = lib?.references.find(ref => ref.repo.toLowerCase() === other.id.toLowerCase());
     const reverse = otherLib?.references.find(ref => ref.repo.toLowerCase() === node.id.toLowerCase());
     if (forward || reverse) return [{
-      node: other, kind: 'documented', reason: (forward ? node.title : other.title) + ' references ' + (forward ? other.title : node.title) + ' in its repository documentation.',
+      node: other, kind: 'reference', reason: (forward ? node.title : other.title) + ' references ' + (forward ? other.title : node.title) + ' in its repository.',
       source: (forward || reverse)?.url, score: 2,
     }];
     if (node.kind === 'project' && other.kind === 'project') return [];
