@@ -4,39 +4,76 @@ import PageIntro from '../../components/PageIntro.astro';
 import CodeViews from '../../components/code/CodeViews.astro';
 import { libraries, catalogueDate } from '../../lib/code-catalogue';
 
-const byLanguage = new Map<string, { name: string; owner: string; path: string; share: number }[]>();
+type RepositoryShare = { name: string; owner: string; path: string; share: number };
+const byLanguage = new Map<string, { name: string; bytes: number; repositories: RepositoryShare[] }>();
 for (const library of libraries) {
   const total = library.languages.reduce((sum, item) => sum + item.bytes, 0);
   for (const { language, bytes } of library.languages) {
-    const rows = byLanguage.get(language) || [];
-    rows.push({ name: library.title, owner: library.owner, path: library.path, share: 100 * bytes / total });
-    byLanguage.set(language, rows);
+    const entry = byLanguage.get(language) || { name: language, bytes: 0, repositories: [] };
+    entry.bytes += bytes;
+    entry.repositories.push({ name: library.title, owner: library.owner, path: library.path, share: 100 * bytes / total });
+    byLanguage.set(language, entry);
   }
 }
-const languages = [...byLanguage.keys()].sort((a, b) => byLanguage.get(b)!.length - byLanguage.get(a)!.length || a.localeCompare(b));
-for (const rows of byLanguage.values()) rows.sort((a,b) => b.share - a.share || a.name.localeCompare(b.name));
+const languages = [...byLanguage.values()].sort((a, b) => b.bytes - a.bytes || a.name.localeCompare(b.name));
+for (const { repositories } of languages) repositories.sort((a, b) => b.share - a.share || a.name.localeCompare(b.name));
+
+const formatShare = (percent: number) => percent < .1 ? '<0.1%' : percent.toFixed(1) + '%';
+const totalBytes = languages.reduce((sum, entry) => sum + entry.bytes, 0);
+const cutoff = 2;
+const colors = ['var(--green)', '#5c7488', '#9d5a46', '#9b783d', '#746783', '#557b70'];
+const segments = languages.filter(({ bytes }) => 100 * bytes / totalBytes >= cutoff).map((entry, index) => ({
+  ...entry,
+  id: 'language-option-' + index,
+  active: index === 0,
+  color: colors[index % colors.length],
+  share: formatShare(100 * entry.bytes / totalBytes),
+}));
+const otherBytes = totalBytes - segments.reduce((sum, entry) => sum + entry.bytes, 0);
+const otherShare = otherBytes > 0 ? formatShare(100 * otherBytes / totalBytes) : '';
+const otherDescription = 'Languages under ' + cutoff + '% of total code bytes';
 ---
 <Base title="Languages" activeNav="code" description="Compare the share of each language across open-source libraries.">
   <PageIntro>
     <h1>Languages</h1>
-    <p>Compare each language’s share of a library’s code by GitHub-reported bytes.</p>
+    <p>Language shares by GitHub-reported bytes across all listed libraries.</p>
   </PageIntro>
   <div class="frame" data-language-explorer>
     <CodeViews active="languages" />
-    <div class="language-options" role="group" aria-label="Language to compare" hidden>
-      {languages.map((language, index) => <button type="button" data-language={language}
-        hidden={index >= 8} data-extra-language={index >= 8 ? '' : undefined}
-        aria-controls="language-comparison" aria-pressed={index === 0 ? 'true' : 'false'}>{language}</button>)}
-      {languages.length > 8 && <button type="button" data-more-languages aria-expanded="false">More languages</button>}
-    </div>
-    {languages.map((language, index) => <section class="language-comparison" id={index === 0 ? 'language-comparison' : undefined}
+    {totalBytes > 0 && <div class="language-options" role="group" aria-label="Language to compare" hidden>
+      <div class="language-band" aria-hidden="true">
+        {segments.map(({ name, id, color, bytes, share, active }) =>
+          <label class="language-segment" for={id} data-segment={name} data-selected={active}
+            style={`--bytes:${bytes};--language-color:${color}`} title={name + ' ' + share}></label>
+        )}
+        {otherBytes > 0 && <span class="language-segment language-other"
+          style={`--bytes:${otherBytes}`} title={'Other ' + otherShare}></span>}
+      </div>
+      <div class="language-key">
+        {segments.map(({ name, id, color, share, active }) =>
+          <label class="language-key-item" style={`--language-color:${color}`}>
+            <input class="language-input" type="radio" id={id} name="language" value={name}
+              checked={active} aria-controls="language-comparison" />
+            <span class="language-swatch" aria-hidden="true"></span>
+            <span class="language-name">{name}</span>
+            <span class="language-percent">{share}</span>
+          </label>
+        )}
+        {otherBytes > 0 && <span class="language-key-item language-other" title={otherDescription}>
+          <span class="language-swatch" aria-hidden="true"></span>
+          <span>Other</span>
+          <span class="language-percent">{otherShare}</span>
+        </span>}
+      </div>
+    </div>}
+    {languages.map(({ name: language, repositories }, index) => <section class="language-comparison" id={index === 0 ? 'language-comparison' : undefined}
       data-language-chart={language} hidden={index !== 0}>
       <h2>{language}</h2>
       <ol>
-        {byLanguage.get(language)!.map(({ name, owner, path, share }) => <li>
+        {repositories.map(({ name, owner, path, share }) => <li>
           <div class="language-repo"><a href={path}>{name}</a><small>{owner}</small></div>
           <span class="chart-track" aria-hidden="true"><span style={'inline-size:' + share + '%'}></span></span>
-          <span class="language-share">{share < .1 ? '<0.1%' : share.toFixed(1) + '%'}</span>
+          <span class="language-share">{formatShare(share)}</span>
         </li>)}
       </ol>
     </section>)}
@@ -44,9 +81,25 @@ for (const rows of byLanguage.values()) rows.sort((a,b) => b.share - a.share || 
   </div>
 </Base>
 <style>
-  .language-options { display: flex; flex-wrap: wrap; gap: .15rem .75rem; margin-block: 0 1.4rem; }
-  button { min-height: 44px; padding: .25rem .2rem; border: 0; background: none; color: var(--green); font-size: .92rem; }
-  button[aria-pressed="true"] { color: var(--ink); font-weight: 650; text-decoration: underline; text-decoration-color: var(--index-mark); text-underline-offset: .3em; }
+  .language-options { max-width: 53rem; margin-block-end: 1.35rem; }
+  .language-band { display: flex; block-size: 2.3rem; border-radius: 2px; overflow: hidden; }
+  .language-segment { flex: var(--bytes) 1 0px; min-inline-size: 0; background: var(--language-color); }
+  label.language-segment { cursor: pointer; }
+  label.language-segment:hover { filter: brightness(1.15); }
+  .language-segment[data-selected="true"] { box-shadow: inset 0 -3px var(--paper); }
+  .language-key { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-block-start: .35rem; }
+  .language-key-item { position: relative; display: inline-flex; align-items: center; gap: .35rem; min-block-size: 2.5rem; font-size: .88rem; }
+  label.language-key-item { cursor: pointer; }
+  .language-key-item:has(:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
+  .language-input { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .language-swatch { inline-size: .55rem; block-size: .55rem; flex: none; background: var(--language-color); }
+  .language-percent { color: var(--muted); font-variant-numeric: tabular-nums; }
+  label.language-key-item:hover .language-name, .language-input:checked ~ .language-name {
+    text-decoration: underline;
+    text-underline-offset: .3em;
+  }
+  .language-input:checked ~ .language-name { text-decoration-color: var(--index-mark); }
+  .language-other { --language-color: var(--rule); }
   .language-comparison { max-width: 53rem; }
   h2 { margin: 0 0 .9rem; font-size: 1.32rem; }
   ol { display: grid; gap: .95rem; margin: 0; padding: 0; list-style: none; }
@@ -61,20 +114,20 @@ for (const rows of byLanguage.values()) rows.sort((a,b) => b.share - a.share || 
     li { grid-template-columns: minmax(0, 1fr) auto; gap: .35rem .7rem; }
     .chart-track { grid-column: 1/-1; grid-row: 2; }
   }
+  @media (max-width: 23rem) {
+    .language-key { column-gap: .6rem; }
+    .language-key-item { font-size: .84rem; }
+  }
 </style>
 <script>
   function bindLanguageExplorer() {
     const root = document.querySelector<HTMLElement>('[data-language-explorer]');
     if (!root || root.dataset.bound) return;
+    const controls = root.querySelector<HTMLElement>('.language-options');
+    if (!controls) return;
     root.dataset.bound = 'true';
-    const controls = root.querySelector<HTMLElement>('.language-options')!;
-    const buttons = [...controls.querySelectorAll<HTMLButtonElement>('[data-language]')];
-    const more = controls.querySelector<HTMLButtonElement>('[data-more-languages]');
-    const toggleMore = (expanded: boolean) => {
-      for (const button of buttons) if (button.hasAttribute('data-extra-language')) button.hidden = !expanded;
-      more?.setAttribute('aria-expanded', String(expanded));
-      if (more) more.textContent = expanded ? 'Fewer languages' : 'More languages';
-    };
+    const options = [...controls.querySelectorAll<HTMLInputElement>('.language-input')];
+    const segments = [...controls.querySelectorAll<HTMLElement>('[data-segment]')];
     const charts = [...root.querySelectorAll<HTMLElement>('[data-language-chart]')];
     const select = (language: string) => {
       if (!charts.some(chart => chart.dataset.languageChart === language)) return;
@@ -82,25 +135,19 @@ for (const rows of byLanguage.values()) rows.sort((a,b) => b.share - a.share || 
         chart.hidden = chart.dataset.languageChart !== language;
         chart.id = chart.hidden ? '' : 'language-comparison';
       }
-      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.language === language));
+      for (const option of options) option.checked = option.value === language;
+      for (const segment of segments) segment.dataset.selected = String(segment.dataset.segment === language);
     };
-    controls.addEventListener('click', event => {
-      if (event.target === more && more) {
-        toggleMore(more.getAttribute('aria-expanded') !== 'true');
-        return;
-      }
-      if (!(event.target instanceof HTMLButtonElement) || !event.target.dataset.language) return;
-      const language = event.target.dataset.language;
+    controls.addEventListener('change', event => {
+      if (!(event.target instanceof HTMLInputElement) || !event.target.checked) return;
+      const language = event.target.value;
       select(language);
       const url = new URL(location.href);
       url.searchParams.set('language', language);
       history.replaceState(history.state, '', url);
     });
     const requested = new URLSearchParams(location.search).get('language');
-    if (requested) {
-      if (buttons.some(button => button.dataset.language === requested && button.hidden)) toggleMore(true);
-      select(requested);
-    }
+    if (requested) select(requested);
     controls.hidden = false;
   }
   bindLanguageExplorer();
