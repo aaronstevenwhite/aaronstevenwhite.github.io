@@ -2,16 +2,18 @@
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import CodeViews from '../../components/code/CodeViews.astro';
-import { libraries, catalogueDate } from '../../lib/code-catalogue';
+import { codeRepositories, catalogueDate } from '../../lib/code-catalogue';
 
 type RepositoryShare = { name: string; owner: string; path: string; share: number };
 const byLanguage = new Map<string, { name: string; bytes: number; repositories: RepositoryShare[] }>();
-for (const library of libraries) {
-  const total = library.languages.reduce((sum, item) => sum + item.bytes, 0);
-  for (const { language, bytes } of library.languages) {
+const listedIds = new Set(codeRepositories.map(repo => repo.id.toLowerCase()));
+for (const repo of codeRepositories) {
+  const total = repo.languages.reduce((sum, item) => sum + item.bytes, 0);
+  const isListedMirror = repo.mirrorOf && listedIds.has(repo.mirrorOf.toLowerCase());
+  for (const { language, bytes } of repo.languages) {
     const entry = byLanguage.get(language) || { name: language, bytes: 0, repositories: [] };
-    entry.bytes += bytes;
-    entry.repositories.push({ name: library.title, owner: library.owner, path: library.path, share: 100 * bytes / total });
+    if (!isListedMirror) entry.bytes += bytes;
+    entry.repositories.push({ name: repo.title, owner: repo.owner, path: repo.path, share: 100 * bytes / total });
     byLanguage.set(language, entry);
   }
 }
@@ -33,10 +35,10 @@ const otherBytes = totalBytes - segments.reduce((sum, entry) => sum + entry.byte
 const otherShare = otherBytes > 0 ? formatShare(100 * otherBytes / totalBytes) : '';
 const otherDescription = 'Languages under ' + cutoff + '% of total code bytes';
 ---
-<Base title="Languages" activeNav="code" description="Compare the share of each language across open-source libraries.">
+<Base title="Languages" activeNav="code" description="Compare language use across open-source libraries and applications.">
   <PageIntro>
     <h1>Languages</h1>
-    <p>Language shares by GitHub-reported bytes across all listed libraries.</p>
+    <p>Source bytes across listed repositories, with known generated and vendored files excluded.</p>
   </PageIntro>
   <div class="frame" data-language-explorer>
     <CodeViews active="languages" />
@@ -77,7 +79,7 @@ const otherDescription = 'Languages under ' + cutoff + '% of total code bytes';
         </li>)}
       </ol>
     </section>)}
-    <p class="language-date">GitHub snapshot from <time datetime={catalogueDate}>{catalogueDate}</time></p>
+    <p class="language-date">GitHub snapshot from <time datetime={catalogueDate}>{catalogueDate}</time>. Release mirrors count once.</p>
   </div>
 </Base>
 <style>

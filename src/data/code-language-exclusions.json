@@ -1,0 +1,52 @@
+{
+  "gray-card/hypo": {
+    "exclude": ["packages/lexicon/src/generated.ts"],
+    "pathsByLanguage": {
+      "TypeScript": ["*.ts", "*.tsx", "*.cts", "*.mts"]
+    }
+  },
+  "idiolect-dev/idiolect": {
+    "exclude": [
+      "crates/idiolect-orchestrator/src/generated/*",
+      "crates/idiolect-records/src/generated/*",
+      "crates/*/src/generated.rs",
+      "packages/schema/src/generated/*"
+    ],
+    "pathsByLanguage": {
+      "Rust": ["*.rs"],
+      "TypeScript": ["*.ts", "*.tsx", "*.cts", "*.mts"]
+    }
+  },
+  "layers-pub/lairs": {
+    "exclude": ["lairs/records/_generated/*"],
+    "pathsByLanguage": {
+      "Python": ["*.py", "*.pyw"]
+    }
+  },
+  "parafovea/fovea": {
+    "exclude": ["annotation-tool/src/api/generated/*"],
+    "pathsByLanguage": {
+      "TypeScript": ["*.ts", "*.tsx", "*.cts", "*.mts"]
+    }
+  },
+  "quivers-dev/quivers": {
+    "exclude": [
+      "grammars/qvr/src/parser.c",
+      "grammars/qvr/src/tree_sitter/*",
+      "grammars/qvr/vcs/parsers/*"
+    ],
+    "pathsByLanguage": {
+      "C": ["*.c", "*.h"],
+      "C++": ["*.cc", "*.cpp", "*.cxx", "*.h", "*.hh", "*.hpp", "*.hxx"],
+      "JavaScript": ["*.js", "*.mjs", "*.cjs", "*.jsx"],
+      "Python": ["*.py", "*.pyw"],
+      "Tree-sitter Query": ["*/queries/*.scm", "editors/zed-extension-qvr/languages/*/*.scm"]
+    }
+  },
+  "slopit/slopit": {
+    "exclude": ["python/src/slopit/dashboard/static/slopit-dashboard-wc.js"],
+    "pathsByLanguage": {
+      "JavaScript": ["*.js", "*.mjs", "*.cjs", "*.jsx"]
+    }
+  }
+}

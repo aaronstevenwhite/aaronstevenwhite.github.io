@@ -27,7 +27,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Refresh code and paper metadata
+      - name: Refresh repository metadata, source language counts, and papers
         run: npm run metadata:refresh
         env:
           GH_TOKEN: ${{ github.token }}

@@ -13,6 +13,7 @@ repos:
 
   - name: fovea
     owner: parafovea
+    title: FOVEA
     description: "Web-based tool for developing annotation ontologies for video data with automated video analysis, object detection, and intelligent ontology suggestions."
     url: https://github.com/parafovea/fovea
     language: TypeScript
@@ -56,6 +57,7 @@ repos:
 
   - name: connotate
     owner: connotate
+    title: Connotate
     description: "A flexible framework for text annotation built on a hardened data model."
     url: https://github.com/connotate/connotate
     language: TypeScript
@@ -74,6 +76,7 @@ repos:
 
   - name: protolab
     owner: panproto
+    title: ProtoLab
     description: "A visual editor for bidirectional data transformations. Draws schema migrations as patch circuits, with nodes as lens components and wires as typed bidirectional signals."
     url: https://github.com/panproto/protolab
     language: TypeScript
@@ -86,9 +89,22 @@ repos:
 
   - name: fieldwork
     owner: idiolect-dev
+    title: Fieldwork
     description: "A workshop for community schema curation on atproto. Composes dialects, vocabularies, communities, recommendations, and deliberations against the dev.idiolect lexicon family."
     url: https://github.com/idiolect-dev/fieldwork
     language: TypeScript
+
+  - name: cospan
+    owner: cospan-dev
+    title: Cospan
+    description: "Federated code collaboration and structural version control on AT Protocol."
+    url: https://github.com/cospan-dev/cospan
+
+  - name: hypo
+    owner: gray-card
+    title: Hypo
+    description: "A photography workspace for organizing gear, workflows, and photos on AT Protocol."
+    url: https://github.com/gray-card/hypo
 
   - name: quivers
     owner: quivers-dev

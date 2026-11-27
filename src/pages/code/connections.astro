@@ -14,16 +14,16 @@ const payload = JSON.stringify({
   edges,
 }).replace(/</g, '\\u003c');
 ---
-<Base title="Code connections" activeNav="code" description="Explore relationships among libraries and FACTS.lab research projects.">
+<Base title="Code connections" activeNav="code" description="Explore relationships among software and FACTS.lab research projects.">
   <PageIntro>
     <h1>Code connections</h1>
-    <p>Explore libraries and their connections to research.</p>
+    <p>Explore software and its connections to research.</p>
   </PageIntro>
   <div class="frame" data-code-explorer>
     <CodeViews active="connections" />
     <div class="network-tools" hidden>
       <div class="connection-search">
-        <label for="connection-query">Find a library or research project</label>
+        <label for="connection-query">Find software or a research project</label>
         <input id="connection-query" type="search" autocomplete="off" aria-controls="connection-results" />
       </div>
       <div class="edge-filters" role="group" aria-label="Relationship types">
@@ -35,7 +35,7 @@ const payload = JSON.stringify({
       <div class="connection-results">
         <p role="status" data-connection-status></p>
         <ul id="connection-results" hidden>
-          {byTitle.map(node => <li hidden data-match={[node.title, node.kind === 'library' && node.owner, node.description, ...node.labels].filter(Boolean).join(' ').toLowerCase()}>
+          {byTitle.map(node => <li hidden data-match={[node.title, node.kind !== 'project' && node.owner, node.description, ...node.labels].filter(Boolean).join(' ').toLowerCase()}>
             <a href={node.path} data-node-select={node.id}>{node.title}</a>
             <small>{node.kind === 'project' ? 'Research project' : node.owner}</small>
           </li>)}
@@ -47,6 +47,7 @@ const payload = JSON.stringify({
       <div class="network-footer">
         <div class="node-legend" aria-label="Node types">
           <span><span class="node-key library-key" aria-hidden="true"></span>Library</span>
+          <span><span class="node-key application-key" aria-hidden="true"></span>Application</span>
           <span><span class="node-key project-key" aria-hidden="true"></span>Research project</span>
         </div>
         <button type="button" data-clear-node hidden>Clear selection</button>
@@ -54,7 +55,7 @@ const payload = JSON.stringify({
     </div>
     <p class="visually-hidden" role="status" data-selection-status></p>
     <section id="connection-evidence" aria-label="Connection evidence" data-connection-stage hidden></section>
-    <noscript><p><a href="/code/">Browse the library catalogue</a></p></noscript>
+    <noscript><p><a href="/code/">Browse the code catalogue</a></p></noscript>
     {codeNodes.map(node => <template data-code-node={node.id}><ConnectionFocus node={node} /></template>)}
     <script type="application/json" data-network-data set:html={payload} />
   </div>
@@ -79,6 +80,7 @@ const payload = JSON.stringify({
   .node-legend > span { display: inline-flex; align-items: center; gap: .42rem; }
   .node-key { width: .59rem; height: .59rem; background: var(--green); }
   .library-key { border-radius: 50%; }
+  .application-key { transform: rotate(45deg) scale(.8); }
   .project-key { background: transparent; border: 1.5px solid var(--ink); }
   [data-clear-node] { padding: 0; border: 0; background: none; color: var(--green); min-height: 40px; font-size: .87rem; text-decoration: underline; }
   [data-connection-stage] { margin-block-start: clamp(1.4rem, 3vw, 2.2rem); }

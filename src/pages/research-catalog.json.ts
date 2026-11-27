@@ -1,6 +1,7 @@
 import { catalogResponse, webUrl, type CatalogRecord, type RecordLink } from '../lib/catalog';
 import { getSearchItems } from '../lib/search-index';
 import { loadBibliography } from '../lib/bibtex';
+import { codeRepositories } from '../lib/code-catalogue';
 import { loadYaml, loadYamlSafe } from '../lib/data';
 import { chiveMetadata, paperMetadata } from '../lib/paper-metadata';
 import { aspect, infrastructure } from '../lib/research-stack';
@@ -60,18 +61,24 @@ export function GET() {
   });
   for (const tool of infrastructure) records.push({
     id: 'software:' + tool.id, kind: 'software', title: tool.title, url: site + '/code/#' + tool.id, description: tool.description,
+    category: tool.id === 'chive' ? 'Application' : 'Library',
     links: [{ label: 'Website', url: tool.website }, { label: 'Source code', url: tool.repository }],
     relations: [{ type: 'relatedTo', target: 'https://factslab.io/code/' + tool.id + '/' }],
   });
+  const softwareByPath = new Map(codeRepositories.map(repo => [repo.path, repo]));
   for (const item of getSearchItems().filter(item => item.type === 'Talk' || item.type === 'Code')) {
     if (item.type === 'Code' && infrastructure.some(tool => item.url === '/code/#' + tool.id)) continue;
     const url = webUrl(item.url, site);
     if (!url) continue;
     const kind = item.type === 'Talk' ? 'talk' : 'software';
     const id = kind + ':' + (item.type === 'Code' ? url : [item.description, item.title, url].join(':'));
+    const repo = item.type === 'Code' ? softwareByPath.get(item.url) : undefined;
     if (!records.some(record => record.id === id)) records.push({
       id, kind, title: item.title, url, year: kind === 'talk' ? year(item.description) : undefined,
       description: kind === 'talk' ? item.keywords : item.description,
+      category: item.type === 'Code' ? repo?.kind === 'library' ? 'Library' : repo?.kind === 'application' ? 'Application' : 'Side project' : undefined,
+      languages: repo?.languages.map(({ language }) => language),
+      identifiers: repo ? [{ scheme: 'github', value: repo.id }] : undefined,
     });
   }
   for (const dataset of datasets) {

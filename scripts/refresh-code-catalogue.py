@@ -3,14 +3,18 @@ from argparse import ArgumentParser
 from base64 import b64decode
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from fnmatch import fnmatchcase
+from hashlib import sha256
 from json import JSONDecodeError, JSONDecoder, dumps, loads
 from pathlib import Path
 import re
 from subprocess import run
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'src/data/code-catalogue.json'
 PUBLIC_ORGANIZATIONS = ROOT / 'src/data/code-organizations.json'
+LANGUAGE_EXCLUSIONS = ROOT / 'src/data/code-language-exclusions.json'
 EVIDENCE_FIELDS = ('languages', 'sources', 'subjects', 'references')
 REPOSITORY_URL = re.compile(r'https://github\.com/([\w.-]+/[\w.-]+)', re.I)
 TOPICS = {
@@ -72,6 +76,7 @@ def public_repositories(endpoint):
             'language': repo['language'], 'topics': repo['topics'], 'fork': repo['fork'],
             'archived': repo['archived'], 'license': (repo['license'] or {}).get('spdx_id'),
             'homepage': repo['homepage'], 'updated': repo['pushed_at'], 'size': repo['size'],
+            'defaultBranch': repo['default_branch'],
         }
         for page in github(endpoint, paginated=True)
         for repo in page
@@ -121,7 +126,40 @@ def evidence(repo, repository_ids):
     }
 
 
-def check_snapshot(snapshot):
+def exclusions_digest(rules):
+    return sha256(dumps(rules, sort_keys=True).encode()).hexdigest()
+
+
+def source_languages(repo, rules):
+    branch = quote(repo['defaultBranch'], safe='')
+    tree = github(f'repos/{repo["id"]}/git/trees/{branch}?recursive=1')
+    if tree['truncated']:
+        raise RuntimeError(f'Cannot audit a truncated file tree for {repo["id"]}')
+    excluded = []
+    retained = []
+    for item in tree['tree']:
+        if item['type'] != 'blob' or item['mode'] == '120000':
+            continue
+        files = excluded if any(fnmatchcase(item['path'], pattern) for pattern in rules['exclude']) else retained
+        files.append(item)
+    totals = dict(repo['languages'])
+    for language, patterns in rules['pathsByLanguage'].items():
+        reported = totals.get(language, 0)
+        excluded_bytes = sum(item['size'] for item in excluded if any(fnmatchcase(item['path'], pattern) for pattern in patterns))
+        if not reported or not excluded_bytes:
+            continue
+        retained_bytes = sum(item['size'] for item in retained if any(fnmatchcase(item['path'], pattern) for pattern in patterns))
+        # Bound the correction by eligible source and by the bytes in audited artifacts.
+        # GitHub may already exclude some of these files from its cached language totals.
+        totals[language] = min(reported, max(retained_bytes, reported - excluded_bytes))
+    return {
+        **repo,
+        'sourceLanguages': {name: size for name, size in totals.items() if size > 0},
+        'languageAudit': {'tree': tree['sha'], 'rules': exclusions_digest(rules)},
+    }
+
+
+def check_snapshot(snapshot, exclusions):
     repositories = snapshot['repositories']
     if not isinstance(repositories, list) or not repositories:
         raise ValueError('The code catalogue needs a nonempty repository inventory.')
@@ -137,6 +175,16 @@ def check_snapshot(snapshot):
             type(size) is not int or size < 0 for size in repo['languages'].values()
         ):
             raise ValueError(f'Invalid language totals for {identifier}')
+        if rules := exclusions.get(identifier.lower()):
+            audit = repo.get('languageAudit', {})
+            source = repo.get('sourceLanguages')
+            if (
+                audit.get('rules') != exclusions_digest(rules)
+                or not re.fullmatch(r'[0-9a-f]{40}', audit.get('tree', ''))
+                or not isinstance(source, dict)
+                or any(type(size) is not int or not 0 < size <= repo['languages'].get(name, 0) for name, size in source.items())
+            ):
+                raise ValueError(f'Invalid or stale language audit for {identifier}')
         if any(not isinstance(repo[field], list) for field in ('sources', 'subjects', 'references')):
             raise ValueError(f'Invalid evidence for {identifier}')
     print(f'Validated {len(ids)} repository records.')
@@ -149,8 +197,9 @@ def main():
     parser.add_argument('--check', action='store_true', help='Validate the checked-in snapshot without network requests.')
     args = parser.parse_args()
     previous = loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
+    exclusions = loads(LANGUAGE_EXCLUSIONS.read_text())
     if args.check:
-        check_snapshot(previous)
+        check_snapshot(previous, exclusions)
         return
     if args.ci:
         memberships = github(f'users/{args.account}/orgs?per_page=100', paginated=True)
@@ -180,15 +229,30 @@ def main():
         def refresh(repo):
             saved = previous_repos.get(repo['id'], {})
             # Recheck documentation references whenever the set of public targets changes.
-            if args.ci and same_targets and all(
+            unchanged = args.ci and same_targets and all(
                 saved.get(field) == repo[field] for field in ('id', 'updated', 'language', 'size', 'fork')
-            ) and all(field in saved for field in EVIDENCE_FIELDS):
-                return {**repo, **{field: saved[field] for field in EVIDENCE_FIELDS}}
-            return evidence(repo, ids)
+            ) and (
+                all(field in saved for field in EVIDENCE_FIELDS)
+                and saved.get('defaultBranch', repo['defaultBranch']) == repo['defaultBranch']
+            )
+            repo = {**repo, **{field: saved[field] for field in EVIDENCE_FIELDS}} if unchanged else evidence(repo, ids)
+            rules = exclusions.get(repo['id'].lower())
+            if not rules:
+                return repo
+            if unchanged and repo['language']:
+                # GitHub's language analysis can finish after the repository listing updates.
+                repo['languages'] = dict(sorted(github(f'repos/{repo["id"]}/languages').items()))
+                if (
+                    repo['languages'] == saved['languages']
+                    and 'sourceLanguages' in saved
+                    and saved.get('languageAudit', {}).get('rules') == exclusions_digest(rules)
+                ):
+                    return {**repo, 'sourceLanguages': saved['sourceLanguages'], 'languageAudit': saved['languageAudit']}
+            return source_languages(repo, rules)
 
         repositories = list(pool.map(refresh, repositories))
     result = {'account': args.account, 'organizationsChecked': len(organizations), 'repositories': repositories}
-    check_snapshot(result)
+    check_snapshot(result, exclusions)
     if all(previous.get(field) == value for field, value in result.items()):
         print('Repository metadata is current.')
         return

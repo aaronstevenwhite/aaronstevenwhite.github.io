@@ -3,39 +3,57 @@ import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import CodeViews from '../components/code/CodeViews.astro';
 import RecordFilter from '../components/RecordFilter.astro';
-import { libraries } from '../lib/code-catalogue';
+import { codeRepositories, sideProjectSites } from '../lib/code-catalogue';
 
-const languages = [...new Set(libraries.flatMap(repo => repo.language ? [repo.language] : []))].sort();
-const owners = [...new Set(libraries.map(repo => repo.owner))].sort((a, b) => a.localeCompare(b));
+const languages = [...new Set(codeRepositories.flatMap(repo => repo.language ? [repo.language] : []))].sort();
+const owners = [...new Set(codeRepositories.map(repo => repo.owner))].sort((a, b) => a.localeCompare(b));
+const groups = [
+  { kind: 'application', title: 'Applications' },
+  { kind: 'library', title: 'Libraries' },
+  { kind: 'side-project', title: 'Side projects' },
+] as const;
 ---
-<Base title="Code" activeNav="code" description="Reusable software libraries by Aaron Steven White and collaborators.">
+<Base title="Code" activeNav="code" description="Software by Aaron Steven White and collaborators.">
   <PageIntro>
     <h1>Code</h1>
-    <p>Open-source libraries, frameworks, and SDKs.</p>
+    <p>Research software and side projects.</p>
   </PageIntro>
   <div class="frame">
-    <CodeViews active="libraries" />
-    <RecordFilter field="Primary language" options={languages} ownerOptions={owners} subject="libraries" target="repo-grid" />
-    <div id="repo-grid" class="library-list">
-      {libraries.map(repo => <article id={repo.tool?.id}
-        data-record data-kind={repo.language} data-owner={repo.owner}
-        data-text={[repo.title, repo.id, repo.description, repo.language, ...repo.topics, ...repo.subjects.map(subject => subject.label)].filter(Boolean).join(' ')}
-      >
-        <div>
-          <h2><a href={repo.path}>{repo.title}</a></h2>
-          <p class="library-owner">{repo.owner}</p>
+    <CodeViews active="catalogue" />
+    <RecordFilter field="Primary language" options={languages} ownerOptions={owners} subject="code" target="repo-grid" />
+    <div id="repo-grid" class="software-groups">
+      {groups.map(({ kind, title }) => <section class="software-group" data-filter-section aria-labelledby={kind + '-heading'}>
+        <h2 id={kind + '-heading'}>{title}</h2>
+        <div class="software-list">
+          {codeRepositories.filter(repo => repo.kind === kind).map(repo => <article id={repo.tool?.id}
+            data-record data-kind={repo.language} data-owner={repo.owner}
+            data-text={[repo.title, repo.id, repo.description, repo.language, ...repo.topics, ...repo.subjects.map(subject => subject.label)].filter(Boolean).join(' ')}
+          >
+            <div>
+              <h3><a href={repo.path}>{repo.title}</a></h3>
+              <p class="library-owner">{repo.owner}</p>
+            </div>
+            {repo.description && <p class="library-description">{repo.description}</p>}
+          </article>)}
+          {kind === 'side-project' && sideProjectSites.map(project => <article id={project.id}
+            data-record data-text={[project.title, project.description].join(' ')}
+          >
+            <h3><a href={project.website}>{project.title}</a></h3>
+            <p class="library-description">{project.description}</p>
+          </article>)}
         </div>
-        {repo.description && <p class="library-description">{repo.description}</p>}
-      </article>)}
+      </section>)}
     </div>
   </div>
 </Base>
 <style>
-  .library-list { display: grid; gap: clamp(1.3rem, 3vw, 2.5rem); margin-block-start: clamp(1.7rem, 4.4vw, 3.5rem); }
+  .software-groups { display: grid; gap: clamp(1.8rem, 4vw, 3.25rem); margin-block-start: 1.65rem; }
+  .software-list { display: grid; gap: clamp(1rem, 2.4vw, 1.85rem); }
   article { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.8fr); align-items: baseline; gap: .4rem clamp(1.4rem, 5vw, 5rem); }
-  h2 { margin: 0; font: 650 clamp(1.15rem, 2vw, 1.45rem)/1.2 var(--sans); }
-  h2 a { text-decoration: none; overflow-wrap: anywhere; }
-  h2 a:hover { text-decoration: underline; }
+  h2 { margin: 0 0 .9rem; font: 650 1.3rem/1.2 var(--sans); }
+  h3 { margin: 0; font: 600 clamp(1.04rem, 1.8vw, 1.25rem)/1.2 var(--sans); }
+  h3 a { text-decoration: none; overflow-wrap: anywhere; }
+  h3 a:hover { text-decoration: underline; }
   .library-owner { margin: .25rem 0 0; color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
   .library-description { margin: 0; max-width: var(--measure); }
   @media (max-width: 43rem) { article { grid-template-columns: 1fr; } }

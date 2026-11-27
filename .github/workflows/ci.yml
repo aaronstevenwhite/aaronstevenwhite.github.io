@@ -26,5 +26,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run metadata:check
+      - name: Validate paper and audited code metadata
+        run: npm run metadata:check
       - run: npm run build

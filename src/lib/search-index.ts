@@ -2,7 +2,7 @@ import { loadYaml, loadYamlSafe } from './data';
 import { loadBibliography } from './bibtex';
 import type { SearchItem } from './site-search';
 import { aspect } from './research-stack';
-import { libraries } from './code-catalogue';
+import { codeRepositories, sideProjectSites } from './code-catalogue';
 import { researchProjects } from './research-projects';
 import { paperViews } from './paper-views';
 
@@ -41,15 +41,16 @@ export function getSearchItems(): SearchItem[] {
       const title = citation.match(/\d{4}\.\s*(.+?)(?:\.\s*(?:Talk|Poster|Presented|System))/)?.[1] || citation;
       return { type: 'Talk', title, description: String(group.year), keywords: citation, url: talk.links?.find(link => link.label === 'slides')?.href || '/presentations' };
     })),
-    ...libraries.map(repo => ({
+    ...codeRepositories.map(repo => ({
       type: 'Code', title: repo.title, description: repo.description,
       keywords: [repo.owner, repo.language, ...repo.topics, ...repo.subjects.map(subject => subject.label)].filter(Boolean).join(' '),
       url: repo.tool ? '/code/#' + repo.tool.id : repo.path,
     })),
+    ...sideProjectSites.map(project => ({ type: 'Code', title: project.title, description: project.description, url: '/code/#' + project.id })),
     ...datasets.map(dataset => ({ type: 'Dataset', title: dataset.name, description: dataset.description, keywords: [dataset.task, dataset.annotation, dataset.project].filter(Boolean).join(' '), url: dataset.url })),
     { type: 'Dataset', title: aspect.title, description: aspect.description, keywords: 'telicity durativity Layers', url: 'https://factslab.io/data/aspect-is-not-fixed/' },
     ...researchProjects.map(project => ({ type: 'Project', title: project.title, description: project.description, url: '/projects/#' + project.id })),
-    { type: 'Explorer', title: 'Code connections', description: 'Relationships among libraries and research projects', url: '/code/connections/' },
-    { type: 'Explorer', title: 'Languages across libraries', url: '/code/languages/' },
+    { type: 'Explorer', title: 'Code connections', description: 'Relationships among software and research projects', url: '/code/connections/' },
+    { type: 'Explorer', title: 'Languages across repositories', url: '/code/languages/' },
   ];
 }

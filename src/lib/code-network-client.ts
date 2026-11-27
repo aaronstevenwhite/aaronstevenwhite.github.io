@@ -1,7 +1,7 @@
 import { forceCollide, forceLink, forceManyBody, forceSimulation, forceX, forceY, select } from 'd3';
 import type { ConnectionKind } from './code-catalogue';
 
-export interface NetworkNode { id: string; title: string; kind: 'library' | 'project' }
+export interface NetworkNode { id: string; title: string; kind: 'library' | 'application' | 'project' }
 export interface NetworkEdge { source: string; target: string; kind: ConnectionKind }
 interface LayoutNode extends NetworkNode { x: number; y: number; radius: number }
 interface LayoutEdge { source: LayoutNode; target: LayoutNode; kind: ConnectionKind }
@@ -66,7 +66,7 @@ export function createCodeNetwork(
       .attr('class', 'code-network-svg')
       .attr('viewBox', '0 0 ' + width + ' ' + height)
       .attr('width', width).attr('height', height)
-      .attr('role', 'group').attr('aria-label', 'Network of libraries and research projects');
+      .attr('role', 'group').attr('aria-label', 'Network of software and research projects');
 
     const settled = (layoutEdges as unknown as LayoutEdge[]).sort((a, b) =>
       Number(a.kind !== 'subject') - Number(b.kind !== 'subject')
@@ -83,7 +83,7 @@ export function createCodeNetwork(
       .attr('data-node-id', node => node.id)
       .attr('role', 'button').attr('tabindex', 0)
       .attr('aria-controls', 'connection-evidence')
-      .attr('aria-label', node => node.title + (node.kind === 'project' ? ', research project' : ', library'))
+      .attr('aria-label', node => node.title + ', ' + (node.kind === 'project' ? 'research project' : node.kind))
       .attr('transform', node => 'translate(' + node.x + ',' + node.y + ')')
       .on('click', (_, node) => onSelect(node.id))
       .on('keydown', (event: KeyboardEvent, node) => {
@@ -95,6 +95,9 @@ export function createCodeNetwork(
     items.append('circle').attr('class', 'code-network-halo').attr('r', 10);
     items.filter(node => node.kind === 'library')
       .append('circle').attr('class', 'code-network-mark').attr('r', 5.5);
+    items.filter(node => node.kind === 'application')
+      .append('rect').attr('class', 'code-network-mark').attr('x', -4).attr('y', -4).attr('width', 8).attr('height', 8)
+      .attr('transform', 'rotate(45)');
     items.filter(node => node.kind === 'project')
       .append('rect').attr('class', 'code-network-mark').attr('x', -4.5).attr('y', -4.5).attr('width', 9).attr('height', 9);
     items.append('text').attr('aria-hidden', 'true').attr('text-anchor', 'middle').attr('y', 20).text(node => node.title);

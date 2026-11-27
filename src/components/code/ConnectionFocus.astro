@@ -1,5 +1,5 @@
 ---
-import { connections, type CodeNode } from '../../lib/code-catalogue';
+import { codeNodeKinds, connections, type CodeNode } from '../../lib/code-catalogue';
 
 interface Props { node: CodeNode }
 const { node } = Astro.props;
@@ -12,10 +12,10 @@ const groups = [
 ---
 <div class="connection-details">
   <div class="connection-focus">
-    <p class="node-kind">{node.kind === 'project' ? 'Research project' : 'Library'}</p>
+    <p class="node-kind">{codeNodeKinds[node.kind]}</p>
     <h2 tabindex="-1" data-focus-title>{node.title}</h2>
     {node.description && <p>{node.description}</p>}
-    <a href={node.path}>{node.kind === 'project' ? 'Open project at FACTS.lab' : 'Library details'}</a>
+    <a href={node.path}>{node.kind === 'project' ? 'Open project at FACTS.lab' : codeNodeKinds[node.kind] + ' details'}</a>
   </div>
   <div class="connection-evidence">
     {groups.length === 0 && <p>No indexed connections for this {node.kind}.</p>}

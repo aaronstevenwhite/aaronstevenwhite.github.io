@@ -17,6 +17,24 @@ libraries:
   - quivers-dev/quivers
   - slopit/slopit
 
+applications:
+  - chive-pub/chive
+  - parafovea/fovea
+  - panproto/protolab
+  - idiolect-dev/fieldwork
+  - connotate/connotate
+  - cospan-dev/cospan
+
+side_projects:
+  - gray-card/hypo
+  - id: gray-card
+    title: Gray Card
+    website: https://graycard.app/
+    description: A scene-referred RAW photo editor for film and digital photography.
+
+mirrors:
+  panproto/panproto-swift: panproto/panproto
+
 projects:
   - repo: decompositional-semantics-initiative/decomp
     project: decomp
