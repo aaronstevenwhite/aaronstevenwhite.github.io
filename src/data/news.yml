@@ -1,33 +1,10 @@
-- date: "2026-01-30"
-  text: "Gave a talk at Penn on <em>Characterizing uncertainty in lexically triggered inferences</em> as part of the MindCORE/ILST seminar series."
-  links:
-    - label: "MindCORE seminar"
-      url: "https://mindcore.sas.upenn.edu/calendar_event/mindcore-ilst-seminar-aaron-white-2/"
-
-- date: "2026-03-27"
-  text: "Gave a talk at ATScience 2026 on Chive, a decentralized eprint service on ATProto."
-  links:
-    - label: "ATScience 2026"
-      url: "https://atproto.science/"
-    - label: "Chive"
-      url: "https://chive.pub/"
-
-- date: "2026-06-10"
-  text: "Giving a demo of FOVEA (Flexible Ontology Visual Event Analyzer) at CVPR 2026."
-  links:
-    - label: "CVPR 2026"
-      url: "https://cvpr.thecvf.com/"
-    - label: "FOVEA"
-      url: "https://fovea.video/"
-
-- date: "2026-06-10"
-  text: "Giving two posters at ELM4: <em>The context-sensitivity of subordinate clause selection</em> and <em>Aspectual similarity predicts sense similarity</em>."
-  links:
-    - label: "ELM 4"
-      url: "https://www.elm-conference.net/elm-4-2026/"
-
-- date: "2026-07-29"
-  text: "Giving a poster with Julian Grove at SALT36 on <em>Arrows for Conventional Implicature</em>."
-  links:
-    - label: "SALT36"
-      url: "https://saltconf.github.io/salt36/"
+# List only the items you want to appear on the homepage.
+# Use dates in YYYY-MM-DD format. The homepage shows newest entries first.
+# Replace [] with entries like this when you have news to post:
+#
+# - date: "2026-11-27"
+#   text: "News to share."
+#   links:                    # Optional
+#     - label: "More information"
+#       url: "https://example.org/"
+[]

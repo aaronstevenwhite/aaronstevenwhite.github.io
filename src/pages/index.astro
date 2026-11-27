@@ -6,7 +6,7 @@ import { loadBibliography } from '../lib/bibtex';
 import * as chrono from 'chrono-node';
 import { researchProjects } from '../lib/research-projects';
 interface News { date: string; text: string; links?: { label: string; url: string }[] }
-const news = [...loadYamlSafe<News[]>('news.yml', [])].sort((a, b) => b.date.localeCompare(a.date));
+const news = (loadYamlSafe<News[] | null>('news.yml', []) ?? []).sort((a, b) => b.date.localeCompare(a.date));
 const bib = loadBibliography();
 const featured = loadYaml<{ papers: string[]; projects: string[]; recent_talks: number }>('featured.yml');
 const talks = loadYaml<{ presentations: { citation: string; links?: { href: string; label: string }[] }[] }[]>('presentations.yml').flatMap(year => year.presentations || []).filter(talk => {
@@ -90,18 +90,11 @@ const links = [
     {news.length > 0 && <section class="split-section">
       <h2>News</h2>
       <div>
-        <ol class="row-list">{news.slice(0, 3).map(item => <li>
+        <ol class="row-list">{news.map(item => <li>
           <time class="home-news-date" datetime={item.date}>{new Date(item.date + 'T00:00:00Z').toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' })}</time>
           <p set:html={item.text} />
           {item.links && <div class="home-news-links">{item.links.map(link => <a class="link" href={link.url}>{link.label}</a>)}</div>}
         </li>)}</ol>
-        {news.length > 3 && <details class="home-more"><summary>Earlier news</summary>
-          <ol class="row-list">{news.slice(3).map(item => <li>
-            <time class="home-news-date" datetime={item.date}>{item.date}</time>
-            <p set:html={item.text} />
-            {item.links && <div class="home-news-links">{item.links.map(link => <a class="link" href={link.url}>{link.label}</a>)}</div>}
-          </li>)}</ol>
-        </details>}
       </div>
     </section>}
   </div>

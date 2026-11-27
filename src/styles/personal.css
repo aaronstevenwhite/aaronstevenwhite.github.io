@@ -55,7 +55,6 @@ body .home-title-link { color: var(--ink); text-decoration: none; }
 body .home-title-link:hover { color: var(--green); text-decoration: underline; }
 body .home-news-links { display: flex; flex-wrap: wrap; gap: .15rem 1rem; margin-top: .3rem; }
 body .home-more { margin-top: 1rem; }
-body details.home-more > summary { cursor: pointer; color: var(--green); margin-bottom: .55rem; }
 @media (max-width: 43rem) { body { font-size: 1rem; } }
 dl.metadata { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr); gap: .55rem 1.2rem; margin: .3rem 0 0; font-size: .94rem; }
 dl.metadata dt { color: var(--muted); }
