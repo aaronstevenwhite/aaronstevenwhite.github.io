@@ -1,5 +1,27 @@
 papers:
   - citation: "bib"
+    bib_key: "kriz_multivent-raw_2026"
+    tags: ["datasets-evaluation", "information-extraction"]
+    links:
+    - label: "arXiv"
+      href: "https://arxiv.org/abs/2609.28437"
+    - label: "PDF"
+      href: "https://arxiv.org/pdf/2609.28437"
+    - label: "Dataset"
+      href: "https://huggingface.co/datasets/hltcoe/multivent-raw"
+    - label: "Evaluation code"
+      href: "https://github.com/hltcoe/multivent-raw"
+
+  - citation: "bib"
+    bib_key: "zong_large-scale_2026"
+    tags: ["computational-psycholinguistics", "semantic-theory", "datasets-evaluation"]
+    links:
+    - label: "LingBuzz"
+      href: "https://ling.auf.net/lingbuzz/010099"
+    - label: "PDF"
+      href: "https://ling.auf.net/lingbuzz/010099/current.pdf"
+
+  - citation: "bib"
     bib_key: "white_aspect_2026"
     tags: ["semantic-theory", "computational-psycholinguistics", "datasets-evaluation"]
     chive_uri: "at://did:plc:34mbm5v3umztwvvgnttvcz6e/pub.chive.eprint.submission/3n35m52m6ls2h"
