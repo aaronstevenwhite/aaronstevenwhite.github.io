@@ -7,6 +7,7 @@ import AbstractTooltip from '../components/papers/AbstractTooltip.astro';
 import { loadYaml } from '../lib/data';
 import { loadBibliography, getCitation, getAbstract, getRawBibtex, formatAPA } from '../lib/bibtex';
 import { chiveMetadata } from '../lib/paper-metadata';
+import { researchProjects } from '../lib/research-projects';
 
 interface PaperLink {
   label: string;
@@ -163,6 +164,9 @@ for (const topic of topics) {
                     {paper.citationDetails && <p class="paper-attribution" set:html={paper.citationDetails} />}
                     <div class="paper-meta">
                       <span class="paper-links">
+                        {researchProjects.filter(project => paper.bib_key && project.papers?.includes(paper.bib_key)).map(project =>
+                          <a class="icon-link" href={'/projects/#' + project.id} aria-label={project.title + ' research project'}>Research project</a>
+                        )}
                         {paper.links?.map(link => (
                           <a
                             href={link.href.startsWith('http') || link.href.startsWith('/') ? link.href : `#`}

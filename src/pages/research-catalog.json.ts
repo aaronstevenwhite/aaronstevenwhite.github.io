@@ -48,6 +48,8 @@ export function GET() {
         ...(chive ? [{ scheme: 'at-uri' as const, value: chive.uri }] : []),
       ],
       provenance: chive || source ? { chive, source } : undefined,
+      relations: researchProjects.filter(project => project.papers?.includes(key))
+        .map(project => ({ type: 'productOf' as const, target: 'project:' + project.id })),
     }];
   });
   const authored = records.filter(record => record.contributors?.some(contributor => contributor.record === personId));
@@ -58,6 +60,11 @@ export function GET() {
   for (const project of researchProjects) records.push({
     id: 'project:' + project.id, kind: 'project', title: project.title, url: site + '/projects/#' + project.id, description: project.description,
     links: [{ label: 'Project page at FACTS.lab', url: labProjectUrl(project.id) }],
+    relations: [
+      ...(project.papers || []).map(key => ({ type: 'hasProduct' as const, target: 'paper:' + key })),
+      ...datasets.filter(dataset => dataset.project && dataset.project === project.datasetGroup && webUrl(dataset.url, site))
+        .map(dataset => ({ type: 'hasProduct' as const, target: 'dataset:' + dataset.name })),
+    ],
   });
   for (const tool of infrastructure) records.push({
     id: 'software:' + tool.id, kind: 'software', title: tool.title, url: site + '/code/#' + tool.id, description: tool.description,

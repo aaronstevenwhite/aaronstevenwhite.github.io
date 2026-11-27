@@ -59,7 +59,9 @@ export const projectSubjects: Record<string, string[]> = {
   pds: ['Probabilistic programming', 'Bayesian inference'],
 };
 
-const projectNodes = researchProjects.map(project => ({
+const projectNodes = researchProjects.filter(project =>
+  projectSubjects[project.id]?.length || selection.projects.some(edge => edge.project === project.id)
+).map(project => ({
   id: 'project:' + project.id, kind: 'project' as const, title: project.title,
   description: project.description, path: labProjectUrl(project.id), labels: projectSubjects[project.id] || [],
 }));

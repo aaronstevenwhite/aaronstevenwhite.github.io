@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import { labProjectUrl, researchProjects } from '../lib/research-projects';
 import { aspect } from '../lib/research-stack';
-import { projectCodeUrl } from '../lib/code-catalogue';
+import { codeNodes, connections, projectCodeUrl } from '../lib/code-catalogue';
+const projectsWithCode = new Set(codeNodes.filter(node => node.kind === 'project' && connections(node).length).map(node => node.id));
 ---
 <Base title="Research projects" activeNav="projects" description="Research projects in computational semantics.">
   <PageIntro>
@@ -12,13 +13,15 @@ import { projectCodeUrl } from '../lib/code-catalogue';
   </PageIntro>
   <div class="frame">
     {researchProjects.map(project => <section class="split-section project-row" id={project.id}>
-      <h2><a class="project-title" href={labProjectUrl(project.id)} aria-label={project.title + ' at FACTS.lab'}>{project.title}</a></h2>
+      <h2>{project.title}</h2>
       <div class="prose">
         <p class="project-summary">{project.description}</p>
         <ul class="project-links" role="list">
+          {project.papers?.map(key => <li><a href={'/papers/#' + key} aria-label={'Paper from ' + project.title}>Paper</a></li>)}
           {project.datasetGroup && <li><a href={'/data/?' + new URLSearchParams({ filter: project.datasetGroup })} aria-label={'Datasets for ' + project.title}>Datasets</a></li>}
-          {project.id === 'supermereo' && <li><a href={'https://factslab.io/data/' + aspect.id + '/'} aria-label={'Dataset for ' + project.title}>Dataset</a></li>}
-          <li><a href={projectCodeUrl(project.id)} aria-label={'Code connections for ' + project.title}>Code connections</a></li>
+          {project.id === 'supermereo' && <li><a href={'https://factslab.io/data/' + aspect.id + '/'}>Dataset at FACTS.lab</a></li>}
+          {projectsWithCode.has('project:' + project.id) && <li><a href={projectCodeUrl(project.id)} aria-label={'Code connections for ' + project.title}>Code connections</a></li>}
+          <li><a href={labProjectUrl(project.id)} aria-label={project.title + ' at FACTS.lab'}>FACTS.lab</a></li>
         </ul>
       </div>
     </section>)}
@@ -28,14 +31,6 @@ import { projectCodeUrl } from '../lib/code-catalogue';
 <style>
   .project-row {
     padding-block: clamp(1rem, 2vw, 1.5rem);
-  }
-  .project-title {
-    color: var(--ink);
-    text-decoration-line: underline;
-    text-decoration-color: var(--green);
-  }
-  .project-title:hover {
-    color: var(--green-hover);
   }
   .project-summary {
     margin: 0;

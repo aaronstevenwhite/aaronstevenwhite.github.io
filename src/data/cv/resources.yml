@@ -6,6 +6,15 @@ software:
     website: "http://decomp.io/"
 
 datasets:
+  - name: "MultiVENT-Raw"
+    description: "Multilingual video with relevance judgments and annotated key facts for event-centered retrieval and report generation."
+    task: "Video retrieval and report generation"
+    project: "MultiVENT"
+    url: "https://factslab.io/data/multivent-raw/"
+    paper: "Kriz et al. 2026"
+    paper_url: "/papers/#kriz_multivent-raw_2026"
+    platform: "Hugging Face"
+
   # MegaAttitude Project
   - name: "MegaAcceptability"
     version: "v1.0, 2.0"
