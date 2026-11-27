@@ -11,7 +11,7 @@ const { name, active = '', links, sibling } = Astro.props;
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-head">
   <div class="site-mast frame">
-    <a href="/" class="wordmark"><span>{name}</span></a>
+    <a href="/" class="wordmark">{name}</a>
     <nav class="site-links" id="main-nav" aria-label="Main navigation">
       {links.map(({ href, id, label }) => <a href={href} aria-current={active === id ? 'page' : undefined}>{label}</a>)}
     </nav>

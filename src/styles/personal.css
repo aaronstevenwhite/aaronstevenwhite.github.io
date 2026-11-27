@@ -1,5 +1,5 @@
 :root {
-  --font-serif: var(--display);
+  --font-serif: var(--sans);
   --font-sans: var(--sans);
   --font-mono: ui-monospace, Menlo, Consolas, monospace;
   --max-width: var(--frame);
