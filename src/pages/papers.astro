@@ -69,7 +69,8 @@ const resolvedPapers = papers
     const chive = citeChive(p.chive_uri);
     const links = [...(p.links || []).map((l: PaperLink) => ({ ...l, label: decodeLabel(l.label) })), ...(chive ? [{ href: chive.web, label: 'Chive' }] : [])];
 
-    return { ...p, title: titleStart < 0 ? '' : title, citationText, citationDetails, year, abstract, rawBib, apa, links, relatedPapers: [] as { citationText: string; bib_key: string }[] };
+    const projects = researchProjects.filter(project => p.bib_key && project.papers?.includes(p.bib_key));
+    return { ...p, title: titleStart < 0 ? '' : title, citationText, citationDetails, year, abstract, rawBib, apa, links, projects, relatedPapers: [] as { citationText: string; bib_key: string }[] };
   })
   .filter((p): p is NonNullable<typeof p> => p !== null);
 
@@ -152,7 +153,7 @@ for (const topic of topics) {
                 <article
                   class="paper-row"
                   data-tags={paper.tags?.join(',') || ''}
-                  data-search-text={[paper.citationText?.replace(/<[^>]*>/g, ''), paper.tags?.join(' '), paper.abstract].filter(Boolean).join(' ')}
+                  data-search-text={[paper.citationText?.replace(/<[^>]*>/g, ''), paper.tags?.join(' '), paper.abstract, ...paper.projects.flatMap(project => [project.title, project.datasetGroup, project.explorer?.label])].filter(Boolean).join(' ')}
                   data-key={paper.bib_key || `paper-${year}-${i}`}
                   id={paper.bib_key || undefined}
                   data-bib-key={paper.bib_key || ''}
@@ -166,8 +167,8 @@ for (const topic of topics) {
                     {paper.citationDetails && <p class="paper-attribution" set:html={paper.citationDetails} />}
                     <div class="paper-meta">
                       <span class="paper-links">
-                        {researchProjects.filter(project => paper.bib_key && project.papers?.includes(paper.bib_key)).map(project =>
-                          <a class="icon-link" href={'/projects/#' + project.id} aria-label={project.title + ' research project'}>Research project</a>
+                        {paper.projects.map(project =>
+                          <a class="icon-link" href={'/projects/#' + project.id} aria-label={project.title + ' research project'}>{project.title}</a>
                         )}
                         {paper.links?.map(link => (
                           <a

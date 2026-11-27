@@ -2,18 +2,19 @@
 interface Props {
   field: string;
   options: string[];
+  optionLabels?: Record<string, string>;
   subject: string;
   target: string;
   ownerOptions?: string[];
 }
-const { field, options, subject, target, ownerOptions } = Astro.props;
+const { field, options, optionLabels, subject, target, ownerOptions } = Astro.props;
 ---
 <form class="record-filter" role="search" data-record-filter={target} hidden>
   <label class="record-query">Filter {subject}<input type="search" name="q" autocomplete="off" aria-controls={target} /></label>
   <label>{field}
     <select name="filter" data-facet="kind" aria-controls={target}>
       <option value="">All</option>
-      {options.map(option => <option value={option}>{option}</option>)}
+      {options.map(option => <option value={option}>{optionLabels?.[option] ?? option}</option>)}
     </select>
   </label>
   {ownerOptions && <label>GitHub owner

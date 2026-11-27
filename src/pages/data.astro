@@ -5,6 +5,7 @@ import RecordFilter from '../components/RecordFilter.astro';
 import FundingSources from '../components/FundingSources.astro';
 import { loadYamlSafe } from '../lib/data';
 import { fundingFor } from '../lib/funding';
+import { researchProjects } from '../lib/research-projects';
 import { aspect } from '../lib/research-stack';
 interface Dataset { name: string; version?: string; description?: string; task?: string; annotation?: string; project?: string; source_corpus?: string; url: string; paper?: string; paper_url?: string; platform?: string }
 const { datasets } = loadYamlSafe<{ datasets: Dataset[] }>('cv/resources.yml', { datasets: [] });
@@ -13,6 +14,7 @@ const entries: Dataset[] = [{
   project: 'SuperMereo', url: 'https://factslab.io/data/' + aspect.id + '/', platform: 'Layers',
 }, ...datasets];
 const groups = [...new Set(entries.map(dataset => dataset.project || 'Other'))];
+const groupLabels = Object.fromEntries(researchProjects.map(project => [project.datasetGroup ?? project.title, project.title]));
 ---
 <Base title="Dataset catalogue" activeNav="projects" description="Datasets and explorers by Aaron Steven White.">
   <PageIntro>
@@ -21,13 +23,13 @@ const groups = [...new Set(entries.map(dataset => dataset.project || 'Other'))];
     <p>Datasets and linguistic annotations by project.</p>
   </PageIntro>
   <div class="frame">
-    <RecordFilter field="Project" options={groups} subject="datasets" target="data-results" />
+    <RecordFilter field="Project" options={groups} optionLabels={groupLabels} subject="datasets" target="data-results" />
     <div id="data-results">
       {groups.map(group => <section class="split-section" data-filter-section>
-        <h2>{group}</h2>
+        <h2>{groupLabels[group] ?? group}</h2>
         <div><ul class="row-list">
           {entries.filter(item => (item.project || 'Other') === group).map(item => <li data-record data-kind={group}
-            data-text={[item.name, item.description, item.task, item.annotation, item.platform, item.source_corpus, item.paper].filter(Boolean).join(' ')}>
+            data-text={[item.name, item.description, item.task, item.annotation, item.platform, item.source_corpus, item.paper, group, groupLabels[group]].filter(Boolean).join(' ')}>
             <h3><a class="home-title-link" href={item.url}>{item.name}{item.version ? ' (' + item.version + ')' : ''}</a></h3>
             <p>{item.description}</p>
             {(item.task || item.annotation || item.source_corpus || item.paper_url) && <details class="home-more">

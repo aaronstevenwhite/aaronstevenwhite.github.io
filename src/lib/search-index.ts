@@ -49,7 +49,10 @@ export function getSearchItems(): SearchItem[] {
     ...sideProjectSites.map(project => ({ type: 'Code', title: project.title, description: project.description, url: '/code/#' + project.id })),
     ...datasets.map(dataset => ({ type: 'Dataset', title: dataset.name, description: dataset.description, keywords: [dataset.task, dataset.annotation, dataset.project].filter(Boolean).join(' '), url: dataset.url })),
     { type: 'Dataset', title: aspect.title, description: aspect.description, keywords: 'telicity durativity Layers', url: 'https://factslab.io/data/aspect-is-not-fixed/' },
-    ...researchProjects.map(project => ({ type: 'Project', title: project.title, description: project.description, url: '/projects/#' + project.id })),
+    ...researchProjects.map(project => ({
+      type: 'Project', title: project.title, description: project.description, url: '/projects/#' + project.id,
+      keywords: [project.datasetGroup, project.explorer?.label, project.explorer?.url].filter(Boolean).join(' '),
+    })),
     { type: 'Explorer', title: 'Code connections', description: 'Relationships among software and research projects', url: '/code/connections/' },
     { type: 'Explorer', title: 'Languages across repositories', url: '/code/languages/' },
   ];

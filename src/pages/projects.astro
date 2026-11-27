@@ -19,10 +19,12 @@ const projectsWithCode = new Set(codeNodes.filter(node => node.kind === 'project
       <div class="prose">
         <p class="project-summary">{project.description}</p>
         <ul class="project-links" role="list">
-          {project.papers?.map(key => <li><a href={'/papers/#' + key} aria-label={'Paper from ' + project.title}>Paper</a></li>)}
+          {project.papers?.length === 1 && <li><a href={'/papers/#' + project.papers[0]} aria-label={'Paper from ' + project.title}>Paper</a></li>}
+          {project.papers && project.papers.length > 1 && <li><a href={'/papers/?' + new URLSearchParams({ q: project.title })} aria-label={'Papers from ' + project.title}>Papers</a></li>}
           {project.datasetGroup && <li><a href={'/data/?' + new URLSearchParams({ filter: project.datasetGroup })} aria-label={'Datasets for ' + project.title}>Datasets</a></li>}
           {project.id === 'supermereo' && <li><a href={'https://factslab.io/data/' + aspect.id + '/'}>Dataset at FACTS.lab</a></li>}
           {projectsWithCode.has('project:' + project.id) && <li><a href={projectCodeUrl(project.id)} aria-label={'Code connections for ' + project.title}>Code connections</a></li>}
+          {project.explorer && <li><a href={project.explorer.url}>{project.explorer.label}</a></li>}
           <li><a href={labProjectUrl(project.id)} aria-label={project.title + ' at FACTS.lab'}>FACTS.lab</a></li>
         </ul>
         {fundingFor('project:' + project.id).length > 0 && <div class="project-funding">

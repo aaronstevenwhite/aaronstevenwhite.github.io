@@ -60,11 +60,12 @@ export function GET() {
   });
   for (const project of researchProjects) records.push({
     id: 'project:' + project.id, kind: 'project', title: project.title, url: site + '/projects/#' + project.id, description: project.description,
-    links: [{ label: 'Project page at FACTS.lab', url: labProjectUrl(project.id) }],
+    links: [{ label: 'Project page at FACTS.lab', url: labProjectUrl(project.id) }, ...(project.explorer ? [project.explorer] : [])],
     relations: [
       ...(project.papers || []).map(key => ({ type: 'hasProduct' as const, target: 'paper:' + key })),
       ...datasets.filter(dataset => dataset.project && dataset.project === project.datasetGroup && webUrl(dataset.url, site))
         .map(dataset => ({ type: 'hasProduct' as const, target: 'dataset:' + dataset.name })),
+      ...(project.explorer ? [{ type: 'exploredBy' as const, target: project.explorer.url }] : []),
     ],
   });
   for (const tool of featuredTools) records.push({
