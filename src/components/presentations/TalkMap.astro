@@ -1,4 +1,7 @@
 ---
+import { geoEquirectangular, geoPath } from 'd3';
+import { feature } from 'topojson-client';
+import landTopology from 'world-atlas/land-110m.json';
 import { loadYaml } from '../../lib/data';
 
 interface Location {
@@ -52,22 +55,18 @@ const venueMatches: VenueMatch[] = locations.map(loc => {
   };
 }).filter(v => v.count > 0);
 
-import fs from 'node:fs';
-import path from 'node:path';
-
-// Same projection params as the pre-generated SVG path
-const minLat = 5, maxLat = 75, minLng = -145, maxLng = 165;
 const svgWidth = 900;
-const svgHeight = 280;
-const padding = 10;
-
-function toX(lng: number): number {
-  return padding + ((lng - minLng) / (maxLng - minLng)) * (svgWidth - 2 * padding);
-}
-
-function toY(lat: number): number {
-  return padding + ((maxLat - lat) / (maxLat - minLat)) * (svgHeight - 2 * padding);
-}
+const svgHeight = 360;
+const padding = 28;
+const projection = geoEquirectangular()
+  .fitExtent([[padding, padding], [svgWidth - padding, svgHeight - padding]], {
+    type: 'MultiPoint',
+    // Keep geographic context when only a few nearby venues have presentations.
+    coordinates: [[-130, -37], [130, 67], ...venueMatches.map(({ lng, lat }) => [lng, lat])],
+  })
+  .clipExtent([[0, 0], [svgWidth, svgHeight]]);
+const land = feature(landTopology, landTopology.objects.land);
+const landPath = geoPath(projection)(land);
 
 const maxCount = Math.max(...venueMatches.map(v => v.count));
 const minR = 4;
@@ -77,8 +76,6 @@ function radius(count: number): number {
   return minR + ((count - 1) / Math.max(maxCount - 1, 1)) * (maxR - minR);
 }
 
-// Load pre-generated land outline SVG path
-const landPath = fs.readFileSync(path.join(process.cwd(), 'src/data/world-land-path.txt'), 'utf-8');
 ---
 
 <div class="talk-map-container">
@@ -89,15 +86,12 @@ const landPath = fs.readFileSync(path.join(process.cwd(), 'src/data/world-land-p
     role="img"
     aria-label="Map of presentation venues"
   >
-    <!-- Background -->
-    <rect x="0" y="0" width={svgWidth} height={svgHeight} fill="var(--surface)" rx="8" />
     <!-- Land masses -->
     <path d={landPath} fill="var(--border)" fill-opacity="0.35" stroke="none" />
 
     <!-- Venue dots -->
     {venueMatches.map((v, i) => {
-      const x = toX(v.lng);
-      const y = toY(v.lat);
+      const [x, y] = projection([v.lng, v.lat]);
       const r = radius(v.count);
       const label = v.venue.replace(/University of /g, '').replace(/University/g, 'U.').split(',')[0];
       return (
@@ -135,15 +129,16 @@ const landPath = fs.readFileSync(path.join(process.cwd(), 'src/data/world-land-p
   .talk-map-container {
     position: relative;
     width: 100%;
-    max-height: 400px;
     margin-bottom: var(--space-4);
   }
 
   .talk-map-svg {
     width: 100%;
     height: auto;
-    max-height: 400px;
     display: block;
+    background: var(--surface);
+    border-radius: 4px;
+    overflow: hidden;
   }
 
   .map-grid-line {
@@ -201,8 +196,10 @@ const landPath = fs.readFileSync(path.join(process.cwd(), 'src/data/world-land-p
     border-radius: 4px;
     padding: var(--space-2) var(--space-3);
     font-size: var(--text-xs);
+    width: max-content;
+    max-width: 100%;
     z-index: 10;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   }
 
@@ -305,8 +302,8 @@ const landPath = fs.readFileSync(path.join(process.cwd(), 'src/data/world-land-p
       const rect = container.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      tooltip.style.left = (x + 12) + 'px';
-      tooltip.style.top = (y - 8) + 'px';
+      tooltip.style.left = Math.min(x + 12, rect.width - tooltip.offsetWidth) + 'px';
+      tooltip.style.top = Math.max(y - 8, 0) + 'px';
     });
 
     g.addEventListener('mouseleave', () => {
