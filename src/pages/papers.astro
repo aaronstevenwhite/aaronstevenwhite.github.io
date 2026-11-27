@@ -4,10 +4,12 @@ import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import PaperViews from '../components/papers/PaperViews.astro';
 import AbstractTooltip from '../components/papers/AbstractTooltip.astro';
+import FundingSources from '../components/FundingSources.astro';
 import { loadYaml } from '../lib/data';
 import { loadBibliography, getCitation, getAbstract, getRawBibtex, formatAPA } from '../lib/bibtex';
 import { chiveMetadata } from '../lib/paper-metadata';
 import { researchProjects } from '../lib/research-projects';
+import { fundingFor } from '../lib/funding';
 
 interface PaperLink {
   label: string;
@@ -193,6 +195,10 @@ for (const topic of topics) {
                         <strong>Abstract:</strong> {paper.abstract}
                       </div>
                     )}
+                    {paper.bib_key && fundingFor('paper:' + paper.bib_key).length > 0 && <div class="paper-funding">
+                      <strong>Funding</strong>
+                      <FundingSources record={'paper:' + paper.bib_key} />
+                    </div>}
                     {(paper.rawBib || paper.apa || paper.citationText) && (
                       <div class="paper-cite-section">
                         <div class="cite-formats">

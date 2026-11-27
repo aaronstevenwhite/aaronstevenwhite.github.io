@@ -773,6 +773,20 @@
     [
       [
         "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.amount"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "amount",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.amount"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
         "root:$defs/record.funding:items.award"
       ],
       [
@@ -781,6 +795,76 @@
           "name": "award",
           "src": "root:$defs/record.funding:items",
           "tgt": "root:$defs/record.funding:items.award"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.awardType"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "awardType",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.awardType"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.currency"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "currency",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.currency"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.directorate"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "directorate",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.directorate"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.division"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "division",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.division"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.endDate"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "endDate",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.endDate"
         }
       ]
     ],
@@ -809,6 +893,62 @@
           "name": "program",
           "src": "root:$defs/record.funding:items",
           "tgt": "root:$defs/record.funding:items.program"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.spendingEndDate"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "spendingEndDate",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.spendingEndDate"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.spendingUrl"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "spendingUrl",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.spendingUrl"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.startDate"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "startDate",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.startDate"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.title"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "title",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.title"
         }
       ]
     ],
@@ -1235,6 +1375,42 @@
       {
         "sort": "additionalProperties",
         "value": "false"
+      }
+    ],
+    "root:$defs/record.funding:items.amount": [
+      {
+        "sort": "minimum",
+        "value": "0"
+      }
+    ],
+    "root:$defs/record.funding:items.currency": [
+      {
+        "sort": "pattern",
+        "value": "^[A-Z]{3}$"
+      }
+    ],
+    "root:$defs/record.funding:items.endDate": [
+      {
+        "sort": "format",
+        "value": "date"
+      }
+    ],
+    "root:$defs/record.funding:items.spendingEndDate": [
+      {
+        "sort": "format",
+        "value": "date"
+      }
+    ],
+    "root:$defs/record.funding:items.spendingUrl": [
+      {
+        "sort": "format",
+        "value": "uri"
+      }
+    ],
+    "root:$defs/record.funding:items.startDate": [
+      {
+        "sort": "format",
+        "value": "date"
       }
     ],
     "root:$defs/record.funding:items.url": [
@@ -1834,9 +2010,63 @@
     [
       {
         "kind": "prop",
+        "name": "amount",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.amount"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
         "name": "award",
         "src": "root:$defs/record.funding:items",
         "tgt": "root:$defs/record.funding:items.award"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "awardType",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.awardType"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "currency",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.currency"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "directorate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.directorate"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "division",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.division"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "endDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.endDate"
       },
       "prop"
     ],
@@ -1855,6 +2085,42 @@
         "name": "program",
         "src": "root:$defs/record.funding:items",
         "tgt": "root:$defs/record.funding:items.program"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "spendingEndDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.spendingEndDate"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "spendingUrl",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.spendingUrl"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "startDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.startDate"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "title",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.title"
       },
       "prop"
     ],
@@ -2385,12 +2651,60 @@
         "tgt": "root:$defs/record.funding:items"
       }
     ],
+    "root:$defs/record.funding:items.amount": [
+      {
+        "kind": "prop",
+        "name": "amount",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.amount"
+      }
+    ],
     "root:$defs/record.funding:items.award": [
       {
         "kind": "prop",
         "name": "award",
         "src": "root:$defs/record.funding:items",
         "tgt": "root:$defs/record.funding:items.award"
+      }
+    ],
+    "root:$defs/record.funding:items.awardType": [
+      {
+        "kind": "prop",
+        "name": "awardType",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.awardType"
+      }
+    ],
+    "root:$defs/record.funding:items.currency": [
+      {
+        "kind": "prop",
+        "name": "currency",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.currency"
+      }
+    ],
+    "root:$defs/record.funding:items.directorate": [
+      {
+        "kind": "prop",
+        "name": "directorate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.directorate"
+      }
+    ],
+    "root:$defs/record.funding:items.division": [
+      {
+        "kind": "prop",
+        "name": "division",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.division"
+      }
+    ],
+    "root:$defs/record.funding:items.endDate": [
+      {
+        "kind": "prop",
+        "name": "endDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.endDate"
       }
     ],
     "root:$defs/record.funding:items.name": [
@@ -2407,6 +2721,38 @@
         "name": "program",
         "src": "root:$defs/record.funding:items",
         "tgt": "root:$defs/record.funding:items.program"
+      }
+    ],
+    "root:$defs/record.funding:items.spendingEndDate": [
+      {
+        "kind": "prop",
+        "name": "spendingEndDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.spendingEndDate"
+      }
+    ],
+    "root:$defs/record.funding:items.spendingUrl": [
+      {
+        "kind": "prop",
+        "name": "spendingUrl",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.spendingUrl"
+      }
+    ],
+    "root:$defs/record.funding:items.startDate": [
+      {
+        "kind": "prop",
+        "name": "startDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.startDate"
+      }
+    ],
+    "root:$defs/record.funding:items.title": [
+      {
+        "kind": "prop",
+        "name": "title",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.title"
       }
     ],
     "root:$defs/record.funding:items.url": [
@@ -3064,9 +3410,45 @@
     "root:$defs/record.funding:items": [
       {
         "kind": "prop",
+        "name": "amount",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.amount"
+      },
+      {
+        "kind": "prop",
         "name": "award",
         "src": "root:$defs/record.funding:items",
         "tgt": "root:$defs/record.funding:items.award"
+      },
+      {
+        "kind": "prop",
+        "name": "awardType",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.awardType"
+      },
+      {
+        "kind": "prop",
+        "name": "currency",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.currency"
+      },
+      {
+        "kind": "prop",
+        "name": "directorate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.directorate"
+      },
+      {
+        "kind": "prop",
+        "name": "division",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.division"
+      },
+      {
+        "kind": "prop",
+        "name": "endDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.endDate"
       },
       {
         "kind": "prop",
@@ -3079,6 +3461,30 @@
         "name": "program",
         "src": "root:$defs/record.funding:items",
         "tgt": "root:$defs/record.funding:items.program"
+      },
+      {
+        "kind": "prop",
+        "name": "spendingEndDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.spendingEndDate"
+      },
+      {
+        "kind": "prop",
+        "name": "spendingUrl",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.spendingUrl"
+      },
+      {
+        "kind": "prop",
+        "name": "startDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.startDate"
+      },
+      {
+        "kind": "prop",
+        "name": "title",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.title"
       },
       {
         "kind": "prop",
@@ -3453,8 +3859,38 @@
       "kind": "object",
       "nsid": null
     },
+    "root:$defs/record.funding:items.amount": {
+      "id": "root:$defs/record.funding:items.amount",
+      "kind": "integer",
+      "nsid": null
+    },
     "root:$defs/record.funding:items.award": {
       "id": "root:$defs/record.funding:items.award",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.awardType": {
+      "id": "root:$defs/record.funding:items.awardType",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.currency": {
+      "id": "root:$defs/record.funding:items.currency",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.directorate": {
+      "id": "root:$defs/record.funding:items.directorate",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.division": {
+      "id": "root:$defs/record.funding:items.division",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.endDate": {
+      "id": "root:$defs/record.funding:items.endDate",
       "kind": "string",
       "nsid": null
     },
@@ -3465,6 +3901,26 @@
     },
     "root:$defs/record.funding:items.program": {
       "id": "root:$defs/record.funding:items.program",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.spendingEndDate": {
+      "id": "root:$defs/record.funding:items.spendingEndDate",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.spendingUrl": {
+      "id": "root:$defs/record.funding:items.spendingUrl",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.startDate": {
+      "id": "root:$defs/record.funding:items.startDate",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.title": {
+      "id": "root:$defs/record.funding:items.title",
       "kind": "string",
       "nsid": null
     },

@@ -292,6 +292,42 @@
               "url": {
                 "type": "string",
                 "format": "uri"
+              },
+              "title": {
+                "type": "string"
+              },
+              "awardType": {
+                "type": "string"
+              },
+              "directorate": {
+                "type": "string"
+              },
+              "division": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "currency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              },
+              "startDate": {
+                "type": "string",
+                "format": "date"
+              },
+              "endDate": {
+                "type": "string",
+                "format": "date"
+              },
+              "spendingEndDate": {
+                "type": "string",
+                "format": "date"
+              },
+              "spendingUrl": {
+                "type": "string",
+                "format": "uri"
               }
             }
           }

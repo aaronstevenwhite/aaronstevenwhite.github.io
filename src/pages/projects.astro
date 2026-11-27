@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
+import FundingSources from '../components/FundingSources.astro';
+import { fundingFor } from '../lib/funding';
 import { labProjectUrl, researchProjects } from '../lib/research-projects';
 import { aspect } from '../lib/research-stack';
 import { codeNodes, connections, projectCodeUrl } from '../lib/code-catalogue';
@@ -23,6 +25,10 @@ const projectsWithCode = new Set(codeNodes.filter(node => node.kind === 'project
           {projectsWithCode.has('project:' + project.id) && <li><a href={projectCodeUrl(project.id)} aria-label={'Code connections for ' + project.title}>Code connections</a></li>}
           <li><a href={labProjectUrl(project.id)} aria-label={project.title + ' at FACTS.lab'}>FACTS.lab</a></li>
         </ul>
+        {fundingFor('project:' + project.id).length > 0 && <div class="project-funding">
+          <p>Funding</p>
+          <FundingSources record={'project:' + project.id} showDetails />
+        </div>}
       </div>
     </section>)}
     <p class="home-more"><a class="index-link" href="/data/">Dataset catalogue</a></p>
@@ -49,6 +55,8 @@ const projectsWithCode = new Set(codeNodes.filter(node => node.kind === 'project
     align-items: center;
     min-block-size: 1.75rem;
   }
+  .project-funding { margin-top: .75rem; font-size: .9rem; }
+  .project-funding p { margin: 0 0 .2rem; color: var(--muted); }
   @media (max-width: 43rem) {
     .project-row {
       row-gap: .35rem;

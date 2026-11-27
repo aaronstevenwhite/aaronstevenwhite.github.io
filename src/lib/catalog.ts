@@ -1,7 +1,22 @@
 const schemaUrl = '/research-catalog.schema.json';
 
 export type RecordKind = 'person' | 'project' | 'paper' | 'talk' | 'software' | 'dataset' | 'explorer';
-export interface Funding { name: string; program?: string; award?: string; url?: string }
+export interface Funding {
+  name: string;
+  program?: string;
+  award?: string;
+  url?: string;
+  title?: string;
+  awardType?: string;
+  amount?: number;
+  currency?: string;
+  startDate?: string;
+  endDate?: string;
+  directorate?: string;
+  division?: string;
+  spendingEndDate?: string;
+  spendingUrl?: string;
+}
 export interface RecordLink { label: string; url: string; mediaType?: string }
 export interface CatalogRelation { type: 'memberOf' | 'hasMember' | 'hasProduct' | 'productOf' | 'authored' | 'cites' | 'describedBy' | 'sourceOf' | 'exploredBy' | 'relatedTo'; target: string }
 export interface CatalogRecord {

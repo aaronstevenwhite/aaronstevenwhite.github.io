@@ -1,0 +1,49 @@
+---
+import { fundingFor } from '../lib/funding';
+
+interface Props { record: string; showDetails?: boolean }
+const { record, showDetails = false } = Astro.props;
+const sources = fundingFor(record);
+const formatDate = (date?: string) => date && new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
+---
+{sources.length > 0 && <ul class="funding-sources" role="list">
+  {sources.map(source => {
+    const label = source.name + (source.award ? ' (' + source.award + ')' : source.program ? ' ' + source.program : '');
+    const amount = source.amount === undefined || !source.currency ? undefined :
+      new Intl.NumberFormat('en-US', { style: 'currency', currency: source.currency, maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(source.amount);
+    const details = [
+      ['Award title', source.title],
+      ['Award type', source.awardType],
+      ['Amount', amount],
+      ['Start date', formatDate(source.startDate)],
+      ['End date (NSF)', formatDate(source.endDate)],
+      ['Directorate', source.directorate],
+      ['Division', source.division],
+      ['Programs', source.program],
+    ] as const;
+    return <li>
+      {source.url ? <a href={source.url}>{label}</a> : label}
+      {showDetails && source.title && <details class="funding-details">
+        <summary>Award details</summary>
+        <dl>
+          {details.map(([key, value]) => value && <Fragment><dt>{key}</dt><dd>{value}</dd></Fragment>)}
+          {source.spendingEndDate && <><dt>End date (USAspending)</dt><dd>
+            <a href={source.spendingUrl}>{formatDate(source.spendingEndDate)}</a>
+          </dd></>}
+        </dl>
+      </details>}
+    </li>;
+  })}
+</ul>}
+<style>
+  .funding-sources { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; }
+  .funding-details { margin-top: .6rem; color: var(--muted); }
+  .funding-details summary { cursor: pointer; }
+  .funding-details dl { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr); gap: .35rem .75rem; margin: .55rem 0 0; }
+  .funding-details dt { font-weight: 600; }
+  .funding-details dd { margin: 0; overflow-wrap: anywhere; }
+  @media (max-width: 27rem) {
+    .funding-details dl { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+    .funding-details dd + dt { margin-top: .35rem; }
+  }
+</style>

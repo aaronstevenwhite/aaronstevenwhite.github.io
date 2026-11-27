@@ -6,6 +6,7 @@ import { loadYaml, loadYamlSafe } from '../lib/data';
 import { chiveMetadata, paperMetadata } from '../lib/paper-metadata';
 import { aspect, infrastructure } from '../lib/research-stack';
 import { labProjectUrl, researchProjects } from '../lib/research-projects';
+import { fundingFor } from '../lib/funding';
 
 const site = 'https://aaronstevenwhite.io';
 const personId = 'person:aswhite';
@@ -110,5 +111,8 @@ export function GET() {
     links: [{ label: 'Paper on Chive', url: chive!.web }, { label: 'Source data', url: aspect.source }],
     provenance: { chive, source: aspect.source, layers: { pds: aspect.pds, handle: aspect.handle, collection: aspect.collection, uri: aspect.corpusUri, cid: aspect.corpusCid }, derivedFrom: [aspect.layersCatalogUri, aspect.layersEprintUri, ...aspect.ontologyRefs] },
   });
-  return catalogResponse(site, records);
+  return catalogResponse(site, records.map(record => {
+    const funding = fundingFor(record.id);
+    return funding.length ? { ...record, funding } : record;
+  }));
 }

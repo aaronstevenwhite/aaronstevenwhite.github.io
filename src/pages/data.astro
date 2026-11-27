@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import RecordFilter from '../components/RecordFilter.astro';
+import FundingSources from '../components/FundingSources.astro';
 import { loadYamlSafe } from '../lib/data';
+import { fundingFor } from '../lib/funding';
 import { aspect } from '../lib/research-stack';
 interface Dataset { name: string; version?: string; description?: string; task?: string; annotation?: string; project?: string; source_corpus?: string; url: string; paper?: string; paper_url?: string; platform?: string }
 const { datasets } = loadYamlSafe<{ datasets: Dataset[] }>('cv/resources.yml', { datasets: [] });
@@ -33,6 +35,7 @@ const groups = [...new Set(entries.map(dataset => dataset.project || 'Other'))];
               <dl class="metadata">
                 {Object.entries({ Task: item.task, Annotation: item.annotation, 'Source corpus': item.source_corpus, Platform: item.platform }).map(([label, value]) => value && <Fragment><dt>{label}</dt><dd>{value}</dd></Fragment>)}
                 {item.paper_url && <Fragment><dt>Paper</dt><dd><a href={item.paper_url}>{item.paper || 'Paper'}</a></dd></Fragment>}
+                {fundingFor('dataset:' + item.name).length > 0 && <><dt>Funding</dt><dd><FundingSources record={'dataset:' + item.name} /></dd></>}
               </dl>
             </details>}
           </li>)}

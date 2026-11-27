@@ -1,0 +1,118 @@
+{
+  "awards": {
+    "nsf-2214933": {
+      "name": "National Science Foundation",
+      "award": "BCS-2214933",
+      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2214933",
+      "title": "The typology of subordinate clauses: A case study",
+      "awardType": "Standard Grant",
+      "amount": 439222,
+      "currency": "USD",
+      "startDate": "2022-08-15",
+      "endDate": "2027-07-31",
+      "directorate": "Directorate for Social, Behavioral and Economic Sciences",
+      "division": "Division of Behavioral and Cognitive Sciences",
+      "program": "Dynamic Language Infrastructure and Linguistics",
+      "spendingEndDate": "2025-07-31",
+      "spendingUrl": "https://www.usaspending.gov/award/ASST_NON_2214933_4900/"
+    },
+    "nsf-1748969": {
+      "name": "National Science Foundation",
+      "award": "BCS-1748969",
+      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1748969"
+    },
+    "nsf-1749025": {
+      "name": "National Science Foundation",
+      "award": "BCS-1749025",
+      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1749025"
+    },
+    "nsf-2040831": {
+      "name": "National Science Foundation",
+      "award": "BCS-2040831",
+      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2040831"
+    },
+    "nsf-2040820": {
+      "name": "National Science Foundation",
+      "award": "BCS-2040820",
+      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2040820"
+    },
+    "nsf-2237175": {
+      "name": "National Science Foundation",
+      "award": "BCS-2237175",
+      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2237175",
+      "program": "CAREER"
+    },
+    "darpa-aida": {
+      "name": "DARPA",
+      "program": "AIDA",
+      "url": "https://www.darpa.mil/research/programs/active-interpretation-of-disparate-alternatives"
+    },
+    "darpa-kairos": {
+      "name": "DARPA",
+      "program": "KAIROS",
+      "url": "https://www.darpa.mil/research/programs/knowledge-directed-artificial-intelligence-reasoning-over-schemas"
+    },
+    "iarpa-better": {
+      "name": "IARPA",
+      "program": "BETTER",
+      "url": "https://www.iarpa.gov/research-programs/better"
+    },
+    "hltcoe": {
+      "name": "Human Language Technology Center of Excellence",
+      "url": "https://hltcoe.jhu.edu/"
+    }
+  },
+  "records": {
+    "project:zulu": [
+      "nsf-2214933"
+    ],
+    "project:megaattitude": [
+      "nsf-1748969",
+      "nsf-1749025"
+    ],
+    "project:supermereo": [
+      "nsf-2040831",
+      "nsf-2040820"
+    ],
+    "project:cdae": [
+      "nsf-2040831",
+      "nsf-2040820",
+      "hltcoe"
+    ],
+    "project:lofi": [
+      "nsf-2237175"
+    ],
+    "project:decomp": [
+      "darpa-aida",
+      "darpa-kairos",
+      "iarpa-better"
+    ],
+    "paper:zong_large-scale_2026": [
+      "nsf-2214933"
+    ],
+    "paper:kane_intensional_2022": [
+      "nsf-1748969"
+    ],
+    "paper:white_believing_2021": [
+      "nsf-1748969"
+    ],
+    "paper:gantt_event_2024": [
+      "nsf-2040831"
+    ],
+    "paper:vashishtha_famus_2024": [
+      "darpa-aida",
+      "iarpa-better",
+      "nsf-2040831"
+    ],
+    "dataset:https://github.com/FACTSlab/FAMuS": [
+      "darpa-aida",
+      "iarpa-better",
+      "nsf-2040831"
+    ],
+    "dataset:FAMuS": [
+      "darpa-aida",
+      "iarpa-better",
+      "nsf-2040831"
+    ]
+  }
+}

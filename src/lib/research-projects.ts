@@ -14,7 +14,7 @@ export const researchProjects: ResearchProject[] = [
   { id: 'lofi', title: 'LoFI', description: 'Underspecified logical representations for language meaning.' },
   { id: 'pds', title: 'PDS', description: 'Probabilistic models of context, inference, and meaning.' },
   { id: 'multivent', title: 'MultiVENT', description: 'Multilingual video retrieval and event-centered report generation.', datasetGroup: 'MultiVENT', papers: ['kriz_multivent-raw_2026'] },
-  { id: 'zulu', title: 'Fieldwork methods in Zulu', description: 'Methods for collecting acceptability judgments on clause embedding in Zulu.', papers: ['zong_large-scale_2026'] },
+  { id: 'zulu', title: 'Subordinate Clause Typology', description: 'How languages vary in the forms and meanings of subordinate clauses.', papers: ['zong_large-scale_2026'] },
 ];
 
 export const labProjectUrl = (id: string) => 'https://factslab.io/projects/' + id + '/';
