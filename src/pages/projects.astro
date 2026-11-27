@@ -11,21 +11,55 @@ import { projectCodeUrl } from '../lib/code-catalogue';
     <p>Collaborative research in computational semantics.</p>
   </PageIntro>
   <div class="frame">
-    {researchProjects.map(project => <section class="split-section" id={project.id}>
-      <h2>{project.title}</h2>
+    {researchProjects.map(project => <section class="split-section project-row" id={project.id}>
+      <h2><a class="project-title" href={labProjectUrl(project.id)} aria-label={project.title + ' at FACTS.lab'}>{project.title}</a></h2>
       <div class="prose">
-        <p>{project.description}</p>
-        <ul class="row-list">
-          <li><a href={labProjectUrl(project.id)}>Project page at FACTS.lab</a></li>
-          {project.datasetGroup && <li><a href={'/data/?' + new URLSearchParams({ filter: project.datasetGroup })}>Project datasets</a></li>}
-          {project.id === 'supermereo' && <li><a href={'https://factslab.io/data/' + aspect.id + '/'}>{aspect.title} (dataset)</a></li>}
-          <li><a href={projectCodeUrl(project.id)}>Explore library connections</a></li>
+        <p class="project-summary">{project.description}</p>
+        <ul class="project-links" role="list">
+          {project.datasetGroup && <li><a href={'/data/?' + new URLSearchParams({ filter: project.datasetGroup })} aria-label={'Datasets for ' + project.title}>Datasets</a></li>}
+          {project.id === 'supermereo' && <li><a href={'https://factslab.io/data/' + aspect.id + '/'} aria-label={'Dataset for ' + project.title}>Dataset</a></li>}
+          <li><a href={projectCodeUrl(project.id)} aria-label={'Code connections for ' + project.title}>Code connections</a></li>
         </ul>
       </div>
     </section>)}
     <p class="home-more"><a class="index-link" href="/data/">Dataset catalogue</a></p>
   </div>
 </Base>
+<style>
+  .project-row {
+    padding-block: clamp(1rem, 2vw, 1.5rem);
+  }
+  .project-title {
+    color: var(--ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--green);
+  }
+  .project-title:hover {
+    color: var(--green-hover);
+  }
+  .project-summary {
+    margin: 0;
+  }
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .15rem 1.15rem;
+    margin: .2rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: .9rem;
+  }
+  .project-links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.75rem;
+  }
+  @media (max-width: 43rem) {
+    .project-row {
+      row-gap: .35rem;
+    }
+  }
+</style>
 <script>
   import { infrastructure } from '../lib/research-stack';
   function openSoftwareAnchor() {
