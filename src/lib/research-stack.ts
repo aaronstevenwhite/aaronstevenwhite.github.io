@@ -1,4 +1,4 @@
-export const infrastructure = [
+export const featuredTools = [
   {
     id: 'panproto', title: 'panproto', website: 'https://panproto.dev/',
     description: 'Schema parsing, migration, and version control.',
@@ -8,7 +8,7 @@ export const infrastructure = [
   {
     id: 'chive', title: 'Chive', website: 'https://chive.pub/',
     description: 'A decentralized eprint service on AT Protocol.',
-    role: 'An eprint can be identified by its AT URI independently of the web page that displays it.',
+    role: undefined,
     repository: 'https://github.com/chive-pub/chive',
   },
   {

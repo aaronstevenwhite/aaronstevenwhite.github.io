@@ -18,7 +18,6 @@ libraries:
   - slopit/slopit
 
 applications:
-  - chive-pub/chive
   - parafovea/fovea
   - panproto/protolab
   - idiolect-dev/fieldwork
@@ -26,6 +25,7 @@ applications:
   - cospan-dev/cospan
 
 side_projects:
+  - chive-pub/chive
   - gray-card/hypo
   - id: gray-card
     title: Gray Card

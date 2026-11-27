@@ -64,9 +64,9 @@ const projectsWithCode = new Set(codeNodes.filter(node => node.kind === 'project
   }
 </style>
 <script>
-  import { infrastructure } from '../lib/research-stack';
+  import { featuredTools } from '../lib/research-stack';
   function openSoftwareAnchor() {
-    if (infrastructure.some(tool => location.hash === '#' + tool.id)) {
+    if (featuredTools.some(tool => location.hash === '#' + tool.id)) {
       location.replace('/code/' + location.hash);
     }
   }

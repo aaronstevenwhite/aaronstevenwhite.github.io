@@ -1,6 +1,6 @@
 import { loadYaml } from './data';
 import { labProjectUrl, researchProjects } from './research-projects';
-import { infrastructure } from './research-stack';
+import { featuredTools } from './research-stack';
 import snapshot from '../data/code-catalogue.json';
 
 interface ProjectSite { id: string; title: string; website: string; description: string }
@@ -28,7 +28,7 @@ export const codeRepositories = catalogueEntries.flatMap(({ id, kind }) => {
   if (!repo) return [];
   const [owner, name] = repo.id.split('/');
   const curated = editorial.get(repo.id.toLowerCase());
-  const tool = infrastructure.find(item => item.repository.toLowerCase() === repo.url.toLowerCase());
+  const tool = featuredTools.find(item => item.repository.toLowerCase() === repo.url.toLowerCase());
   const languages = Object.entries(('sourceLanguages' in repo ? repo.sourceLanguages : repo.languages) || {}).flatMap(([language, bytes]) =>
     typeof bytes === 'number' && bytes > 0 ? [{ language, bytes }] : []
   ).sort((a, b) => b.bytes - a.bytes);

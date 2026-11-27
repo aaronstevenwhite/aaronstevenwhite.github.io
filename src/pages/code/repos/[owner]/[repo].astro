@@ -32,10 +32,10 @@ const homepage = /^https?:\/\//i.test(library.homepage || '') ? library.homepage
       {node && <a href={connectionsUrl(library.id)}>Explore connections</a>}
       {library.bluesky && <a href={library.bluesky}>Bluesky</a>}
     </p>
-    {(documented.length > 0 || library.tool) && <section class="split-section">
+    {(documented.length > 0 || library.tool?.role) && <section class="split-section">
       <h2>Research connections</h2>
       <div>
-        {library.tool && <p>{library.tool.role}</p>}
+        {library.tool?.role && <p>{library.tool.role}</p>}
         {documented.length > 0 && <ul class="library-evidence">
           {documented.map(edge => <li><a href={edge.node.path}>{edge.node.title}</a><p>{edge.reason} {edge.source && <a href={edge.source}>Evidence</a>}</p></li>)}
         </ul>}

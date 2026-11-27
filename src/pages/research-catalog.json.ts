@@ -4,7 +4,7 @@ import { loadBibliography } from '../lib/bibtex';
 import { codeRepositories } from '../lib/code-catalogue';
 import { loadYaml, loadYamlSafe } from '../lib/data';
 import { chiveMetadata, paperMetadata } from '../lib/paper-metadata';
-import { aspect, infrastructure } from '../lib/research-stack';
+import { aspect, featuredTools } from '../lib/research-stack';
 import { labProjectUrl, researchProjects } from '../lib/research-projects';
 import { fundingFor } from '../lib/funding';
 
@@ -67,15 +67,15 @@ export function GET() {
         .map(dataset => ({ type: 'hasProduct' as const, target: 'dataset:' + dataset.name })),
     ],
   });
-  for (const tool of infrastructure) records.push({
+  for (const tool of featuredTools) records.push({
     id: 'software:' + tool.id, kind: 'software', title: tool.title, url: site + '/code/#' + tool.id, description: tool.description,
-    category: tool.id === 'chive' ? 'Application' : 'Library',
+    category: tool.id === 'chive' ? 'Side project' : 'Library',
     links: [{ label: 'Website', url: tool.website }, { label: 'Source code', url: tool.repository }],
-    relations: [{ type: 'relatedTo', target: 'https://factslab.io/code/' + tool.id + '/' }],
+    relations: tool.role ? [{ type: 'relatedTo', target: 'https://factslab.io/code/' + tool.id + '/' }] : undefined,
   });
   const softwareByPath = new Map(codeRepositories.map(repo => [repo.path, repo]));
   for (const item of getSearchItems().filter(item => item.type === 'Talk' || item.type === 'Code')) {
-    if (item.type === 'Code' && infrastructure.some(tool => item.url === '/code/#' + tool.id)) continue;
+    if (item.type === 'Code' && featuredTools.some(tool => item.url === '/code/#' + tool.id)) continue;
     const url = webUrl(item.url, site);
     if (!url) continue;
     const kind = item.type === 'Talk' ? 'talk' : 'software';
