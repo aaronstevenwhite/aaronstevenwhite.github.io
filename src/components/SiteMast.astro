@@ -1,0 +1,232 @@
+---
+import { meetingSchedulerUrl } from '../lib/scheduling';
+
+interface Props {
+  name: string;
+  active?: string;
+  links: { href: string; label: string; id: string }[];
+  sibling: { href: string; label: string };
+}
+const { name, active = '', links, sibling } = Astro.props;
+---
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-head">
+  <personal-site-mast class="site-mast frame">
+    <a href="/" class="wordmark">{name}</a>
+    <button type="button" class="mast-search" id="search-trigger" aria-label="Search" aria-haspopup="dialog"
+      aria-controls="site-search" aria-keyshortcuts="Control+k Meta+k">
+      <span class="mast-search-label">Search</span>
+      <svg class="mast-search-icon" width="20" height="20" viewBox="0 0 20 20"
+        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="5" />
+        <path d="m12 12 4 4" />
+      </svg>
+    </button>
+    <button type="button" class="mast-menu" aria-controls="site-menu-panel" aria-expanded="false" hidden>
+      Menu<span aria-hidden="true"></span>
+    </button>
+    <div class="mast-panel" id="site-menu-panel">
+      <nav class="site-links" id="main-nav" aria-label="Main navigation">
+        {links.map(({ href, id, label }) => <a href={href} aria-current={active === id ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <div class="mast-utilities">
+        <a class="mast-schedule" href={meetingSchedulerUrl} aria-label="Schedule a meeting"
+          aria-haspopup="dialog" aria-controls="meeting-scheduler" data-schedule-trigger>
+          <span class="mast-schedule-label">Schedule</span>
+          <span class="mast-schedule-mobile">Schedule a meeting</span>
+        </a>
+        <a class="mast-sibling" href={sibling.href}>{sibling.label}</a>
+        <button class="mast-theme" type="button" aria-label="Use dark appearance" title="Change appearance" data-theme-toggle>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="M10 3.5a6.5 6.5 0 0 1 0 13z" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="mast-theme-label">Dark appearance</span>
+        </button>
+      </div>
+    </div>
+  </personal-site-mast>
+</header>
+
+<script>
+  class PersonalSiteMast extends HTMLElement {
+    private events?: AbortController;
+
+    connectedCallback() {
+      if (this.events) return;
+      const menu = this.querySelector<HTMLButtonElement>('.mast-menu')!;
+      const panel = this.querySelector<HTMLElement>('.mast-panel')!;
+      const search = this.querySelector<HTMLButtonElement>('.mast-search')!;
+      const schedule = this.querySelector<HTMLAnchorElement>('.mast-schedule')!;
+      const theme = this.querySelector<HTMLButtonElement>('.mast-theme')!;
+      const themeLabel = theme.querySelector<HTMLElement>('.mast-theme-label')!;
+      const root = document.documentElement;
+      const compact = matchMedia('(max-width: 40rem)');
+      const preference = matchMedia('(prefers-color-scheme: dark)');
+      this.events = new AbortController();
+      const options = { signal: this.events.signal };
+
+      const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : preference.matches;
+      const syncTheme = () => {
+        const appearance = isDark() ? 'light' : 'dark';
+        theme.setAttribute('aria-label', 'Use ' + appearance + ' appearance');
+        themeLabel.textContent = appearance === 'light' ? 'Light appearance' : 'Dark appearance';
+      };
+      syncTheme();
+      preference.addEventListener('change', syncTheme, options);
+      theme.addEventListener('click', () => {
+        root.dataset.theme = isDark() ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+        syncTheme();
+      }, options);
+
+      const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
+      const setOpen = (open: boolean) => {
+        const expanded = compact.matches && open;
+        menu.setAttribute('aria-expanded', String(expanded));
+        panel.hidden = compact.matches && !expanded;
+      };
+      const syncLayout = () => {
+        const focusedMenu = document.activeElement === menu;
+        const focusedPanel = panel.contains(document.activeElement);
+        menu.hidden = !compact.matches;
+        setOpen(false);
+        if (compact.matches && focusedPanel) menu.focus({ preventScroll: true });
+        if (!compact.matches && focusedMenu) search.focus({ preventScroll: true });
+      };
+      syncLayout();
+      this.dataset.menuReady = '';
+      compact.addEventListener('change', syncLayout, options);
+      menu.addEventListener('click', () => setOpen(!isOpen()), options);
+      search.addEventListener('click', () => setOpen(false), options);
+      schedule.addEventListener('click', event => {
+        if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) setOpen(false);
+      }, options);
+      document.addEventListener('pointerdown', event => {
+        if (isOpen() && event.target instanceof Node && !this.contains(event.target)) setOpen(false);
+      }, options);
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && isOpen() && !document.querySelector('dialog[open]')) {
+          setOpen(false);
+          menu.focus({ preventScroll: true });
+        }
+      }, options);
+    }
+
+    disconnectedCallback() {
+      this.events?.abort();
+      this.events = undefined;
+    }
+  }
+
+  if (!customElements.get('personal-site-mast')) {
+    customElements.define('personal-site-mast', PersonalSiteMast);
+  }
+</script>
+
+<style>
+  .site-mast {
+    position: relative;
+    grid-template-columns: max-content minmax(0, 1fr) repeat(4, max-content);
+    column-gap: 0;
+  }
+  .wordmark { grid-area: 1 / 1; }
+  .mast-panel, .mast-utilities { display: contents; }
+  .site-links { grid-area: 1 / 2; padding-inline: 1rem; }
+  .mast-sibling { grid-area: 1 / 3; }
+  .mast-schedule { grid-area: 1 / 4; padding-inline: 1rem .65rem; }
+  .mast-search { grid-area: 1 / 5; }
+  .mast-theme { grid-area: 1 / 6; }
+  .mast-search-icon, .mast-theme-label, .mast-schedule-mobile { display: none; }
+  .mast-sibling, .mast-schedule, .mast-search, .mast-theme, .mast-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    color: var(--ink);
+    font: 500 .875rem/1.25 var(--sans);
+    text-decoration: none;
+  }
+  .mast-sibling { padding-inline: .8rem 1rem; border-inline-end: 1px solid var(--rule); }
+  .mast-search, .mast-theme, .mast-menu { padding-inline: .65rem; border: 0; background: transparent; }
+  .mast-theme { gap: .45rem; min-inline-size: 44px; }
+  @media (hover: hover) {
+    :is(.mast-sibling, .mast-schedule, .mast-search, .mast-theme, .mast-menu):hover { color: var(--green); text-decoration: underline; }
+  }
+
+  @media (max-width: 67rem) {
+    .site-mast { grid-template-columns: minmax(0, 1fr) repeat(4, max-content); padding-block-start: .15rem; }
+    .mast-sibling { grid-column: 2; }
+    .mast-schedule { grid-column: 3; }
+    .mast-search { grid-column: 4; }
+    .mast-theme { grid-column: 5; }
+    .site-links {
+      grid-area: 2 / 1 / auto / -1;
+      justify-content: flex-start;
+      padding-inline: 0;
+      border-block-start: 1px solid var(--line);
+    }
+  }
+  @media (max-width: 40rem) {
+    .site-mast {
+      grid-template-columns: minmax(0, 1fr) max-content max-content;
+      align-content: start;
+      min-block-size: 3.5rem;
+      padding-block: .375rem;
+      column-gap: .3rem;
+    }
+    .wordmark { min-inline-size: 0; text-wrap: balance; }
+    .mast-search { grid-column: 2; inline-size: 44px; padding-inline: 0; }
+    .mast-search, .mast-menu { -webkit-tap-highlight-color: color-mix(in srgb, var(--green) 12%, transparent); }
+    .mast-search-label, .mast-schedule-label { display: none; }
+    .mast-search-icon, .mast-theme-label, .mast-schedule-mobile { display: block; }
+    .mast-menu { grid-area: 1 / 3; gap: .45rem; padding-inline: .35rem .1rem; }
+    .mast-menu span {
+      inline-size: .4rem;
+      block-size: .4rem;
+      margin-block-start: -.18rem;
+      border: solid currentColor;
+      border-width: 0 1px 1px 0;
+      transform: rotate(45deg);
+    }
+    .mast-menu[aria-expanded="true"] span { margin-block-start: .18rem; transform: rotate(225deg); }
+    .mast-panel { display: block; grid-area: 2 / 1 / auto / -1; }
+    .site-mast[data-menu-ready] .mast-panel {
+      position: absolute;
+      grid-area: auto;
+      inset: calc(100% + 1px) 0 auto;
+      z-index: 15;
+      max-block-size: calc(100dvh - 3.5rem);
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: .5rem var(--gutter) .4rem;
+      border-block-end: 1px solid var(--rule);
+      background: var(--plate);
+    }
+    .site-links {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-block-start: 0;
+    }
+    .site-links a { justify-content: start; font-size: 1rem; }
+    .mast-utilities {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      column-gap: .65rem;
+      margin-block-start: .35rem;
+      padding-block-start: .15rem;
+      border-block-start: 1px solid var(--rule);
+    }
+    .mast-sibling, .mast-theme { padding-inline: 0; border: 0; }
+    .mast-schedule {
+      flex-basis: 100%;
+      justify-content: start;
+      padding-inline: 0;
+      color: var(--green);
+      font-size: 1rem;
+    }
+  }
+  @media (max-width: 18rem) { .wordmark { font-size: .9rem; } }
+</style>

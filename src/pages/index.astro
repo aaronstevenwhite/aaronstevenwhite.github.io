@@ -1,18 +1,119 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/home/Hero.astro';
-import Now from '../components/home/Now.astro';
-import About from '../components/home/About.astro';
-import FeaturedPapers from '../components/home/FeaturedPapers.astro';
-import ActiveProjects from '../components/home/ActiveProjects.astro';
-import RecentTalks from '../components/home/RecentTalks.astro';
+import HomePlate from '../components/HomePlate.astro';
+import { meetingSchedulerUrl } from '../lib/scheduling';
+import { loadYaml, loadYamlSafe } from '../lib/data';
+import { loadBibliography } from '../lib/bibtex';
+import * as chrono from 'chrono-node';
+import { researchProjects } from '../lib/research-projects';
+import { libraries } from '../lib/code-catalogue';
+interface News { date: string; text: string; links?: { label: string; url: string }[] }
+const news = (loadYamlSafe<News[] | null>('news.yml', []) ?? []).sort((a, b) => b.date.localeCompare(a.date));
+const bib = loadBibliography();
+const featured = loadYaml<{ papers: string[]; projects: string[]; recent_talks: number }>('featured.yml');
+const talks = loadYaml<{ presentations: { citation: string; links?: { href: string; label: string }[] }[] }[]>('presentations.yml').flatMap(year => year.presentations || []).filter(talk => {
+  const date = chrono.parseDate(talk.citation);
+  return date === null || date <= new Date();
+}).slice(0, featured.recent_talks || 4);
+const activity = loadYamlSafe<Record<string, number[]>>('github_stats.json', {});
+const score = (name: string) => (activity[name] || []).reduce((sum, value) => sum + value, 0);
+const picks = featured.projects?.length
+  ? featured.projects.flatMap(name => libraries.filter(repo => repo.name === name))
+  : [...libraries].filter(repo => activity[repo.name]).sort((a, b) => score(b.name) - score(a.name)).slice(0, 4);
+const papers = featured.papers.flatMap(key => bib.has(key) ? [bib.get(key)!] : []);
+const identity = { '@context': 'https://schema.org', '@type': 'Person', name: 'Aaron Steven White', affiliation: { '@type': 'Organization', name: 'University of Rochester' }, url: Astro.site?.href, jobTitle: 'Associate Professor of Linguistics' };
+const links = [
+  { href: '/papers/', label: 'Papers' },
+  { href: '/projects/', label: 'Research projects' },
+  { href: '/cv/', label: 'CV' },
+  { href: '/teaching/', label: 'Teaching' },
+];
 ---
-
-<Base activeNav="home">
-  <Hero />
-  <Now />
-  <About />
-  <FeaturedPapers />
-  <ActiveProjects />
-  <RecentTalks />
+<Base activeNav="home" structuredData={identity}>
+  <HomePlate title={["Aaron Steven", "White"]} description="Computational semanticist" affiliation="University of Rochester" links={links}>
+    <a slot="action" class="home-schedule" href={meetingSchedulerUrl} aria-haspopup="dialog"
+      aria-controls="meeting-scheduler" data-schedule-trigger>Schedule a meeting</a>
+  </HomePlate>
+  <div class="frame">
+    <section class="split-section">
+      <h2>Selected Papers</h2>
+      <div>
+        <ol class="row-list">
+          {papers.map(paper => <li>
+            <h3><a class="home-title-link" href={'/papers#' + paper.key}>{paper.title}</a></h3>
+            <p>{paper.authors.join(', ')}. {paper.year}. <em>{paper.journal || paper.booktitle}</em></p>
+          </li>)}
+        </ol>
+        <p class="home-more"><a class="index-link" href="/papers">All papers</a></p>
+      </div>
+    </section>
+    <section class="split-section">
+      <h2>Selected Code</h2>
+      <div>
+        <ul class="row-list">
+          {picks.map(repo => <li>
+            <h3><a class="home-title-link" href={repo.path}>{repo.title}</a></h3>
+            <p>{repo.description}</p>
+          </li>)}
+        </ul>
+        <p class="home-more"><a class="index-link" href="/code/">All code</a></p>
+      </div>
+    </section>
+    <section class="split-section">
+      <h2>Recent Presentations</h2>
+      <div>
+        <ol class="row-list">
+          {talks.map(talk => <li>
+            <p set:html={talk.citation} />
+            {talk.links && <div class="home-news-links">{talk.links.map(link => <a class="link" href={link.href}>{link.label}</a>)}</div>}
+          </li>)}
+        </ol>
+        <p class="home-more"><a class="index-link" href="/presentations/">All presentations</a></p>
+      </div>
+    </section>
+    <section class="split-section">
+      <h2>Research</h2>
+      <div class="prose">
+        <p>I study how people draw inferences from language and how computational models can represent those inferences. I direct <a href="https://factslab.io/">FACTS.lab</a> in the Department of Linguistics at the University of Rochester.</p>
+        <ul class="row-list">
+          {researchProjects.slice(0, 3).map(project => <li>
+            <h3><a class="home-title-link" href={'/projects/#' + project.id}>{project.title}</a></h3>
+            <p>{project.description}</p>
+          </li>)}
+        </ul>
+        <p class="home-more"><a class="index-link" href="/projects/">All research projects</a></p>
+      </div>
+    </section>
+    <section class="split-section">
+      <h2>About</h2>
+      <div class="prose">
+        <p>I’m an Associate Professor in the <a href="https://www.sas.rochester.edu/lin/">Department of Linguistics</a> at the University of Rochester, with a secondary appointment in <a href="https://www.cs.rochester.edu/">Computer Science</a> and an affiliation with the <a href="https://www.sas.rochester.edu/dsc/">Goergen Institute for Data Science</a>. I direct the <a href="https://www.sas.rochester.edu/cls/">Center for Language Sciences</a> and <a href="https://factslab.io/">FACTS.lab</a>.</p>
+        <p class="home-news-links"><a class="link" href="/cv">CV</a><a class="link" href="https://github.com/aaronstevenwhite">GitHub</a><a class="link" href="https://bsky.app/profile/aaronstevenwhite.io">Bluesky</a><a class="link" href="https://www.linkedin.com/in/aaronstevenwhite/">LinkedIn</a><a class="link" href="https://maps.app.goo.gl/Quo4Wxhzs4PyoDQN6">Office</a></p>
+      </div>
+    </section>
+    {news.length > 0 && <section class="split-section">
+      <h2>News</h2>
+      <div>
+        <ol class="row-list">{news.map(item => <li>
+          <time class="home-news-date" datetime={item.date}>{new Date(item.date + 'T00:00:00Z').toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' })}</time>
+          <p set:html={item.text} />
+          {item.links && <div class="home-news-links">{item.links.map(link => <a class="link" href={link.url}>{link.label}</a>)}</div>}
+        </li>)}</ol>
+      </div>
+    </section>}
+  </div>
 </Base>
+
+<style>
+  .home-schedule { display: none; }
+  @media (max-width: 40rem) {
+    .home-schedule {
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+      min-block-size: 44px;
+      margin-block-start: .55rem;
+      font-size: .95rem;
+    }
+  }
+</style>

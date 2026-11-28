@@ -8,7 +8,11 @@ papers:
   - white_frequency_2020           # Glossa — clause-embedding selection (1st)
 
 # Code repos to feature (by name). Leave empty to auto-pick by recent activity.
-projects: []
+projects:
+  - panproto
+  - didactic
+  - quivers
+  - bead
 
 # Number of recent talks to show
 recent_talks: 4

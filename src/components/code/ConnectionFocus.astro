@@ -1,0 +1,53 @@
+---
+import { codeNodeKinds, connections, type CodeNode } from '../../lib/code-catalogue';
+
+interface Props { node: CodeNode }
+const { node } = Astro.props;
+const edges = connections(node);
+const groups = [
+  { label: 'Research links', kind: 'research' },
+  { label: 'Repository references', kind: 'reference' },
+  { label: 'Shared subjects', kind: 'subject' },
+].map(group => ({ ...group, edges: edges.filter(edge => edge.kind === group.kind) })).filter(group => group.edges.length);
+---
+<div class="connection-details">
+  <div class="connection-focus">
+    <p class="node-kind">{codeNodeKinds[node.kind]}</p>
+    <h2 tabindex="-1" data-focus-title>{node.title}</h2>
+    {node.description && <p>{node.description}</p>}
+    <a href={node.path}>{node.kind === 'project' ? 'Open project at FACTS.lab' : codeNodeKinds[node.kind] + ' details'}</a>
+  </div>
+  <div class="connection-evidence">
+    {groups.length === 0 && <p>No indexed connections for this {node.kind}.</p>}
+    {groups.map(group => <section class="connection-group">
+      <h3><span class="code-edge-key" data-kind={group.kind} aria-hidden="true"></span>{group.label}</h3>
+      <ul>
+        {group.edges.map((edge, index) => <li data-extra-connection={index >= 3 ? '' : undefined} hidden={index >= 3}>
+          <a class="connection-name" href={edge.node.path} data-node-select={edge.node.id}>
+            {edge.node.title}
+          </a>
+          <div class="connection-reason">
+            <span>{edge.node.kind === 'project' && 'Research project · '}{edge.reason}</span>
+            {edge.source && <a class="connection-source" href={edge.source} aria-label={'Evidence for ' + edge.node.title}>Evidence</a>}
+          </div>
+        </li>)}
+      </ul>
+      {group.edges.length > 3 && <button class="more-connections" type="button" data-more-connection={group.edges.length - 3} aria-expanded="false">Show {group.edges.length - 3} more</button>}
+    </section>)}
+  </div>
+</div>
+<style>
+  .connection-details { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 1.2rem clamp(1.4rem, 5vw, 4.5rem); max-width: 64rem; }
+  .connection-focus h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); margin: .2rem 0 .55rem; overflow-wrap: anywhere; }
+  .connection-focus p { max-width: 36ch; margin: 0 0 .45rem; color: var(--muted); font-size: .95rem; }
+  .connection-focus .node-kind { font-size: .82rem; margin: 0; }
+  .connection-focus a { font-size: .9rem; display: inline-flex; min-height: 44px; align-items: center; }
+  .connection-evidence { display: grid; gap: 1.1rem; }
+  .connection-group h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem; font-size: .875rem; color: var(--muted); letter-spacing: 0; }
+  ul { display: grid; gap: .73rem; padding: 0; margin: 0; list-style: none; }
+  .connection-name { font-weight: 650; overflow-wrap: anywhere; }
+  .connection-reason { color: var(--muted); font-size: .9rem; line-height: 1.45; }
+  .connection-source { margin-inline-start: .4rem; }
+  .more-connections { margin-block-start: .35rem; background: none; border: 0; padding: 0; min-height: 44px; text-decoration: underline; color: var(--green); font-size: .9rem; }
+  @media (max-width: 42rem) { .connection-details { grid-template-columns: 1fr; } }
+</style>

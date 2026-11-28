@@ -1,0 +1,110 @@
+---
+import { meetingSchedulerUrl } from '../lib/scheduling';
+---
+<meeting-scheduler>
+  <dialog id="meeting-scheduler" class="meeting-dialog" aria-labelledby="meeting-scheduler-title">
+    <div class="meeting-dialog-head">
+      <h2 id="meeting-scheduler-title">Schedule a meeting</h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <iframe title="Acuity appointment scheduler"></iframe>
+    <div class="meeting-dialog-footer">
+      <a href={meetingSchedulerUrl} target="_blank" rel="noopener">Open in Acuity</a>
+    </div>
+  </dialog>
+</meeting-scheduler>
+
+<script>
+  import { meetingSchedulerUrl } from '../lib/scheduling';
+
+  class MeetingScheduler extends HTMLElement {
+    private events?: AbortController;
+
+    connectedCallback() {
+      if (this.events) return;
+      const dialog = this.querySelector('dialog')!;
+      const frame = this.querySelector('iframe')!;
+      let opener: HTMLElement | undefined;
+
+      this.events = new AbortController();
+      const options = { signal: this.events.signal };
+      document.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
+        const trigger = event.target.closest<HTMLElement>('[data-schedule-trigger]');
+        if (!trigger || dialog.open) return;
+
+        event.preventDefault();
+        opener = trigger;
+        dialog.showModal();
+        if (!frame.hasAttribute('src')) frame.src = meetingSchedulerUrl;
+      }, options);
+      dialog.addEventListener('close', () => {
+        if (opener?.isConnected) {
+          // The viewport can switch between the masthead and the mobile menu while the dialog is open.
+          const target = opener.getClientRects().length ? opener
+            : document.querySelector<HTMLElement>('.mast-menu:not([hidden]), .mast-schedule');
+          target?.focus({ preventScroll: true });
+        }
+        opener = undefined;
+      }, options);
+    }
+
+    disconnectedCallback() {
+      this.events?.abort();
+      this.events = undefined;
+    }
+  }
+
+  if (!customElements.get('meeting-scheduler')) {
+    customElements.define('meeting-scheduler', MeetingScheduler);
+  }
+</script>
+
+<style>
+  .meeting-dialog {
+    inset: 0;
+    margin: auto;
+    inline-size: min(46rem, calc(100% - 1.25rem));
+    block-size: min(46rem, calc(100dvh - 1.25rem));
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .meeting-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .meeting-dialog::backdrop { background: rgb(20 26 22 / .66); }
+  .meeting-dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .15rem 1rem;
+    padding: .35rem clamp(.7rem, 3vw, 1.4rem);
+    border-block-end: 1px solid var(--line);
+  }
+  .meeting-dialog-head h2 {
+    margin: 0;
+    font: 600 clamp(1.1rem, 4vw, 1.45rem)/1.25 var(--sans);
+    letter-spacing: -.025em;
+  }
+  .meeting-dialog-head button {
+    min-block-size: 44px;
+    padding-inline: .35rem;
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    font-size: .875rem;
+  }
+  .meeting-dialog-head button:hover { text-decoration: underline; }
+  .meeting-dialog iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; background: white; }
+  .meeting-dialog-footer {
+    display: flex;
+    justify-content: end;
+    padding-inline: clamp(.7rem, 3vw, 1.4rem);
+    border-block-start: 1px solid var(--line);
+  }
+  .meeting-dialog-footer a { display: inline-flex; align-items: center; min-block-size: 44px; font-size: .875rem; }
+</style>

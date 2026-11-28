@@ -1,0 +1,148 @@
+---
+import { fundingFor } from '../lib/funding';
+
+interface Props { record: string }
+const { record } = Astro.props;
+const sources = fundingFor(record);
+const abbreviations: Record<string, string> = {
+  'National Science Foundation': 'NSF',
+  'Human Language Technology Center of Excellence': 'HLTCOE',
+};
+const agencyNames: Record<string, string> = {
+  DARPA: 'Defense Advanced Research Projects Agency',
+  IARPA: 'Intelligence Advanced Research Projects Activity',
+};
+const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+const formatDate = (date?: string) => date && dateFormat.format(new Date(date));
+---
+{sources.length > 0 && <funding-sources>
+  <ul class="funding-sources" role="list">
+    {sources.map(source => {
+      const agency = abbreviations[source.name] ?? source.name;
+      const label = agency + (source.award ? ' (' + source.award + ')' : source.program ? ' ' + source.program : '');
+      const amount = source.amount === undefined || !source.currency ? undefined :
+        new Intl.NumberFormat('en-US', { style: 'currency', currency: source.currency, maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(source.amount);
+      const details = [
+        ['Funder', agencyNames[source.name] ?? source.name],
+        ['Award title', source.title],
+        ['Award type', source.awardType],
+        ['Amount', amount],
+        ['Start date', formatDate(source.startDate)],
+        [source.spendingEndDate ? 'End date (' + agency + ')' : 'End date', formatDate(source.endDate)],
+        ['Directorate', source.directorate],
+        ['Division', source.division],
+        ['Program', source.program],
+      ] as const;
+      return <li>
+        {source.url ? <a href={source.url}>{label}</a> : <span>{label}</span>}
+        <button type="button" class="funding-info" data-funding-details aria-haspopup="dialog"
+          aria-label={'Funding details for ' + label} title="Funding details" hidden>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="10" cy="10" r="8.1" />
+            <path d="M10 9.3v4.8" stroke-linecap="round" />
+            <circle cx="10" cy="6.5" r=".8" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+        <dialog class="funding-dialog" aria-label={'Funding details for ' + label}>
+          <header class="funding-dialog-head">
+            <h2>{label}</h2>
+            <form method="dialog"><button type="submit" autofocus>Close</button></form>
+          </header>
+          <div class="funding-dialog-body">
+            <dl>
+              {details.map(([key, value]) => value && <Fragment><dt>{key}</dt><dd>{value}</dd></Fragment>)}
+              {source.spendingEndDate && <><dt>End date (USAspending)</dt><dd>
+                {source.spendingUrl ? <a href={source.spendingUrl}>{formatDate(source.spendingEndDate)}</a> : formatDate(source.spendingEndDate)}
+              </dd></>}
+            </dl>
+            {source.url && <p class="funding-dialog-link"><a href={source.url}>{source.award ? 'View award record' : 'View funding source'}</a></p>}
+          </div>
+        </dialog>
+      </li>;
+    })}
+  </ul>
+</funding-sources>}
+<script>
+  class FundingSources extends HTMLElement {
+    connectedCallback() {
+      for (const trigger of this.querySelectorAll<HTMLButtonElement>('[data-funding-details]')) {
+        const dialog = trigger.closest('li')?.querySelector('dialog');
+        if (!dialog || typeof dialog.showModal !== 'function') continue;
+        trigger.onclick = () => dialog.showModal();
+        dialog.onclose = () => {
+          if (trigger.isConnected) trigger.focus({ preventScroll: true });
+        };
+        trigger.hidden = false;
+      }
+    }
+  }
+
+  if (!customElements.get('funding-sources')) {
+    customElements.define('funding-sources', FundingSources);
+  }
+</script>
+<style>
+  funding-sources { display: block; }
+  .funding-sources { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
+  .funding-sources li { display: flex; align-items: center; gap: .15rem; min-width: 0; }
+  .funding-info {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+  }
+  .funding-info:hover { color: var(--green); }
+  .funding-info svg { display: block; }
+  .funding-dialog {
+    inset: 0;
+    margin: auto;
+    width: min(34rem, calc(100% - 1.25rem));
+    max-height: calc(100dvh - 1.25rem);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .funding-dialog[open] { display: flex; flex-direction: column; }
+  .funding-dialog::backdrop { background: rgb(20 26 22 / .66); }
+  .funding-dialog-head {
+    display: flex;
+    flex: none;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: .35rem clamp(.8rem, 4vw, 1.3rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .funding-dialog-head h2 { margin: 0; font: 600 1.22rem/1.2 var(--sans); letter-spacing: -.025em; }
+  .funding-dialog-head button {
+    min-height: 44px;
+    padding: 0 .3rem;
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    font-size: .875rem;
+  }
+  .funding-dialog-head button:hover { text-decoration: underline; }
+  .funding-dialog-body {
+    padding: 1rem clamp(.8rem, 4vw, 1.3rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-size: .94rem;
+  }
+  .funding-dialog dl { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: .45rem .9rem; margin: 0; }
+  .funding-dialog dt { color: var(--muted); font-weight: 550; }
+  .funding-dialog dd { margin: 0; overflow-wrap: anywhere; }
+  .funding-dialog .funding-dialog-link { margin: 1rem 0 0; }
+  @media (max-width: 27rem) {
+    .funding-dialog dl { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+    .funding-dialog dd + dt { margin-top: .4rem; }
+  }
+</style>

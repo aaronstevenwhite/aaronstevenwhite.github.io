@@ -4,6 +4,11 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      revision:
+        type: string
+        description: Commit to publish after a successful metadata refresh
 
 permissions:
   contents: read
@@ -16,20 +21,32 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision || github.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run metadata:check
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - name: Verify the launch artifact
+        run: |
+          test "$(cat dist/CNAME)" = aaronstevenwhite.io
+          test ! -e dist/notes
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin "$GITHUB_REF" | cut -f1)"
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
   deploy:
+    if: github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
     needs: build
     runs-on: ubuntu-latest
     environment:

@@ -1,0 +1,19 @@
+---
+interface Props { active?: 'catalogue' | 'connections' | 'languages' }
+const { active } = Astro.props;
+const views = [
+  { id: 'catalogue', title: 'Catalogue', path: '/code/' },
+  { id: 'connections', title: 'Connections', path: '/code/connections/' },
+  { id: 'languages', title: 'Languages', path: '/code/languages/' },
+];
+---
+<nav class="code-views" aria-label="Explore code">
+  {views.map(view =>
+    <a href={view.path} aria-current={active === view.id ? 'page' : undefined}>{view.title}</a>
+  )}
+</nav>
+<style>
+  .code-views { display: flex; gap: .25rem clamp(1rem, 4vw, 2rem); flex-wrap: wrap; margin-block: -.4rem 1.25rem; }
+  a { display: inline-flex; min-height: 44px; align-items: center; font-size: .93rem; }
+  a[aria-current="page"] { color: var(--ink); font-weight: 650; text-decoration-color: var(--index-mark); }
+</style>

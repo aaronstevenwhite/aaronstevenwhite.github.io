@@ -1,0 +1,53 @@
+# Reusable public libraries, SDKs, frameworks, and schema packages.
+# Add the canonical GitHub owner/repository after verifying the reusable package.
+libraries:
+  - aaronstevenwhite/arcweight
+  - aaronstevenwhite/spectrans
+  - decompositional-semantics-initiative/decomp
+  - FACTSlab/bead
+  - FACTSlab/glazing
+  - idiolect-dev/idiolect
+  - layers-pub/lairs
+  - layers-pub/layers
+  - logical-form-induction/lofi
+  - panproto/didactic
+  - panproto/panproto
+  - panproto/panproto-swift
+  - probabilistic-dynamic-semantics/pds
+  - quivers-dev/quivers
+  - slopit/slopit
+
+applications:
+  - parafovea/fovea
+  - panproto/protolab
+  - idiolect-dev/fieldwork
+  - connotate/connotate
+
+side_projects:
+  - chive-pub/chive
+  - gray-card/hypo
+  - id: gray-card
+    title: Gray Card
+    website: https://graycard.app/
+    description: A scene-referred RAW photo editor for film and digital photography.
+
+mirrors:
+  panproto/panproto-swift: panproto/panproto
+
+projects:
+  - repo: decompositional-semantics-initiative/decomp
+    project: decomp
+    reason: The project lists the toolkit as a research product.
+    source: https://factslab.io/projects/decomp/
+  - repo: layers-pub/layers
+    project: supermereo
+    reason: The aspect dataset is published as Layers records.
+    source: https://factslab.io/data/aspect-is-not-fixed/
+  - repo: logical-form-induction/lofi
+    project: lofi
+    reason: The project organization publishes its logical-form induction framework here.
+    source: https://github.com/logical-form-induction/lofi
+  - repo: probabilistic-dynamic-semantics/pds
+    project: pds
+    reason: The library implements the Probabilistic Dynamic Semantics framework.
+    source: https://github.com/probabilistic-dynamic-semantics/pds#readme

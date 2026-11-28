@@ -1,0 +1,2504 @@
+{
+  "account": "aaronstevenwhite",
+  "organizationsChecked": 19,
+  "repositories": [
+    {
+      "id": "aaronstevenwhite/aaronstevenwhite.github.io",
+      "url": "https://github.com/aaronstevenwhite/aaronstevenwhite.github.io",
+      "description": "My personal website.",
+      "language": "TeX",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": "https://aaronstevenwhite.io",
+      "updated": "2026-08-31T13:37:39Z",
+      "size": 372986,
+      "defaultBranch": "master",
+      "languages": {
+        "TeX": 217646,
+        "Astro": 179590,
+        "TypeScript": 8640,
+        "CSS": 7211,
+        "JavaScript": 152
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/aaronstevenwhite.github.io/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/arcweight",
+      "url": "https://github.com/aaronstevenwhite/arcweight",
+      "description": "A high-performance Rust library for weighted finite-state transducers with comprehensive semiring support.",
+      "language": "Rust",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "Apache-2.0",
+      "homepage": "",
+      "updated": "2026-03-30T09:18:25Z",
+      "size": 148615,
+      "defaultBranch": "main",
+      "languages": {
+        "Rust": 2660213,
+        "Python": 60471,
+        "Shell": 12110
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/arcweight/blob/main/README.md"
+        },
+        {
+          "file": "Cargo.toml",
+          "url": "https://github.com/aaronstevenwhite/arcweight/blob/main/Cargo.toml"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Finite-state methods",
+          "term": "finite-state transducers",
+          "url": "https://github.com/aaronstevenwhite/arcweight/blob/main/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/ComplementCoercion",
+      "url": "https://github.com/aaronstevenwhite/ComplementCoercion",
+      "description": "replication of McElree et al. 2001",
+      "language": "JavaScript",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2014-01-21T16:25:50Z",
+      "size": 1129,
+      "defaultBranch": "master",
+      "languages": {
+        "JavaScript": 31460,
+        "Python": 7933,
+        "R": 2418
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/ComplementCoercion/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/concrete",
+      "url": "https://github.com/aaronstevenwhite/concrete",
+      "description": "Thrift definitions, making HLT data specifications concrete",
+      "language": "Thrift",
+      "topics": [],
+      "fork": true,
+      "archived": false,
+      "license": "NOASSERTION",
+      "homepage": "",
+      "updated": "2023-02-02T17:25:07Z",
+      "size": 578,
+      "defaultBranch": "main",
+      "languages": {
+        "Thrift": 113622,
+        "Dockerfile": 2565,
+        "Python": 1052
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/concrete/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/decomp",
+      "url": "https://github.com/aaronstevenwhite/decomp",
+      "description": "The Universal Decompositional Semantics (UDS) dataset and the Decomp toolkit",
+      "language": "Python",
+      "topics": [],
+      "fork": true,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2021-03-17T22:35:07Z",
+      "size": 49141,
+      "defaultBranch": "master",
+      "languages": {
+        "Python": 301401,
+        "Dockerfile": 203
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/decomp/blob/master/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Semantic annotation",
+          "term": "Decompositional Semantics",
+          "url": "https://github.com/aaronstevenwhite/decomp/blob/master/README.md"
+        },
+        {
+          "label": "Syntax and parsing",
+          "term": "Universal Dependencies",
+          "url": "https://github.com/aaronstevenwhite/decomp/blob/master/README.md"
+        }
+      ],
+      "references": [
+        {
+          "repo": "decompositional-semantics-initiative/decomp",
+          "url": "https://github.com/aaronstevenwhite/decomp/blob/master/README.md"
+        }
+      ]
+    },
+    {
+      "id": "aaronstevenwhite/ibex",
+      "url": "https://github.com/aaronstevenwhite/ibex",
+      "description": "A modification of Alex Drummond's ibex for running experiments directly on Mechanical Turk",
+      "language": "JavaScript",
+      "topics": [],
+      "fork": true,
+      "archived": false,
+      "license": "NOASSERTION",
+      "homepage": "",
+      "updated": "2019-03-05T17:36:15Z",
+      "size": 1910,
+      "defaultBranch": "master",
+      "languages": {
+        "JavaScript": 188349,
+        "Python": 76967,
+        "HTML": 12682,
+        "CSS": 5677,
+        "Shell": 1122
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/ibex/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/ImplicativeExperiments",
+      "url": "https://github.com/aaronstevenwhite/ImplicativeExperiments",
+      "description": "Materials, data, and analyses for experiments investigating the entailment properties of implicative verbs",
+      "language": "HTML",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": "",
+      "updated": "2016-10-26T11:34:26Z",
+      "size": 2361,
+      "defaultBranch": "master",
+      "languages": {
+        "HTML": 56360,
+        "Python": 40504,
+        "R": 11663
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/ImplicativeExperiments/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/intro-to-cl",
+      "url": "https://github.com/aaronstevenwhite/intro-to-cl",
+      "description": "A course introducing computational linguistics to advanced undergraduates and early graduate students in linguistics.",
+      "language": "Roff",
+      "topics": [
+        "computational-linguistics",
+        "formal-language-theory"
+      ],
+      "fork": false,
+      "archived": false,
+      "license": "CC-BY-SA-4.0",
+      "homepage": "http://aaronstevenwhite.io/intro-to-cl/",
+      "updated": "2026-08-31T13:36:16Z",
+      "size": 15403,
+      "defaultBranch": "main",
+      "languages": {
+        "Roff": 3865710,
+        "Jupyter Notebook": 390575,
+        "TeX": 33330,
+        "Lua": 23925,
+        "Python": 10873,
+        "JavaScript": 3957,
+        "CSS": 1334,
+        "Dockerfile": 915
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/intro-to-cl/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Logical forms",
+          "term": "Logical Form",
+          "url": "https://github.com/aaronstevenwhite/intro-to-cl/blob/main/README.md"
+        },
+        {
+          "label": "Syntax and parsing",
+          "term": "syntactic parsing",
+          "url": "https://github.com/aaronstevenwhite/intro-to-cl/blob/main/README.md"
+        }
+      ],
+      "references": [
+        {
+          "repo": "aaronstevenwhite/representation-learning-course",
+          "url": "https://github.com/aaronstevenwhite/intro-to-cl/blob/main/README.md"
+        }
+      ]
+    },
+    {
+      "id": "aaronstevenwhite/MainClauseModel",
+      "url": "https://github.com/aaronstevenwhite/MainClauseModel",
+      "description": "Implementation of White, Hacquard, & Lidz's (2017) model of syntactic bootstrapping",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2017-10-06T12:15:37Z",
+      "size": 478,
+      "defaultBranch": "master",
+      "languages": {
+        "Python": 23029,
+        "R": 4618
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/MainClauseModel/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/nlp-in-ling",
+      "url": "https://github.com/aaronstevenwhite/nlp-in-ling",
+      "description": "Natural Language Processing Research in North American Linguistics Departments",
+      "language": null,
+      "topics": [],
+      "fork": true,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2022-07-18T13:15:23Z",
+      "size": 32,
+      "defaultBranch": "main",
+      "languages": {},
+      "sources": [],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/NonnegativeProjectionModel",
+      "url": "https://github.com/aaronstevenwhite/NonnegativeProjectionModel",
+      "description": "Implements White's (2015) non-negative projection model of syntactic bootstrapping.",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": "",
+      "updated": "2015-11-14T13:15:11Z",
+      "size": 184,
+      "defaultBranch": "master",
+      "languages": {
+        "Python": 49743
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/NonnegativeProjectionModel/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/PartialControlExperiments",
+      "url": "https://github.com/aaronstevenwhite/PartialControlExperiments",
+      "description": "Materials, data, and analysis scripts for three acceptability judgment experiments on partial control",
+      "language": "JavaScript",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2014-01-23T13:04:23Z",
+      "size": 756,
+      "defaultBranch": "master",
+      "languages": {
+        "JavaScript": 63500,
+        "Python": 16381,
+        "R": 16134
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/PartialControlExperiments/blob/master/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Linguistic experiments",
+          "term": "judgment experiments",
+          "url": "https://github.com/aaronstevenwhite/PartialControlExperiments/blob/master/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/ProjectionExperiments",
+      "url": "https://github.com/aaronstevenwhite/ProjectionExperiments",
+      "description": "Materials, data, and analyses for experiments investigating the syntax-semantics of propositional attitude verbs",
+      "language": "JavaScript",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2015-09-23T17:09:10Z",
+      "size": 1984,
+      "defaultBranch": "master",
+      "languages": {
+        "JavaScript": 629154,
+        "HTML": 92301,
+        "Python": 66773,
+        "R": 6227
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/ProjectionExperiments/blob/master/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Linguistic experiments",
+          "term": "judgment experiment",
+          "url": "https://github.com/aaronstevenwhite/ProjectionExperiments/blob/master/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/representation-learning-course",
+      "url": "https://github.com/aaronstevenwhite/representation-learning-course",
+      "description": "A course on representation learning for syntactic and semantic theory taught at the 2023 LSA Institute at UMass, Amherst.",
+      "language": "Jupyter Notebook",
+      "topics": [
+        "bayesian-inference",
+        "computational-linguistics",
+        "machine-learning",
+        "representation-learning",
+        "semantic-theory",
+        "syntactic-theory"
+      ],
+      "fork": false,
+      "archived": false,
+      "license": "CC-BY-SA-4.0",
+      "homepage": "http://aaronstevenwhite.io/representation-learning-course/",
+      "updated": "2023-08-02T16:38:22Z",
+      "size": 16933,
+      "defaultBranch": "main",
+      "languages": {
+        "Jupyter Notebook": 9201434,
+        "TeX": 58540,
+        "Stan": 55602,
+        "Lua": 6090,
+        "JavaScript": 3957,
+        "CSS": 1084,
+        "Dockerfile": 241
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/representation-learning-course/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Semantic annotation",
+          "term": "Decompositional Semantics",
+          "url": "https://github.com/aaronstevenwhite/representation-learning-course/blob/main/README.md"
+        },
+        {
+          "label": "Annotation tools",
+          "term": "corpus annotation",
+          "url": "https://github.com/aaronstevenwhite/representation-learning-course/blob/main/README.md"
+        },
+        {
+          "label": "Logical forms",
+          "term": "Logical Form",
+          "url": "https://github.com/aaronstevenwhite/representation-learning-course/blob/main/README.md"
+        }
+      ],
+      "references": [
+        {
+          "repo": "decompositional-semantics-initiative/decomp",
+          "url": "https://github.com/aaronstevenwhite/representation-learning-course/blob/main/README.md"
+        }
+      ]
+    },
+    {
+      "id": "aaronstevenwhite/role-anchored-inferences",
+      "url": "https://github.com/aaronstevenwhite/role-anchored-inferences",
+      "description": null,
+      "language": null,
+      "topics": [],
+      "fork": true,
+      "archived": false,
+      "license": null,
+      "homepage": "",
+      "updated": "2023-02-01T14:21:56Z",
+      "size": 760,
+      "defaultBranch": "main",
+      "languages": {},
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/role-anchored-inferences/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/salt34",
+      "url": "https://github.com/aaronstevenwhite/salt34",
+      "description": "Website for SALT34 at the University of Rochester",
+      "language": "SCSS",
+      "topics": [],
+      "fork": true,
+      "archived": false,
+      "license": null,
+      "homepage": "https://saltconf.github.io/salt34",
+      "updated": "2023-12-01T20:42:30Z",
+      "size": 12864,
+      "defaultBranch": "master",
+      "languages": {
+        "SCSS": 11174,
+        "TeX": 8173,
+        "HTML": 2109
+      },
+      "sources": [],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/saltconf.github.io",
+      "url": "https://github.com/aaronstevenwhite/saltconf.github.io",
+      "description": "A permanent location for information about current and past SALTs",
+      "language": "HTML",
+      "topics": [],
+      "fork": true,
+      "archived": false,
+      "license": null,
+      "homepage": "https://saltconf.github.io",
+      "updated": "2023-09-24T13:28:38Z",
+      "size": 6312,
+      "defaultBranch": "master",
+      "languages": {
+        "HTML": 65752,
+        "CSS": 13826
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/saltconf.github.io/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/SemanticProtoRoleLinkingModel",
+      "url": "https://github.com/aaronstevenwhite/SemanticProtoRoleLinkingModel",
+      "description": "Implementation of the Semantic Proto-Role Linking Model (SPROLIM)",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "",
+      "updated": "2017-04-02T12:53:00Z",
+      "size": 24,
+      "defaultBranch": "master",
+      "languages": {
+        "Python": 52320
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/SemanticProtoRoleLinkingModel/blob/master/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Semantic annotation",
+          "term": "Semantic Proto-Role",
+          "url": "https://github.com/aaronstevenwhite/SemanticProtoRoleLinkingModel/blob/master/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/SpatialHumanSimulationExperiments",
+      "url": "https://github.com/aaronstevenwhite/SpatialHumanSimulationExperiments",
+      "description": "Extremely large-scale human simulation paradigm studies investigating how the semantic information that is carried by a word's linguistic contexts is modulated by the kind of nonlinguistic context that word is used in.",
+      "language": "Jupyter Notebook",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": "",
+      "updated": "2017-05-05T19:49:35Z",
+      "size": 13743,
+      "defaultBranch": "master",
+      "languages": {
+        "Jupyter Notebook": 981333,
+        "Python": 47024,
+        "HTML": 22228,
+        "R": 13311,
+        "JavaScript": 7049
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/SpatialHumanSimulationExperiments/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/spectrans",
+      "url": "https://github.com/aaronstevenwhite/spectrans",
+      "description": "Modular spectral transformer implementations in PyTorch with Fourier, wavelet, and other frequency-domain operations for efficient sequence modeling.",
+      "language": "Python",
+      "topics": [
+        "deep-learning",
+        "fft",
+        "neural-networks",
+        "pytorch",
+        "sequence-modeling",
+        "spectral-methods",
+        "transformers",
+        "wavelets"
+      ],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "",
+      "updated": "2025-09-21T16:59:47Z",
+      "size": 620,
+      "defaultBranch": "main",
+      "languages": {
+        "Python": 1203262
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/spectrans/blob/main/README.md"
+        },
+        {
+          "file": "pyproject.toml",
+          "url": "https://github.com/aaronstevenwhite/spectrans/blob/main/pyproject.toml"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Sequence modeling",
+          "term": "Spectral Transformers",
+          "url": "https://github.com/aaronstevenwhite/spectrans/blob/main/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/stats-in-ling",
+      "url": "https://github.com/aaronstevenwhite/stats-in-ling",
+      "description": "Fall 2026 Statistical Methods in Linguistics course notes and slides",
+      "language": "Jupyter Notebook",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2026-11-21T00:01:25Z",
+      "size": 90761,
+      "defaultBranch": "main",
+      "languages": {
+        "Jupyter Notebook": 268912,
+        "R": 62540,
+        "TeX": 47082,
+        "Python": 37075,
+        "CSS": 7886,
+        "Shell": 3943,
+        "Stan": 2268,
+        "Lua": 194
+      },
+      "sources": [],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "Angle-Basin/angle-basin.github.io",
+      "url": "https://github.com/Angle-Basin/angle-basin.github.io",
+      "description": null,
+      "language": "HTML",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2026-09-06T19:40:04Z",
+      "size": 122969,
+      "defaultBranch": "main",
+      "languages": {
+        "HTML": 25049,
+        "TypeScript": 19495,
+        "GLSL": 6327
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/Angle-Basin/angle-basin.github.io/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "chive-pub/chive",
+      "url": "https://github.com/chive-pub/chive",
+      "description": "Decentralized eprints on ATProto",
+      "language": "TypeScript",
+      "topics": [
+        "atprotocol",
+        "eprints",
+        "open-science",
+        "preprints"
+      ],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "https://chive.pub",
+      "updated": "2026-11-23T06:40:27Z",
+      "size": 9723,
+      "defaultBranch": "main",
+      "languages": {
+        "TypeScript": 15536162,
+        "Shell": 43878,
+        "JavaScript": 42147,
+        "Dockerfile": 7955,
+        "CSS": 5566,
+        "Cypher": 4813,
+        "HTML": 3892,
+        "Go Template": 3121
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/chive-pub/chive/blob/main/README.md"
+        },
+        {
+          "file": "package.json",
+          "url": "https://github.com/chive-pub/chive/blob/main/package.json"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "ATProto",
+          "url": "https://github.com/chive-pub/chive/blob/main/README.md"
+        },
+        {
+          "label": "Research publishing",
+          "term": "eprints",
+          "url": "https://github.com/chive-pub/chive/blob/main/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "connotate/connotate",
+      "url": "https://github.com/connotate/connotate",
+      "description": "A flexible framework for text annotation built on a hardened data model.",
+      "language": "TypeScript",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": "",
+      "updated": "2024-05-18T01:04:27Z",
+      "size": 46339,
+      "defaultBranch": "master",
+      "languages": {
+        "TypeScript": 303048,
+        "SCSS": 40937,
+        "Python": 20690,
+        "Thrift": 7916,
+        "HTML": 5375,
+        "Shell": 2091,
+        "CSS": 366
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/connotate/connotate/blob/master/README.md"
+        },
+        {
+          "file": "package.json",
+          "url": "https://github.com/connotate/connotate/blob/master/package.json"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "cospan-dev/cospan",
+      "url": "https://github.com/cospan-dev/cospan",
+      "description": "Schematic version control platform on ATProto.",
+      "language": "Rust",
+      "topics": [
+        "atproto",
+        "schema",
+        "version-control",
+        "versioning"
+      ],
+      "fork": false,
+      "archived": false,
+      "license": "AGPL-3.0",
+      "homepage": "https://cospan.dev",
+      "updated": "2026-04-26T18:52:35Z",
+      "size": 1289,
+      "defaultBranch": "main",
+      "languages": {
+        "Rust": 805991,
+        "Svelte": 265032,
+        "TypeScript": 93797,
+        "Shell": 7316,
+        "CSS": 3582,
+        "Dockerfile": 2186,
+        "HTML": 666,
+        "JavaScript": 169
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/cospan-dev/cospan/blob/main/README.md"
+        },
+        {
+          "file": "Cargo.toml",
+          "url": "https://github.com/cospan-dev/cospan/blob/main/Cargo.toml"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "ATProto",
+          "url": "https://github.com/cospan-dev/cospan/blob/main/README.md"
+        }
+      ],
+      "references": [
+        {
+          "repo": "panproto/panproto",
+          "url": "https://github.com/cospan-dev/cospan/blob/main/README.md"
+        }
+      ]
+    },
+    {
+      "id": "decompositional-semantics-initiative/decomp",
+      "url": "https://github.com/decompositional-semantics-initiative/decomp",
+      "description": "The Universal Decompositional Semantics (UDS) dataset and the Decomp toolkit",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2025-08-15T14:45:10Z",
+      "size": 59547,
+      "defaultBranch": "master",
+      "languages": {
+        "Python": 875248,
+        "Dockerfile": 511
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/decompositional-semantics-initiative/decomp/blob/master/README.md"
+        },
+        {
+          "file": "pyproject.toml",
+          "url": "https://github.com/decompositional-semantics-initiative/decomp/blob/master/pyproject.toml"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Semantic annotation",
+          "term": "Decompositional Semantics",
+          "url": "https://github.com/decompositional-semantics-initiative/decomp/blob/master/README.md"
+        },
+        {
+          "label": "Syntax and parsing",
+          "term": "Universal Dependencies",
+          "url": "https://github.com/decompositional-semantics-initiative/decomp/blob/master/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "decompositional-semantics-initiative/decompositional-semantics-initiative.github.io",
+      "url": "https://github.com/decompositional-semantics-initiative/decompositional-semantics-initiative.github.io",
+      "description": "The Decompositional Semantics Initiative website",
+      "language": "SCSS",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "http://decomp.io",
+      "updated": "2025-07-24T15:45:01Z",
+      "size": 84063,
+      "defaultBranch": "master",
+      "languages": {
+        "SCSS": 24403,
+        "HTML": 21666,
+        "CSS": 18248,
+        "JavaScript": 12482,
+        "Ruby": 685
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/decompositional-semantics-initiative/decompositional-semantics-initiative.github.io/blob/master/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Semantic annotation",
+          "term": "Decompositional Semantics",
+          "url": "https://github.com/decompositional-semantics-initiative/decompositional-semantics-initiative.github.io/blob/master/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "decompositional-semantics-initiative/DNC",
+      "url": "https://github.com/decompositional-semantics-initiative/DNC",
+      "description": "Diverse Natural Language Inference Collection - NLI dataset that can used to evaluate how well models perform distinct types of reasoning (EMNLP 2018)",
+      "language": "Python",
+      "topics": [
+        "computational-semantics",
+        "emnlp2018",
+        "natural-language-inference",
+        "natural-language-processing"
+      ],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": "http://decomp.io/projects/diverse-natural-language-inference/",
+      "updated": "2021-02-10T03:12:45Z",
+      "size": 40448,
+      "defaultBranch": "master",
+      "languages": {
+        "Python": 1610
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/decompositional-semantics-initiative/DNC/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "decompositional-semantics-initiative/improved-ParaBank-rewriter",
+      "url": "https://github.com/decompositional-semantics-initiative/improved-ParaBank-rewriter",
+      "description": "Improved ParaBank Rewriter",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "Apache-2.0",
+      "homepage": null,
+      "updated": "2020-01-22T20:06:27Z",
+      "size": 522,
+      "defaultBranch": "master",
+      "languages": {
+        "Python": 11380,
+        "Shell": 507
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/decompositional-semantics-initiative/improved-ParaBank-rewriter/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "decompositional-semantics-initiative/ParaBank-Eval-Data",
+      "url": "https://github.com/decompositional-semantics-initiative/ParaBank-Eval-Data",
+      "description": null,
+      "language": "HTML",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2019-02-28T16:03:02Z",
+      "size": 697,
+      "defaultBranch": "master",
+      "languages": {
+        "HTML": 33104
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/decompositional-semantics-initiative/ParaBank-Eval-Data/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "decompositional-semantics-initiative/ParaBank-rewriter",
+      "url": "https://github.com/decompositional-semantics-initiative/ParaBank-rewriter",
+      "description": "Rewriter",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": "http://decomp.io/projects/parabank/",
+      "updated": "2019-04-12T17:20:41Z",
+      "size": 666,
+      "defaultBranch": "master",
+      "languages": {
+        "Python": 5096,
+        "Shell": 546
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/decompositional-semantics-initiative/ParaBank-rewriter/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "FACTSlab/bead",
+      "url": "https://github.com/FACTSlab/bead",
+      "description": "A Python framework for constructing, deploying, and analyzing large-scale linguistic judgment experiments with active learning.",
+      "language": "Python",
+      "topics": [
+        "active-learning",
+        "behavioral-experiments",
+        "linguistics"
+      ],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "https://factslab.io/bead/",
+      "updated": "2026-11-25T15:43:51Z",
+      "size": 15363,
+      "defaultBranch": "main",
+      "languages": {
+        "Python": 5178638,
+        "TypeScript": 220530,
+        "JavaScript": 57983,
+        "Makefile": 25145,
+        "CSS": 7621,
+        "Shell": 3567,
+        "HTML": 2178
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/FACTSlab/bead/blob/main/README.md"
+        },
+        {
+          "file": "pyproject.toml",
+          "url": "https://github.com/FACTSlab/bead/blob/main/pyproject.toml"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "ATProto",
+          "url": "https://github.com/FACTSlab/bead/blob/main/README.md"
+        },
+        {
+          "label": "Linguistic experiments",
+          "term": "judgment experiments",
+          "url": "https://github.com/FACTSlab/bead/blob/main/README.md"
+        },
+        {
+          "label": "Logical forms",
+          "term": "Logical Form",
+          "url": "https://github.com/FACTSlab/bead/blob/main/README.md"
+        }
+      ],
+      "references": [
+        {
+          "repo": "FACTSlab/glazing",
+          "url": "https://github.com/FACTSlab/bead/blob/main/README.md"
+        }
+      ]
+    },
+    {
+      "id": "FACTSlab/factslab.github.io",
+      "url": "https://github.com/FACTSlab/factslab.github.io",
+      "description": "The website for FACTS.lab at UR.",
+      "language": "TeX",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": "http://factslab.io",
+      "updated": "2026-03-19T19:34:58Z",
+      "size": 77019,
+      "defaultBranch": "master",
+      "languages": {
+        "TeX": 92263,
+        "SCSS": 25503,
+        "HTML": 21712,
+        "JavaScript": 7711,
+        "Ruby": 942
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/FACTSlab/factslab.github.io/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "FACTSlab/FAMuS",
+      "url": "https://github.com/FACTSlab/FAMuS",
+      "description": "FAMuS -- Frames Across Multiple Sources.",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "CC-BY-SA-4.0",
+      "homepage": null,
+      "updated": "2024-07-05T14:20:56Z",
+      "size": 50455,
+      "defaultBranch": "main",
+      "languages": {
+        "Python": 246255,
+        "Shell": 8769
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/FACTSlab/FAMuS/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Event extraction",
+          "term": "Event Extraction",
+          "url": "https://github.com/FACTSlab/FAMuS/blob/main/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "FACTSlab/glazing",
+      "url": "https://github.com/FACTSlab/glazing",
+      "description": "Unified data models and interfaces for syntactic and semantic frame ontologies.",
+      "language": "Python",
+      "topics": [
+        "computational-linguistics",
+        "framenet",
+        "lexicon",
+        "linguistics",
+        "nlp",
+        "propbank",
+        "semantic-roles",
+        "verbnet",
+        "word-sense",
+        "wordnet"
+      ],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "",
+      "updated": "2026-07-21T15:38:33Z",
+      "size": 929,
+      "defaultBranch": "main",
+      "languages": {
+        "Python": 2004212,
+        "Dockerfile": 1097
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/FACTSlab/glazing/blob/main/README.md"
+        },
+        {
+          "file": "pyproject.toml",
+          "url": "https://github.com/FACTSlab/glazing/blob/main/pyproject.toml"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "FACTSlab/grove-white-factivity",
+      "url": "https://github.com/FACTSlab/grove-white-factivity",
+      "description": "Code and data for Grove and White 2024b.",
+      "language": "Stan",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "",
+      "updated": "2025-05-10T16:51:37Z",
+      "size": 908,
+      "defaultBranch": "main",
+      "languages": {
+        "Stan": 218831,
+        "R": 56393,
+        "Nix": 1487
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/FACTSlab/grove-white-factivity/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "FACTSlab/repo",
+      "url": "https://github.com/FACTSlab/repo",
+      "description": "Datasets of the FACTS.lab at the University of Rochester",
+      "language": "HTML",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": "https://repo.factslab.io",
+      "updated": "2026-11-25T22:21:22Z",
+      "size": 21,
+      "defaultBranch": "main",
+      "languages": {
+        "HTML": 927
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/FACTSlab/repo/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "gray-card/gray-card.github.io",
+      "url": "https://github.com/gray-card/gray-card.github.io",
+      "description": "The landing page for Gray Card and Hypo.",
+      "language": "HTML",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2026-07-15T15:00:43Z",
+      "size": 153,
+      "defaultBranch": "main",
+      "languages": {
+        "HTML": 8046
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/gray-card/gray-card.github.io/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "gray-card/hypo",
+      "url": "https://github.com/gray-card/hypo",
+      "description": "A client-side app for organizing your photography gear, workflows, and photos on atproto.",
+      "language": "TypeScript",
+      "topics": [
+        "atproto",
+        "photography"
+      ],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "https://hypo.graycard.app",
+      "updated": "2026-11-23T16:58:03Z",
+      "size": 15582,
+      "defaultBranch": "main",
+      "languages": {
+        "CSS": 150695,
+        "HTML": 9579,
+        "JavaScript": 1509947,
+        "Python": 6783,
+        "TypeScript": 1818273
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/gray-card/hypo/blob/main/README.md"
+        },
+        {
+          "file": "package.json",
+          "url": "https://github.com/gray-card/hypo/blob/main/package.json"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "atproto",
+          "url": "https://github.com/gray-card/hypo/blob/main/README.md"
+        }
+      ],
+      "references": [],
+      "sourceLanguages": {
+        "CSS": 150695,
+        "HTML": 9579,
+        "JavaScript": 1509947,
+        "Python": 6783,
+        "TypeScript": 1409211
+      },
+      "languageAudit": {
+        "tree": "a410bc4cb3c09a2beb2cc788ba10dd5573ef4b7b",
+        "rules": "a967676811949f6fcd1c52a85199ac3d88028009a7e07251071e2ed598f54821"
+      }
+    },
+    {
+      "id": "gray-card/model-assets",
+      "url": "https://github.com/gray-card/model-assets",
+      "description": "Audited runtime model artifacts for Gray Card",
+      "language": null,
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2026-07-25T14:13:27Z",
+      "size": 18,
+      "defaultBranch": "main",
+      "languages": {},
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/gray-card/model-assets/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "idiolect-dev/fieldwork",
+      "url": "https://github.com/idiolect-dev/fieldwork",
+      "description": "A workshop for community schema curation on atproto",
+      "language": "TypeScript",
+      "topics": [
+        "idiolect",
+        "panproto",
+        "protocol",
+        "schema"
+      ],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "https://idiolect.dev/fieldwork/",
+      "updated": "2026-09-18T20:37:02Z",
+      "size": 830,
+      "defaultBranch": "main",
+      "languages": {
+        "TypeScript": 497582,
+        "Rust": 47741,
+        "CSS": 18830,
+        "HTML": 8586,
+        "Shell": 638,
+        "JavaScript": 443
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/idiolect-dev/fieldwork/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "atproto",
+          "url": "https://github.com/idiolect-dev/fieldwork/blob/main/README.md"
+        }
+      ],
+      "references": [
+        {
+          "repo": "idiolect-dev/idiolect",
+          "url": "https://github.com/idiolect-dev/fieldwork/blob/main/README.md"
+        },
+        {
+          "repo": "panproto/panproto",
+          "url": "https://github.com/idiolect-dev/fieldwork/blob/main/README.md"
+        }
+      ]
+    },
+    {
+      "id": "idiolect-dev/idiolect",
+      "url": "https://github.com/idiolect-dev/idiolect",
+      "description": "Mutual intelligibility for schema idiolects.",
+      "language": "Rust",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "https://idiolect.dev",
+      "updated": "2026-11-25T14:53:59Z",
+      "size": 2744,
+      "defaultBranch": "main",
+      "languages": {
+        "Dockerfile": 3455,
+        "JavaScript": 3269,
+        "Nickel": 14046,
+        "Python": 14770,
+        "Rust": 2055103,
+        "Shell": 4251,
+        "TypeScript": 140061
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/idiolect-dev/idiolect/blob/main/README.md"
+        },
+        {
+          "file": "Cargo.toml",
+          "url": "https://github.com/idiolect-dev/idiolect/blob/main/Cargo.toml"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "ATProto",
+          "url": "https://github.com/idiolect-dev/idiolect/blob/main/README.md"
+        }
+      ],
+      "references": [
+        {
+          "repo": "panproto/panproto",
+          "url": "https://github.com/idiolect-dev/idiolect/blob/main/README.md"
+        }
+      ],
+      "sourceLanguages": {
+        "Dockerfile": 3455,
+        "JavaScript": 3269,
+        "Nickel": 14046,
+        "Python": 14770,
+        "Rust": 1668249,
+        "Shell": 4251,
+        "TypeScript": 25460
+      },
+      "languageAudit": {
+        "tree": "ac7dab1ce2133e17fec4b51b7b1cd3fd84cdb163",
+        "rules": "b1605dcec165cd22a9f3376e96c25412b6e4b382969cddcf13d62e1882814c11"
+      }
+    },
+    {
+      "id": "idiolect-dev/idiolect-dev.github.io",
+      "url": "https://github.com/idiolect-dev/idiolect-dev.github.io",
+      "description": "Landing page for idiolect.dev",
+      "language": "HTML",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2026-09-18T19:53:00Z",
+      "size": 4858,
+      "defaultBranch": "main",
+      "languages": {
+        "HTML": 3032357,
+        "JavaScript": 45246,
+        "CSS": 33284
+      },
+      "sources": [],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "layers-pub/lairs",
+      "url": "https://github.com/layers-pub/lairs",
+      "description": "A read/write dataset client for the Layers format, built on didactic.",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "https://layers.pub/lairs/",
+      "updated": "2026-11-25T15:26:21Z",
+      "size": 3620,
+      "defaultBranch": "main",
+      "languages": {
+        "Python": 2788539
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/layers-pub/lairs/blob/main/README.md"
+        },
+        {
+          "file": "pyproject.toml",
+          "url": "https://github.com/layers-pub/lairs/blob/main/pyproject.toml"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "ATProto",
+          "url": "https://github.com/layers-pub/lairs/blob/main/README.md"
+        }
+      ],
+      "references": [
+        {
+          "repo": "panproto/didactic",
+          "url": "https://github.com/layers-pub/lairs/blob/main/README.md"
+        }
+      ],
+      "sourceLanguages": {
+        "Python": 2413711
+      },
+      "languageAudit": {
+        "tree": "11fd35ff38aaa71b256d3bc3ca1fc5a3dd8a495f",
+        "rules": "20741e49b484e73e689942c914d452f188968b8d127ff64d43225d49e888a4be"
+      }
+    },
+    {
+      "id": "layers-pub/layers",
+      "url": "https://github.com/layers-pub/layers",
+      "description": "Composable ATProto lexicons for linguistic annotation",
+      "language": "Python",
+      "topics": [
+        "annotation",
+        "annotation-tool",
+        "appview",
+        "atproto",
+        "experimental-design",
+        "experiments",
+        "language",
+        "linguistics"
+      ],
+      "fork": false,
+      "archived": false,
+      "license": "CC-BY-SA-4.0",
+      "homepage": "",
+      "updated": "2026-10-11T21:15:16Z",
+      "size": 3594,
+      "defaultBranch": "main",
+      "languages": {
+        "Python": 112562,
+        "Rust": 68824,
+        "JavaScript": 5576
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/layers-pub/layers/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "ATProto",
+          "url": "https://github.com/layers-pub/layers/blob/main/README.md"
+        },
+        {
+          "label": "Research publishing",
+          "term": "eprint",
+          "url": "https://github.com/layers-pub/layers/blob/main/README.md"
+        },
+        {
+          "label": "Syntax and parsing",
+          "term": "Universal Dependencies",
+          "url": "https://github.com/layers-pub/layers/blob/main/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "layers-pub/layers-pub.github.io",
+      "url": "https://github.com/layers-pub/layers-pub.github.io",
+      "description": "The layers.pub placeholder landing page.",
+      "language": "HTML",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2026-02-25T22:27:34Z",
+      "size": 80,
+      "defaultBranch": "main",
+      "languages": {
+        "HTML": 5634
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/layers-pub/layers-pub.github.io/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": [
+        {
+          "repo": "layers-pub/layers",
+          "url": "https://github.com/layers-pub/layers-pub.github.io/blob/main/README.md"
+        }
+      ]
+    },
+    {
+      "id": "logical-form-induction/lofi",
+      "url": "https://github.com/logical-form-induction/lofi",
+      "description": "A framework for inducing typed logical forms from natural language annotated for inferential relationships.",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2026-11-16T07:30:49Z",
+      "size": 8259,
+      "defaultBranch": "main",
+      "languages": {
+        "Python": 26509570,
+        "Rust": 1367584
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/logical-form-induction/lofi/blob/main/README.md"
+        },
+        {
+          "file": "pyproject.toml",
+          "url": "https://github.com/logical-form-induction/lofi/blob/main/pyproject.toml"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Logical forms",
+          "term": "logical forms",
+          "url": "https://github.com/logical-form-induction/lofi/blob/main/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "MegaAttitude/frequency-acceptability-selection",
+      "url": "https://github.com/MegaAttitude/frequency-acceptability-selection",
+      "description": "Analysis Code for the Glossa paper \"Frequency, Acceptability, and Selection\"",
+      "language": "Jupyter Notebook",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "http://megaattitude.io/projects/mega-acceptability/",
+      "updated": "2020-09-02T17:12:56Z",
+      "size": 5441,
+      "defaultBranch": "master",
+      "languages": {
+        "Jupyter Notebook": 1389127,
+        "Dockerfile": 907
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/MegaAttitude/frequency-acceptability-selection/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "MegaAttitude/intensional-gaps",
+      "url": "https://github.com/MegaAttitude/intensional-gaps",
+      "description": " Analysis Code for \"Intensional Gaps\"",
+      "language": "Jupyter Notebook",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2023-06-20T17:48:44Z",
+      "size": 1214,
+      "defaultBranch": "main",
+      "languages": {
+        "Jupyter Notebook": 2033436,
+        "Dockerfile": 192
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/MegaAttitude/intensional-gaps/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "MegaAttitude/megaattitude.github.io",
+      "url": "https://github.com/MegaAttitude/megaattitude.github.io",
+      "description": "Website for the MegaAttitude Project",
+      "language": "HTML",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2023-10-27T15:36:55Z",
+      "size": 37721,
+      "defaultBranch": "master",
+      "languages": {
+        "HTML": 52251,
+        "CSS": 30488,
+        "JavaScript": 5670,
+        "Ruby": 1330
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/MegaAttitude/megaattitude.github.io/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "MegaAttitude/on-believing-and-hoping-whether",
+      "url": "https://github.com/MegaAttitude/on-believing-and-hoping-whether",
+      "description": "Analysis Code for \"On believing and hoping whether\"",
+      "language": "Jupyter Notebook",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2021-01-08T20:09:23Z",
+      "size": 981,
+      "defaultBranch": "master",
+      "languages": {
+        "Jupyter Notebook": 764994,
+        "Dockerfile": 931
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/MegaAttitude/on-believing-and-hoping-whether/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "panproto/book",
+      "url": "https://github.com/panproto/book",
+      "description": "The panproto book: unified documentation for core, protocols, SDKs, and VCS.",
+      "language": "HTML",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2026-11-25T16:25:56Z",
+      "size": 23322,
+      "defaultBranch": "main",
+      "languages": {
+        "HTML": 16002620,
+        "JavaScript": 102975,
+        "TeX": 83407,
+        "CSS": 47071
+      },
+      "sources": [],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "panproto/didactic",
+      "url": "https://github.com/panproto/didactic",
+      "description": "A typed data library for Python on top of panproto.",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "https://panproto.dev/didactic/",
+      "updated": "2026-11-25T14:25:15Z",
+      "size": 1464,
+      "defaultBranch": "main",
+      "languages": {
+        "Python": 1434041
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/panproto/didactic/blob/main/README.md"
+        },
+        {
+          "file": "pyproject.toml",
+          "url": "https://github.com/panproto/didactic/blob/main/pyproject.toml"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Schema migration",
+          "term": "schema migration",
+          "url": "https://github.com/panproto/didactic/blob/main/README.md"
+        },
+        {
+          "label": "Data validation",
+          "term": "JSON Schema",
+          "url": "https://github.com/panproto/didactic/blob/main/README.md"
+        }
+      ],
+      "references": [
+        {
+          "repo": "panproto/panproto",
+          "url": "https://github.com/panproto/didactic/blob/main/README.md"
+        }
+      ]
+    },
+    {
+      "id": "panproto/homebrew-tap",
+      "url": "https://github.com/panproto/homebrew-tap",
+      "description": "Homebrew tap for panproto (schema CLI)",
+      "language": "Ruby",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2026-11-25T06:00:27Z",
+      "size": 115,
+      "defaultBranch": "main",
+      "languages": {
+        "Ruby": 8094
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/panproto/homebrew-tap/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": [
+        {
+          "repo": "panproto/panproto",
+          "url": "https://github.com/panproto/homebrew-tap/blob/main/README.md"
+        }
+      ]
+    },
+    {
+      "id": "panproto/panproto",
+      "url": "https://github.com/panproto/panproto",
+      "description": "One engine for schematic version control within and across any schema language.",
+      "language": "Rust",
+      "topics": [
+        "generalized-algebraic-theory",
+        "migration",
+        "schema",
+        "version-control"
+      ],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "https://panproto.dev",
+      "updated": "2026-11-26T11:19:55Z",
+      "size": 113904,
+      "defaultBranch": "main",
+      "languages": {
+        "Rust": 30657026,
+        "Swift": 1752767,
+        "Haskell": 915528,
+        "TypeScript": 441898,
+        "Python": 231414,
+        "C++": 204414,
+        "TeX": 83407,
+        "C": 52034,
+        "PLpgSQL": 50732,
+        "Nickel": 20444,
+        "Shell": 19297,
+        "JavaScript": 15409,
+        "CSS": 899
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/panproto/panproto/blob/main/README.md"
+        },
+        {
+          "file": "Cargo.toml",
+          "url": "https://github.com/panproto/panproto/blob/main/Cargo.toml"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "ATProto",
+          "url": "https://github.com/panproto/panproto/blob/main/README.md"
+        },
+        {
+          "label": "Data validation",
+          "term": "JSON Schema",
+          "url": "https://github.com/panproto/panproto/blob/main/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "panproto/panproto-swift",
+      "url": "https://github.com/panproto/panproto-swift",
+      "description": "Swift SDK for panproto. Generated: mirrored from bindings/swift of panproto/panproto at each release. Open issues and pull requests against panproto/panproto.",
+      "language": "Swift",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2026-11-25T06:02:09Z",
+      "size": 798,
+      "defaultBranch": "main",
+      "languages": {
+        "Swift": 1742826,
+        "C++": 68138,
+        "Python": 12914,
+        "Shell": 10468,
+        "C": 5390
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/panproto/panproto-swift/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "atproto",
+          "url": "https://github.com/panproto/panproto-swift/blob/main/README.md"
+        },
+        {
+          "label": "Data validation",
+          "term": "Schema validation",
+          "url": "https://github.com/panproto/panproto-swift/blob/main/README.md"
+        }
+      ],
+      "references": [
+        {
+          "repo": "panproto/panproto",
+          "url": "https://github.com/panproto/panproto-swift/blob/main/README.md"
+        }
+      ]
+    },
+    {
+      "id": "panproto/panproto-toolkit",
+      "url": "https://github.com/panproto/panproto-toolkit",
+      "description": "Claude Code skills, agents, MCP server, and templates for panproto",
+      "language": "TypeScript",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2026-08-19T17:35:43Z",
+      "size": 573,
+      "defaultBranch": "main",
+      "languages": {
+        "TypeScript": 115222,
+        "Swift": 12232,
+        "Shell": 6230,
+        "Rust": 3125,
+        "Python": 2419,
+        "JavaScript": 270
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/panproto/panproto-toolkit/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "ATProto",
+          "url": "https://github.com/panproto/panproto-toolkit/blob/main/README.md"
+        },
+        {
+          "label": "Data validation",
+          "term": "schema validation",
+          "url": "https://github.com/panproto/panproto-toolkit/blob/main/README.md"
+        }
+      ],
+      "references": [
+        {
+          "repo": "panproto/panproto",
+          "url": "https://github.com/panproto/panproto-toolkit/blob/main/README.md"
+        },
+        {
+          "repo": "panproto/panproto-swift",
+          "url": "https://github.com/panproto/panproto-toolkit/blob/main/README.md"
+        }
+      ]
+    },
+    {
+      "id": "panproto/panproto.github.io",
+      "url": "https://github.com/panproto/panproto.github.io",
+      "description": "Landing page for panproto",
+      "language": "HTML",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2026-08-26T15:22:24Z",
+      "size": 1525,
+      "defaultBranch": "main",
+      "languages": {
+        "HTML": 15141
+      },
+      "sources": [],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "panproto/protolab",
+      "url": "https://github.com/panproto/protolab",
+      "description": "Visual editor for bidirectional data transformations, built on panproto.",
+      "language": "TypeScript",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "https://panproto.dev/protolab/",
+      "updated": "2026-08-20T14:49:29Z",
+      "size": 1506,
+      "defaultBranch": "main",
+      "languages": {
+        "TypeScript": 745888,
+        "Rust": 532920,
+        "HTML": 10438,
+        "JavaScript": 7225,
+        "Nickel": 4782,
+        "CSS": 1746,
+        "Shell": 655
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/panproto/protolab/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "atproto",
+          "url": "https://github.com/panproto/protolab/blob/main/README.md"
+        },
+        {
+          "label": "Schema migration",
+          "term": "bidirectional data transformations",
+          "url": "https://github.com/panproto/protolab/blob/main/README.md"
+        },
+        {
+          "label": "Data validation",
+          "term": "JSON Schema",
+          "url": "https://github.com/panproto/protolab/blob/main/README.md"
+        }
+      ],
+      "references": [
+        {
+          "repo": "panproto/panproto",
+          "url": "https://github.com/panproto/protolab/blob/main/README.md"
+        }
+      ]
+    },
+    {
+      "id": "parafovea/fovea",
+      "url": "https://github.com/parafovea/fovea",
+      "description": "Web-based tool for developing annotation ontologies for video data with automated video analysis, object detection, and intelligent ontology suggestions.",
+      "language": "TypeScript",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "https://fovea.video/",
+      "updated": "2026-11-02T21:56:08Z",
+      "size": 41652,
+      "defaultBranch": "main",
+      "languages": {
+        "CSS": 7830,
+        "Dockerfile": 16779,
+        "HTML": 1640,
+        "JavaScript": 48953,
+        "Makefile": 3904,
+        "PHP": 6362,
+        "PLpgSQL": 4070,
+        "Python": 1741663,
+        "Shell": 6847,
+        "TypeScript": 7773204
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/parafovea/fovea/blob/main/README.md"
+        },
+        {
+          "file": "package.json",
+          "url": "https://github.com/parafovea/fovea/blob/main/package.json"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Semantic annotation",
+          "term": "annotation ontologies",
+          "url": "https://github.com/parafovea/fovea/blob/main/README.md"
+        },
+        {
+          "label": "Annotation tools",
+          "term": "video annotation",
+          "url": "https://github.com/parafovea/fovea/blob/main/README.md"
+        }
+      ],
+      "references": [],
+      "sourceLanguages": {
+        "CSS": 7830,
+        "Dockerfile": 16779,
+        "HTML": 1640,
+        "JavaScript": 48953,
+        "Makefile": 3904,
+        "PHP": 6362,
+        "PLpgSQL": 4070,
+        "Python": 1741663,
+        "Shell": 6847,
+        "TypeScript": 7384450
+      },
+      "languageAudit": {
+        "tree": "6ff745ec599d49ed3b7df751e45e78f4730e3e2c",
+        "rules": "da9adf1dc79c141b70c3df0579388928ba308302e5060251d697c071576b184f"
+      }
+    },
+    {
+      "id": "peer-workshop/peer-workshop.github.io",
+      "url": "https://github.com/peer-workshop/peer-workshop.github.io",
+      "description": null,
+      "language": "HTML",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": "https://peer-workshop.github.io/",
+      "updated": "2025-04-16T19:17:55Z",
+      "size": 7943,
+      "defaultBranch": "main",
+      "languages": {
+        "HTML": 212240,
+        "CSS": 48938,
+        "SCSS": 10248,
+        "JavaScript": 2184,
+        "Liquid": 244,
+        "Ruby": 127
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/peer-workshop/peer-workshop.github.io/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Event semantics",
+          "term": "event structure",
+          "url": "https://github.com/peer-workshop/peer-workshop.github.io/blob/main/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "probabilistic-dynamic-semantics/pds",
+      "url": "https://github.com/probabilistic-dynamic-semantics/pds",
+      "description": "Develop probabilistic semantic grammar fragments and convert them to Stan code.",
+      "language": "Haskell",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2026-11-27T15:49:07Z",
+      "size": 181,
+      "defaultBranch": "main",
+      "languages": {
+        "Haskell": 186385,
+        "Nix": 636
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/probabilistic-dynamic-semantics/pds/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Probabilistic programming",
+          "term": "Stan code",
+          "url": "https://github.com/probabilistic-dynamic-semantics/pds/blob/main/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "probabilistic-dynamic-semantics/probabilistic-dynamic-semantics.github.io",
+      "url": "https://github.com/probabilistic-dynamic-semantics/probabilistic-dynamic-semantics.github.io",
+      "description": null,
+      "language": "HTML",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2025-12-08T22:01:27Z",
+      "size": 29,
+      "defaultBranch": "main",
+      "languages": {
+        "HTML": 25347,
+        "CSS": 6015
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/probabilistic-dynamic-semantics/probabilistic-dynamic-semantics.github.io/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "quivers-dev/quivers",
+      "url": "https://github.com/quivers-dev/quivers",
+      "description": "Functional probabilistic programming for pytorch",
+      "language": "C",
+      "topics": [
+        "functional-programming",
+        "probabilistic-programming",
+        "pytorch",
+        "torch"
+      ],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "https://quivers.dev",
+      "updated": "2026-11-27T15:54:28Z",
+      "size": 30771,
+      "defaultBranch": "main",
+      "languages": {
+        "C": 62473717,
+        "C++": 278649,
+        "Dockerfile": 4997,
+        "JavaScript": 1124371,
+        "Julia": 89027,
+        "Python": 25132730,
+        "R": 263687,
+        "Rust": 1702,
+        "Scheme": 56669,
+        "Shell": 664,
+        "Stan": 6751,
+        "Tree-sitter Query": 206175,
+        "TypeScript": 3796
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/quivers-dev/quivers/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Logical forms",
+          "term": "Logical Form",
+          "url": "https://github.com/quivers-dev/quivers/blob/main/README.md"
+        },
+        {
+          "label": "Probabilistic programming",
+          "term": "probabilistic programming",
+          "url": "https://github.com/quivers-dev/quivers/blob/main/README.md"
+        },
+        {
+          "label": "Bayesian inference",
+          "term": "Markov chain Monte Carlo",
+          "url": "https://github.com/quivers-dev/quivers/blob/main/README.md"
+        },
+        {
+          "label": "Sequence modeling",
+          "term": "state-space models",
+          "url": "https://github.com/quivers-dev/quivers/blob/main/README.md"
+        }
+      ],
+      "references": [],
+      "sourceLanguages": {
+        "C": 11333,
+        "Dockerfile": 4997,
+        "JavaScript": 172379,
+        "Julia": 89027,
+        "Python": 25070816,
+        "R": 263687,
+        "Rust": 1702,
+        "Scheme": 56669,
+        "Shell": 664,
+        "Stan": 6751,
+        "Tree-sitter Query": 52808,
+        "TypeScript": 3796
+      },
+      "languageAudit": {
+        "tree": "f23acdaaf63afc9393f2c3a3823aa88a0998534a",
+        "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
+      }
+    },
+    {
+      "id": "slopit/slopit",
+      "url": "https://github.com/slopit/slopit",
+      "description": "Tools for detecting the use of AI assistance in crowd-sourced data collection",
+      "language": "TypeScript",
+      "topics": [
+        "behavioral-experiments",
+        "crowdsourcing",
+        "linguistics",
+        "psycholinguistics",
+        "psychology"
+      ],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "https://slopit.github.io/",
+      "updated": "2026-11-24T00:47:42Z",
+      "size": 1497,
+      "defaultBranch": "main",
+      "languages": {
+        "CSS": 22174,
+        "HTML": 936,
+        "JavaScript": 385654,
+        "Python": 437594,
+        "TypeScript": 900103
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/slopit/slopit/blob/main/README.md"
+        },
+        {
+          "file": "package.json",
+          "url": "https://github.com/slopit/slopit/blob/main/package.json"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Linguistic experiments",
+          "term": "JATOS",
+          "url": "https://github.com/slopit/slopit/blob/main/README.md"
+        }
+      ],
+      "references": [],
+      "sourceLanguages": {
+        "CSS": 22174,
+        "HTML": 936,
+        "JavaScript": 411,
+        "Python": 437594,
+        "TypeScript": 900103
+      },
+      "languageAudit": {
+        "tree": "63c5313e9eb2cd34fefc87ab7043ef005c09ef35",
+        "rules": "a5e62f30f82e00ac5e66ee4d2cae1953f6a846e04fde8af6a0665c47a1634cf2"
+      }
+    },
+    {
+      "id": "slopit/slopit.github.io",
+      "url": "https://github.com/slopit/slopit.github.io",
+      "description": "Redirect to slopit documentation",
+      "language": "HTML",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2026-01-24T18:27:42Z",
+      "size": 0,
+      "defaultBranch": "main",
+      "languages": {},
+      "sources": [],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "starAMuS/starAMuS.github.io",
+      "url": "https://github.com/starAMuS/starAMuS.github.io",
+      "description": "Website for the FAMuS and SEAMuS datasets.",
+      "language": "HTML",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2026-01-29T19:12:59Z",
+      "size": 8490,
+      "defaultBranch": "main",
+      "languages": {
+        "HTML": 71358,
+        "JavaScript": 60735,
+        "Python": 49111,
+        "SCSS": 19675,
+        "Shell": 1647,
+        "Ruby": 1480
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/starAMuS/starAMuS.github.io/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "Event extraction",
+          "term": "event extraction",
+          "url": "https://github.com/starAMuS/starAMuS.github.io/blob/main/README.md"
+        }
+      ],
+      "references": [
+        {
+          "repo": "FACTSlab/FAMuS",
+          "url": "https://github.com/starAMuS/starAMuS.github.io/blob/main/README.md"
+        }
+      ]
+    },
+    {
+      "id": "SuperMereo/aspect-is-not-fixed",
+      "url": "https://github.com/SuperMereo/aspect-is-not-fixed",
+      "description": " Data, materials, and analysis code for \"Aspect is not a fixed property of linguistic expressions\" (White, Grimm, & Glass, ELM 2026)",
+      "language": "Python",
+      "topics": [
+        "brms",
+        "durativity",
+        "jatos",
+        "jspsych",
+        "lexical-aspect",
+        "psycholinguistics",
+        "semantics",
+        "similarity-judgments",
+        "stan",
+        "telicity"
+      ],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "",
+      "updated": "2026-11-22T14:56:56Z",
+      "size": 8520,
+      "defaultBranch": "main",
+      "languages": {
+        "Python": 181006,
+        "Jupyter Notebook": 102903,
+        "JavaScript": 61243,
+        "R": 24547,
+        "TypeScript": 5530,
+        "Dockerfile": 5102,
+        "SCSS": 711
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/SuperMereo/aspect-is-not-fixed/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "ATProto",
+          "url": "https://github.com/SuperMereo/aspect-is-not-fixed/blob/main/README.md"
+        },
+        {
+          "label": "Linguistic experiments",
+          "term": "behavioral experiments",
+          "url": "https://github.com/SuperMereo/aspect-is-not-fixed/blob/main/README.md"
+        },
+        {
+          "label": "Event semantics",
+          "term": "telicity",
+          "url": "https://github.com/SuperMereo/aspect-is-not-fixed/blob/main/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "SuperMereo/generating-event-descriptions",
+      "url": "https://github.com/SuperMereo/generating-event-descriptions",
+      "description": "Materials, data, and analysis code for Cao et al. 2024. \"Generating event descriptions under syntactic and semantic constraints\"",
+      "language": "Jupyter Notebook",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": "",
+      "updated": "2025-11-04T20:02:53Z",
+      "size": 7016,
+      "defaultBranch": "main",
+      "languages": {
+        "Jupyter Notebook": 846614,
+        "Python": 32461,
+        "R": 26573,
+        "Stan": 7427,
+        "Shell": 286,
+        "Dockerfile": 239
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/SuperMereo/generating-event-descriptions/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    }
+  ],
+  "retrieved": "2026-11-27"
+}

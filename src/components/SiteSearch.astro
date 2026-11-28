@@ -1,0 +1,36 @@
+<dialog id="site-search" class="site-search" aria-labelledby="site-search-title">
+  <div class="search-head">
+    <h2 id="site-search-title">Search</h2>
+    <form method="dialog"><button aria-label="Close search" type="submit">Close</button></form>
+  </div>
+  <label for="site-query">Search by title, name, or keyword</label>
+  <input type="search" id="site-query" autocomplete="off" autofocus />
+  <label for="site-scope">Type</label>
+  <select id="site-scope"><option value="">All</option></select>
+  <p id="site-search-status" role="status"></p>
+  <ul id="site-search-results"></ul>
+</dialog>
+<script>
+  import { bindSiteSearch } from '../lib/site-search';
+  bindSiteSearch();
+  document.addEventListener('astro:page-load', bindSiteSearch);
+</script>
+<style>
+  .site-search { inset: 0; margin: min(12vh, 6rem) auto auto; padding: clamp(1rem, 4vw, 2rem); border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); color: var(--ink); width: min(40rem, calc(100% - 1.5rem)); max-height: 82dvh; }
+  .site-search::backdrop { background: rgb(20 26 22 / .66); }
+  .search-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .7rem; }
+  .search-head h2 { margin: 0; font: 700 1.6rem/1 var(--sans); letter-spacing: -.04em; }
+  .site-search label { display: block; font-size: .875rem; margin: .55rem 0 .25rem; }
+  .site-search input, .site-search select, .site-search button { background: var(--plate); border: 1px solid var(--control-rule); border-radius: 2px; padding: .45rem .65rem; min-height: 44px; color: var(--ink); }
+  .site-search input { width: 100%; }
+  .site-search p { margin: .8rem 0 .35rem; font-size: .875rem; color: var(--muted); }
+  ul { padding: 0; margin: 0; list-style: none; }
+  .site-search[open] { display: flex; flex-direction: column; }
+  .site-search select { align-self: flex-start; }
+  ul { overflow: auto; min-height: 0; overscroll-behavior: contain; }
+  .site-search :global(li) { border-top: 1px solid var(--line); }
+  .site-search :global(li a) { display: block; padding: .65rem .25rem; color: var(--ink); text-decoration: none; }
+  .site-search :global(li a:hover strong), .site-search :global(li a:focus-visible strong) { text-decoration: underline; }
+  .site-search :global(li a:focus-visible) { outline-offset: -2px; }
+  .site-search :global(li small) { display: block; color: var(--muted); font-size: .83rem; margin-top: .12rem; }
+</style>

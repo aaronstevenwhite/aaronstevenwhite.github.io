@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "dois": {
+    "10.1007/s11050-025-09244-9": {
+      "registry": "Crossref",
+      "date": "2025-12-02",
+      "venue": "Natural Language Semantics",
+      "volume": "34",
+      "issue": "1",
+      "pages": "1-45",
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    "10.1016/j.cogpsych.2017.06.002": {
+      "registry": "Crossref",
+      "venue": "Cognitive Psychology",
+      "volume": "97",
+      "pages": "62-78",
+      "publisher": "Elsevier BV"
+    },
+    "10.1075/hop.22.lex4": {
+      "registry": "Crossref",
+      "date": "2019-12-23",
+      "venue": "Handbook of Pragmatics",
+      "pages": "115-148",
+      "publisher": "John Benjamins Publishing Company"
+    },
+    "10.1075/tilar.24.09whi": {
+      "registry": "Crossref",
+      "date": "2018-07-13",
+      "venue": "Trends in Language Acquisition Research",
+      "pages": "197-220",
+      "publisher": "John Benjamins Publishing Company"
+    },
+    "10.1080/10489223.2021.1934686": {
+      "registry": "Crossref",
+      "date": "2021-08-09",
+      "venue": "Language Acquisition",
+      "volume": "29",
+      "issue": "1",
+      "pages": "27-53",
+      "publisher": "Informa UK Limited"
+    },
+    "10.1111/cogs.12512": {
+      "registry": "Crossref",
+      "date": "2017-10-19",
+      "venue": "Cognitive Science",
+      "volume": "42",
+      "issue": "2",
+      "pages": "416-456",
+      "publisher": "Wiley"
+    },
+    "10.1162/tacl_a_00285": {
+      "registry": "Crossref",
+      "venue": "Transactions of the Association for Computational Linguistics",
+      "volume": "7",
+      "pages": "501-517",
+      "publisher": "MIT Press - Journals"
+    },
+    "10.1162/tacl_a_00396": {
+      "registry": "Crossref",
+      "venue": "Transactions of the Association for Computational Linguistics",
+      "volume": "9",
+      "pages": "756-773",
+      "publisher": "MIT Press - Journals"
+    },
+    "10.1162/tacl_a_00445": {
+      "registry": "Crossref",
+      "venue": "Transactions of the Association for Computational Linguistics",
+      "volume": "10",
+      "pages": "17-34",
+      "publisher": "MIT Press"
+    },
+    "10.13016/m2x938": {
+      "registry": "DataCite",
+      "publisher": "Digital Repository at the University of Maryland"
+    },
+    "10.1371/journal.pcbi.1013006": {
+      "registry": "Crossref",
+      "date": "2025-04-28",
+      "venue": "PLOS Computational Biology",
+      "volume": "21",
+      "issue": "4",
+      "pages": "e1013006",
+      "publisher": "Public Library of Science (PLoS)"
+    },
+    "10.18653/v1/2020.acl-main.746": {
+      "registry": "Crossref",
+      "venue": "Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics",
+      "pages": "8427-8439",
+      "publisher": "Association for Computational Linguistics"
+    },
+    "10.18653/v1/2021.eacl-demos.19": {
+      "registry": "Crossref",
+      "venue": "Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations",
+      "pages": "149-159",
+      "publisher": "Association for Computational Linguistics"
+    },
+    "10.18653/v1/2021.emnlp-main.149": {
+      "registry": "Crossref",
+      "venue": "Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing",
+      "pages": "1950-1967",
+      "publisher": "Association for Computational Linguistics"
+    },
+    "10.18653/v1/2023.eacl-main.136": {
+      "registry": "Crossref",
+      "venue": "Proceedings of the 17th Conference of the European Chapter of the Association for Computational Linguistics",
+      "pages": "1858-1874",
+      "publisher": "Association for Computational Linguistics"
+    },
+    "10.18653/v1/2023.emnlp-main.795": {
+      "registry": "Crossref",
+      "venue": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+      "pages": "12868-12882",
+      "publisher": "Association for Computational Linguistics"
+    },
+    "10.18653/v1/2023.findings-emnlp.862": {
+      "registry": "Crossref",
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2023",
+      "pages": "12938-12958",
+      "publisher": "Association for Computational Linguistics"
+    },
+    "10.18653/v1/2024.findings-emnlp.431": {
+      "registry": "Crossref",
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024",
+      "pages": "7333-7345",
+      "publisher": "Association for Computational Linguistics"
+    },
+    "10.18653/v1/2024.naacl-long.457": {
+      "registry": "Crossref",
+      "venue": "Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)",
+      "pages": "8250-8273",
+      "publisher": "Association for Computational Linguistics"
+    },
+    "10.18653/v1/d16-1177": {
+      "registry": "Crossref",
+      "venue": "Proceedings of the 2016 Conference on Empirical Methods in Natural Language Processing",
+      "pages": "1713-1723",
+      "publisher": "Association for Computational Linguistics"
+    },
+    "10.18653/v1/d18-1007": {
+      "registry": "Crossref",
+      "venue": "Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing",
+      "pages": "67-81",
+      "publisher": "Association for Computational Linguistics"
+    },
+    "10.18653/v1/d18-1501": {
+      "registry": "Crossref",
+      "venue": "Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing",
+      "pages": "4717-4724",
+      "publisher": "Association for Computational Linguistics"
+    },
+    "10.18653/v1/n18-1067": {
+      "registry": "Crossref",
+      "venue": "Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long Papers)",
+      "pages": "731-744",
+      "publisher": "Association for Computational Linguistics"
+    },
+    "10.18653/v1/p19-1280": {
+      "registry": "Crossref",
+      "venue": "Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics",
+      "pages": "2906-2919",
+      "publisher": "Association for Computational Linguistics"
+    },
+    "10.18653/v1/w19-2910": {
+      "registry": "Crossref",
+      "venue": "Proceedings of the Workshop on Cognitive Modeling and Computational Linguistics",
+      "pages": "86-92",
+      "publisher": "Association for Computational Linguistics"
+    },
+    "10.31234/osf.io/mwpf5": {
+      "registry": "Crossref",
+      "date": "2019-12-09",
+      "publisher": "Center for Open Science"
+    },
+    "10.3765/elm.3.5821": {
+      "registry": "Crossref",
+      "date": "2025-01-24",
+      "venue": "Experiments in Linguistic Meaning",
+      "volume": "3",
+      "pages": "88-103",
+      "publisher": "California Digital Library (CDL)"
+    },
+    "10.3765/elm.3.5857": {
+      "registry": "Crossref",
+      "date": "2025-01-24",
+      "venue": "Experiments in Linguistic Meaning",
+      "volume": "3",
+      "pages": "176-187",
+      "publisher": "California Digital Library (CDL)"
+    },
+    "10.3765/salt.v25i0.3048": {
+      "registry": "Crossref",
+      "date": "2015-10-29",
+      "venue": "Semantics and Linguistic Theory",
+      "volume": "25",
+      "pages": "18",
+      "publisher": "Linguistic Society of America"
+    },
+    "10.3765/salt.v26i0.3819": {
+      "registry": "Crossref",
+      "date": "2016-10-15",
+      "venue": "Semantics and Linguistic Theory",
+      "volume": "26",
+      "pages": "641",
+      "publisher": "Linguistic Society of America"
+    },
+    "10.3765/salt.v30i0.4816": {
+      "registry": "Crossref",
+      "date": "2021-03-02",
+      "venue": "Semantics and Linguistic Theory",
+      "volume": "30",
+      "pages": "227",
+      "publisher": "Linguistic Society of America"
+    },
+    "10.3765/salt.v31i0.5137": {
+      "registry": "Crossref",
+      "date": "2022-01-05",
+      "venue": "Semantics and Linguistic Theory",
+      "volume": "31",
+      "pages": "570",
+      "publisher": "Linguistic Society of America"
+    },
+    "10.3765/sp.14.6": {
+      "registry": "Crossref",
+      "date": "2021-06-04",
+      "venue": "Semantics and Pragmatics",
+      "volume": "14",
+      "issue": "6",
+      "pages": "1-21",
+      "publisher": "Linguistic Society of America"
+    },
+    "10.48550/arxiv.2307.07049": {
+      "registry": "DataCite",
+      "publisher": "arXiv"
+    },
+    "10.48550/arxiv.2404.08579": {
+      "registry": "DataCite",
+      "publisher": "arXiv"
+    },
+    "10.48550/arxiv.2609.28437": {
+      "registry": "DataCite",
+      "publisher": "arXiv"
+    },
+    "10.5070/g601148": {
+      "registry": "Crossref",
+      "date": "2022-03-30",
+      "venue": "Glossa Psycholinguistics",
+      "volume": "1",
+      "issue": "1",
+      "publisher": "California Digital Library (CDL)"
+    },
+    "10.5334/gjgl.1001": {
+      "registry": "Crossref",
+      "date": "2020-11-04",
+      "venue": "Glossa: a journal of general linguistics",
+      "volume": "5",
+      "issue": "1",
+      "publisher": "Open Library of the Humanities"
+    },
+    "10.7275/yts0-q989": {
+      "registry": "DataCite",
+      "publisher": "University of Mass Amherst"
+    }
+  },
+  "chive": {
+    "at://did:plc:34mbm5v3umztwvvgnttvcz6e/pub.chive.eprint.submission/3n35m52m6ls2h": {
+      "pds": "https://morel.us-east.host.bsky.network",
+      "cid": "bafyreidpp77xp7ukvlebrjsa4miok3nrz5qxy7f6rtntjbah4vythjfuja",
+      "abstract": "Telicity and durativity are commonly taken to be fixed properties of sense- and structurally disambiguated expressions–generally, of verb phrases or clauses. We show that this assumption requires revision. Using data from two experiments aimed at measuring telicity and durativity by operationalizing standard diagnostics, we derive measures of telicity and durativity for expressions headed by 40 verb forms spanning seven semantic classes.  We construct these expressions to instantiate particular verb senses and find substantial within-sense variability in both telicity and durativity, even for verb classes prior work treats as aspectually stable. In a similarity judgment task on the same materials, we find that this within-sense variability registers in how speakers judge the similarity of two event descriptions: the more two descriptions match aspectually on our measures, the more similar they are rated, with this effect being stronger within sense than across sense. These results suggest that lexical aspect is not a fixed property of expressions but that comprehenders have fine-grained knowledge of the distribution of possible aspectual construals for an expression.",
+      "keywords": [
+        "telicity",
+        "durativity",
+        "lexical aspect",
+        "word sense"
+      ]
+    }
+  }
+}

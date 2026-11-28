@@ -1,0 +1,4113 @@
+{
+  "between": [
+    [
+      [
+        "root",
+        "root.records"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "records",
+          "src": "root",
+          "tgt": "root.records"
+        }
+      ]
+    ],
+    [
+      [
+        "root",
+        "root.site"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "site",
+          "src": "root",
+          "tgt": "root.site"
+        }
+      ]
+    ],
+    [
+      [
+        "root",
+        "root.version"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "version",
+          "src": "root",
+          "tgt": "root.version"
+        }
+      ]
+    ],
+    [
+      [
+        "root.records",
+        "root.records:items"
+      ],
+      [
+        {
+          "kind": "items",
+          "name": null,
+          "src": "root.records",
+          "tgt": "root.records:items"
+        }
+      ]
+    ],
+    [
+      [
+        "root.records:items",
+        "root:$defs/record"
+      ],
+      [
+        {
+          "kind": "ref",
+          "name": "#/$defs/record",
+          "src": "root.records:items",
+          "tgt": "root:$defs/record"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/chive",
+        "root:$defs/chive.cid"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "cid",
+          "src": "root:$defs/chive",
+          "tgt": "root:$defs/chive.cid"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/chive",
+        "root:$defs/chive.pds"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "pds",
+          "src": "root:$defs/chive",
+          "tgt": "root:$defs/chive.pds"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/chive",
+        "root:$defs/chive.uri"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "uri",
+          "src": "root:$defs/chive",
+          "tgt": "root:$defs/chive.uri"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/chive",
+        "root:$defs/chive.web"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "web",
+          "src": "root:$defs/chive",
+          "tgt": "root:$defs/chive.web"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/layers",
+        "root:$defs/layers.cid"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "cid",
+          "src": "root:$defs/layers",
+          "tgt": "root:$defs/layers.cid"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/layers",
+        "root:$defs/layers.collection"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "collection",
+          "src": "root:$defs/layers",
+          "tgt": "root:$defs/layers.collection"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/layers",
+        "root:$defs/layers.handle"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "handle",
+          "src": "root:$defs/layers",
+          "tgt": "root:$defs/layers.handle"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/layers",
+        "root:$defs/layers.manifest"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "manifest",
+          "src": "root:$defs/layers",
+          "tgt": "root:$defs/layers.manifest"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/layers",
+        "root:$defs/layers.pds"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "pds",
+          "src": "root:$defs/layers",
+          "tgt": "root:$defs/layers.pds"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/layers",
+        "root:$defs/layers.projection"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "projection",
+          "src": "root:$defs/layers",
+          "tgt": "root:$defs/layers.projection"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/layers",
+        "root:$defs/layers.uri"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "uri",
+          "src": "root:$defs/layers",
+          "tgt": "root:$defs/layers.uri"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/layers",
+        "root:$defs/layers:anyOf0"
+      ],
+      [
+        {
+          "kind": "variant",
+          "name": "anyOf",
+          "src": "root:$defs/layers",
+          "tgt": "root:$defs/layers:anyOf0"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/layers",
+        "root:$defs/layers:anyOf1"
+      ],
+      [
+        {
+          "kind": "variant",
+          "name": "anyOf",
+          "src": "root:$defs/layers",
+          "tgt": "root:$defs/layers:anyOf1"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.abstract"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "abstract",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.abstract"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.bibliographic"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "bibliographic",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.bibliographic"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.category"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "category",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.category"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.contributors"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "contributors",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.contributors"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.date"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "date",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.date"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.description"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "description",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.description"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.funding"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "funding",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.funding"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.id"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "id",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.id"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.identifiers"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "identifiers",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.identifiers"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.kind"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "kind",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.kind"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.languages"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "languages",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.languages"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.license"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "license",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.license"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.links"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "links",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.links"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.methods"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "methods",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.methods"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.provenance"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "provenance",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.provenance"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.relations"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "relations",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.relations"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.role"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "role",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.role"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.status"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "status",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.status"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.title"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "title",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.title"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.topics"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "topics",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.topics"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.url"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "url",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.url"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.venue"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "venue",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.venue"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.version"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "version",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.version"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record",
+        "root:$defs/record.year"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "year",
+          "src": "root:$defs/record",
+          "tgt": "root:$defs/record.year"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.bibliographic",
+        "root:$defs/record.bibliographic.issue"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "issue",
+          "src": "root:$defs/record.bibliographic",
+          "tgt": "root:$defs/record.bibliographic.issue"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.bibliographic",
+        "root:$defs/record.bibliographic.key"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "key",
+          "src": "root:$defs/record.bibliographic",
+          "tgt": "root:$defs/record.bibliographic.key"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.bibliographic",
+        "root:$defs/record.bibliographic.pages"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "pages",
+          "src": "root:$defs/record.bibliographic",
+          "tgt": "root:$defs/record.bibliographic.pages"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.bibliographic",
+        "root:$defs/record.bibliographic.publisher"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "publisher",
+          "src": "root:$defs/record.bibliographic",
+          "tgt": "root:$defs/record.bibliographic.publisher"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.bibliographic",
+        "root:$defs/record.bibliographic.type"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "type",
+          "src": "root:$defs/record.bibliographic",
+          "tgt": "root:$defs/record.bibliographic.type"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.bibliographic",
+        "root:$defs/record.bibliographic.volume"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "volume",
+          "src": "root:$defs/record.bibliographic",
+          "tgt": "root:$defs/record.bibliographic.volume"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.contributors",
+        "root:$defs/record.contributors:items"
+      ],
+      [
+        {
+          "kind": "items",
+          "name": null,
+          "src": "root:$defs/record.contributors",
+          "tgt": "root:$defs/record.contributors:items"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.contributors:items",
+        "root:$defs/record.contributors:items.affiliation"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "affiliation",
+          "src": "root:$defs/record.contributors:items",
+          "tgt": "root:$defs/record.contributors:items.affiliation"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.contributors:items",
+        "root:$defs/record.contributors:items.name"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "name",
+          "src": "root:$defs/record.contributors:items",
+          "tgt": "root:$defs/record.contributors:items.name"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.contributors:items",
+        "root:$defs/record.contributors:items.orcid"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "orcid",
+          "src": "root:$defs/record.contributors:items",
+          "tgt": "root:$defs/record.contributors:items.orcid"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.contributors:items",
+        "root:$defs/record.contributors:items.record"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "record",
+          "src": "root:$defs/record.contributors:items",
+          "tgt": "root:$defs/record.contributors:items.record"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.contributors:items",
+        "root:$defs/record.contributors:items.role"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "role",
+          "src": "root:$defs/record.contributors:items",
+          "tgt": "root:$defs/record.contributors:items.role"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding",
+        "root:$defs/record.funding:items"
+      ],
+      [
+        {
+          "kind": "items",
+          "name": null,
+          "src": "root:$defs/record.funding",
+          "tgt": "root:$defs/record.funding:items"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.amount"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "amount",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.amount"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.award"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "award",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.award"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.awardType"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "awardType",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.awardType"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.currency"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "currency",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.currency"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.directorate"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "directorate",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.directorate"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.division"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "division",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.division"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.endDate"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "endDate",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.endDate"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.name"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "name",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.name"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.program"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "program",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.program"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.spendingEndDate"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "spendingEndDate",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.spendingEndDate"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.spendingUrl"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "spendingUrl",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.spendingUrl"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.startDate"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "startDate",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.startDate"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.title"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "title",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.title"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.funding:items",
+        "root:$defs/record.funding:items.url"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "url",
+          "src": "root:$defs/record.funding:items",
+          "tgt": "root:$defs/record.funding:items.url"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.identifiers",
+        "root:$defs/record.identifiers:items"
+      ],
+      [
+        {
+          "kind": "items",
+          "name": null,
+          "src": "root:$defs/record.identifiers",
+          "tgt": "root:$defs/record.identifiers:items"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.identifiers:items",
+        "root:$defs/record.identifiers:items.scheme"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "scheme",
+          "src": "root:$defs/record.identifiers:items",
+          "tgt": "root:$defs/record.identifiers:items.scheme"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.identifiers:items",
+        "root:$defs/record.identifiers:items.value"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "value",
+          "src": "root:$defs/record.identifiers:items",
+          "tgt": "root:$defs/record.identifiers:items.value"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.languages",
+        "root:$defs/record.languages:items"
+      ],
+      [
+        {
+          "kind": "items",
+          "name": null,
+          "src": "root:$defs/record.languages",
+          "tgt": "root:$defs/record.languages:items"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.links",
+        "root:$defs/record.links:items"
+      ],
+      [
+        {
+          "kind": "items",
+          "name": null,
+          "src": "root:$defs/record.links",
+          "tgt": "root:$defs/record.links:items"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.links:items",
+        "root:$defs/record.links:items.label"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "label",
+          "src": "root:$defs/record.links:items",
+          "tgt": "root:$defs/record.links:items.label"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.links:items",
+        "root:$defs/record.links:items.mediaType"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "mediaType",
+          "src": "root:$defs/record.links:items",
+          "tgt": "root:$defs/record.links:items.mediaType"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.links:items",
+        "root:$defs/record.links:items.url"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "url",
+          "src": "root:$defs/record.links:items",
+          "tgt": "root:$defs/record.links:items.url"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.methods",
+        "root:$defs/record.methods:items"
+      ],
+      [
+        {
+          "kind": "items",
+          "name": null,
+          "src": "root:$defs/record.methods",
+          "tgt": "root:$defs/record.methods:items"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.provenance",
+        "root:$defs/record.provenance.chive"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "chive",
+          "src": "root:$defs/record.provenance",
+          "tgt": "root:$defs/record.provenance.chive"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.provenance",
+        "root:$defs/record.provenance.derivedFrom"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "derivedFrom",
+          "src": "root:$defs/record.provenance",
+          "tgt": "root:$defs/record.provenance.derivedFrom"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.provenance",
+        "root:$defs/record.provenance.layers"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "layers",
+          "src": "root:$defs/record.provenance",
+          "tgt": "root:$defs/record.provenance.layers"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.provenance",
+        "root:$defs/record.provenance.snapshot"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "snapshot",
+          "src": "root:$defs/record.provenance",
+          "tgt": "root:$defs/record.provenance.snapshot"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.provenance",
+        "root:$defs/record.provenance.source"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "source",
+          "src": "root:$defs/record.provenance",
+          "tgt": "root:$defs/record.provenance.source"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.provenance.chive",
+        "root:$defs/chive"
+      ],
+      [
+        {
+          "kind": "ref",
+          "name": "#/$defs/chive",
+          "src": "root:$defs/record.provenance.chive",
+          "tgt": "root:$defs/chive"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.provenance.derivedFrom",
+        "root:$defs/record.provenance.derivedFrom:items"
+      ],
+      [
+        {
+          "kind": "items",
+          "name": null,
+          "src": "root:$defs/record.provenance.derivedFrom",
+          "tgt": "root:$defs/record.provenance.derivedFrom:items"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.provenance.layers",
+        "root:$defs/layers"
+      ],
+      [
+        {
+          "kind": "ref",
+          "name": "#/$defs/layers",
+          "src": "root:$defs/record.provenance.layers",
+          "tgt": "root:$defs/layers"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.relations",
+        "root:$defs/record.relations:items"
+      ],
+      [
+        {
+          "kind": "items",
+          "name": null,
+          "src": "root:$defs/record.relations",
+          "tgt": "root:$defs/record.relations:items"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.relations:items",
+        "root:$defs/record.relations:items.target"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "target",
+          "src": "root:$defs/record.relations:items",
+          "tgt": "root:$defs/record.relations:items.target"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.relations:items",
+        "root:$defs/record.relations:items.type"
+      ],
+      [
+        {
+          "kind": "prop",
+          "name": "type",
+          "src": "root:$defs/record.relations:items",
+          "tgt": "root:$defs/record.relations:items.type"
+        }
+      ]
+    ],
+    [
+      [
+        "root:$defs/record.topics",
+        "root:$defs/record.topics:items"
+      ],
+      [
+        {
+          "kind": "items",
+          "name": null,
+          "src": "root:$defs/record.topics",
+          "tgt": "root:$defs/record.topics:items"
+        }
+      ]
+    ]
+  ],
+  "coercions": [],
+  "constraints": {
+    "root": [
+      {
+        "sort": "additionalProperties",
+        "value": "false"
+      }
+    ],
+    "root.site": [
+      {
+        "sort": "format",
+        "value": "uri"
+      }
+    ],
+    "root.version": [
+      {
+        "sort": "const",
+        "value": "1"
+      }
+    ],
+    "root:$defs/chive": [
+      {
+        "sort": "additionalProperties",
+        "value": "false"
+      }
+    ],
+    "root:$defs/chive.pds": [
+      {
+        "sort": "format",
+        "value": "uri"
+      }
+    ],
+    "root:$defs/chive.uri": [
+      {
+        "sort": "pattern",
+        "value": "^at://"
+      }
+    ],
+    "root:$defs/chive.web": [
+      {
+        "sort": "format",
+        "value": "uri"
+      }
+    ],
+    "root:$defs/layers": [
+      {
+        "sort": "additionalProperties",
+        "value": "false"
+      }
+    ],
+    "root:$defs/layers.collection": [
+      {
+        "sort": "pattern",
+        "value": "^pub[.]layers[.]"
+      }
+    ],
+    "root:$defs/layers.manifest": [
+      {
+        "sort": "format",
+        "value": "uri"
+      }
+    ],
+    "root:$defs/layers.pds": [
+      {
+        "sort": "format",
+        "value": "uri"
+      }
+    ],
+    "root:$defs/layers.projection": [
+      {
+        "sort": "format",
+        "value": "uri"
+      }
+    ],
+    "root:$defs/layers.uri": [
+      {
+        "sort": "pattern",
+        "value": "^at://"
+      }
+    ],
+    "root:$defs/record": [
+      {
+        "sort": "additionalProperties",
+        "value": "false"
+      }
+    ],
+    "root:$defs/record.bibliographic": [
+      {
+        "sort": "additionalProperties",
+        "value": "false"
+      }
+    ],
+    "root:$defs/record.contributors:items": [
+      {
+        "sort": "additionalProperties",
+        "value": "false"
+      }
+    ],
+    "root:$defs/record.contributors:items.orcid": [
+      {
+        "sort": "format",
+        "value": "uri"
+      }
+    ],
+    "root:$defs/record.date": [
+      {
+        "sort": "format",
+        "value": "date"
+      }
+    ],
+    "root:$defs/record.funding:items": [
+      {
+        "sort": "additionalProperties",
+        "value": "false"
+      }
+    ],
+    "root:$defs/record.funding:items.amount": [
+      {
+        "sort": "minimum",
+        "value": "0"
+      }
+    ],
+    "root:$defs/record.funding:items.currency": [
+      {
+        "sort": "pattern",
+        "value": "^[A-Z]{3}$"
+      }
+    ],
+    "root:$defs/record.funding:items.endDate": [
+      {
+        "sort": "format",
+        "value": "date"
+      }
+    ],
+    "root:$defs/record.funding:items.spendingEndDate": [
+      {
+        "sort": "format",
+        "value": "date"
+      }
+    ],
+    "root:$defs/record.funding:items.spendingUrl": [
+      {
+        "sort": "format",
+        "value": "uri"
+      }
+    ],
+    "root:$defs/record.funding:items.startDate": [
+      {
+        "sort": "format",
+        "value": "date"
+      }
+    ],
+    "root:$defs/record.funding:items.url": [
+      {
+        "sort": "format",
+        "value": "uri"
+      }
+    ],
+    "root:$defs/record.id": [
+      {
+        "sort": "minLength",
+        "value": "1"
+      }
+    ],
+    "root:$defs/record.identifiers:items": [
+      {
+        "sort": "additionalProperties",
+        "value": "false"
+      }
+    ],
+    "root:$defs/record.identifiers:items.scheme": [
+      {
+        "sort": "enum",
+        "value": "doi,bibtex,at-uri,orcid,github,url"
+      }
+    ],
+    "root:$defs/record.kind": [
+      {
+        "sort": "enum",
+        "value": "person,project,paper,talk,software,dataset,explorer"
+      }
+    ],
+    "root:$defs/record.links:items": [
+      {
+        "sort": "additionalProperties",
+        "value": "false"
+      }
+    ],
+    "root:$defs/record.links:items.url": [
+      {
+        "sort": "format",
+        "value": "uri"
+      }
+    ],
+    "root:$defs/record.provenance": [
+      {
+        "sort": "additionalProperties",
+        "value": "false"
+      }
+    ],
+    "root:$defs/record.provenance.snapshot": [
+      {
+        "sort": "format",
+        "value": "date-time"
+      }
+    ],
+    "root:$defs/record.provenance.source": [
+      {
+        "sort": "format",
+        "value": "uri"
+      }
+    ],
+    "root:$defs/record.relations:items": [
+      {
+        "sort": "additionalProperties",
+        "value": "false"
+      }
+    ],
+    "root:$defs/record.relations:items.type": [
+      {
+        "sort": "enum",
+        "value": "memberOf,hasMember,hasProduct,productOf,authored,cites,describedBy,sourceOf,exploredBy,relatedTo"
+      }
+    ],
+    "root:$defs/record.status": [
+      {
+        "sort": "enum",
+        "value": "current,alumni,archived,released,in-development"
+      }
+    ],
+    "root:$defs/record.title": [
+      {
+        "sort": "minLength",
+        "value": "1"
+      }
+    ],
+    "root:$defs/record.url": [
+      {
+        "sort": "format",
+        "value": "uri"
+      }
+    ],
+    "root:$defs/record.year": [
+      {
+        "sort": "minimum",
+        "value": "1800"
+      }
+    ]
+  },
+  "defaults": {},
+  "edges": [
+    [
+      {
+        "kind": "prop",
+        "name": "records",
+        "src": "root",
+        "tgt": "root.records"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "site",
+        "src": "root",
+        "tgt": "root.site"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "version",
+        "src": "root",
+        "tgt": "root.version"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root.records",
+        "tgt": "root.records:items"
+      },
+      "items"
+    ],
+    [
+      {
+        "kind": "ref",
+        "name": "#/$defs/record",
+        "src": "root.records:items",
+        "tgt": "root:$defs/record"
+      },
+      "ref"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "cid",
+        "src": "root:$defs/chive",
+        "tgt": "root:$defs/chive.cid"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "pds",
+        "src": "root:$defs/chive",
+        "tgt": "root:$defs/chive.pds"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "uri",
+        "src": "root:$defs/chive",
+        "tgt": "root:$defs/chive.uri"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "web",
+        "src": "root:$defs/chive",
+        "tgt": "root:$defs/chive.web"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "cid",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.cid"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "collection",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.collection"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "handle",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.handle"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "manifest",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.manifest"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "pds",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.pds"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "projection",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.projection"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "uri",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.uri"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "variant",
+        "name": "anyOf",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers:anyOf0"
+      },
+      "variant"
+    ],
+    [
+      {
+        "kind": "variant",
+        "name": "anyOf",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers:anyOf1"
+      },
+      "variant"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "abstract",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.abstract"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "bibliographic",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.bibliographic"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "category",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.category"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "contributors",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.contributors"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "date",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.date"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "description",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.description"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "funding",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.funding"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "id",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.id"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "identifiers",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.identifiers"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "kind",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.kind"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "languages",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.languages"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "license",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.license"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "links",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.links"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "methods",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.methods"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "provenance",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.provenance"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "relations",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.relations"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "role",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.role"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "status",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.status"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "title",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.title"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "topics",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.topics"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "url",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.url"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "venue",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.venue"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "version",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.version"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "year",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.year"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "issue",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.issue"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "key",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.key"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "pages",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.pages"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "publisher",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.publisher"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "type",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.type"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "volume",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.volume"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.contributors",
+        "tgt": "root:$defs/record.contributors:items"
+      },
+      "items"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "affiliation",
+        "src": "root:$defs/record.contributors:items",
+        "tgt": "root:$defs/record.contributors:items.affiliation"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "name",
+        "src": "root:$defs/record.contributors:items",
+        "tgt": "root:$defs/record.contributors:items.name"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "orcid",
+        "src": "root:$defs/record.contributors:items",
+        "tgt": "root:$defs/record.contributors:items.orcid"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "record",
+        "src": "root:$defs/record.contributors:items",
+        "tgt": "root:$defs/record.contributors:items.record"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "role",
+        "src": "root:$defs/record.contributors:items",
+        "tgt": "root:$defs/record.contributors:items.role"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.funding",
+        "tgt": "root:$defs/record.funding:items"
+      },
+      "items"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "amount",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.amount"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "award",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.award"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "awardType",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.awardType"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "currency",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.currency"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "directorate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.directorate"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "division",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.division"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "endDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.endDate"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "name",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.name"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "program",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.program"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "spendingEndDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.spendingEndDate"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "spendingUrl",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.spendingUrl"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "startDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.startDate"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "title",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.title"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "url",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.url"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.identifiers",
+        "tgt": "root:$defs/record.identifiers:items"
+      },
+      "items"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "scheme",
+        "src": "root:$defs/record.identifiers:items",
+        "tgt": "root:$defs/record.identifiers:items.scheme"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "value",
+        "src": "root:$defs/record.identifiers:items",
+        "tgt": "root:$defs/record.identifiers:items.value"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.languages",
+        "tgt": "root:$defs/record.languages:items"
+      },
+      "items"
+    ],
+    [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.links",
+        "tgt": "root:$defs/record.links:items"
+      },
+      "items"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "label",
+        "src": "root:$defs/record.links:items",
+        "tgt": "root:$defs/record.links:items.label"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "mediaType",
+        "src": "root:$defs/record.links:items",
+        "tgt": "root:$defs/record.links:items.mediaType"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "url",
+        "src": "root:$defs/record.links:items",
+        "tgt": "root:$defs/record.links:items.url"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.methods",
+        "tgt": "root:$defs/record.methods:items"
+      },
+      "items"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "chive",
+        "src": "root:$defs/record.provenance",
+        "tgt": "root:$defs/record.provenance.chive"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "derivedFrom",
+        "src": "root:$defs/record.provenance",
+        "tgt": "root:$defs/record.provenance.derivedFrom"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "layers",
+        "src": "root:$defs/record.provenance",
+        "tgt": "root:$defs/record.provenance.layers"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "snapshot",
+        "src": "root:$defs/record.provenance",
+        "tgt": "root:$defs/record.provenance.snapshot"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "source",
+        "src": "root:$defs/record.provenance",
+        "tgt": "root:$defs/record.provenance.source"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "ref",
+        "name": "#/$defs/chive",
+        "src": "root:$defs/record.provenance.chive",
+        "tgt": "root:$defs/chive"
+      },
+      "ref"
+    ],
+    [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.provenance.derivedFrom",
+        "tgt": "root:$defs/record.provenance.derivedFrom:items"
+      },
+      "items"
+    ],
+    [
+      {
+        "kind": "ref",
+        "name": "#/$defs/layers",
+        "src": "root:$defs/record.provenance.layers",
+        "tgt": "root:$defs/layers"
+      },
+      "ref"
+    ],
+    [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.relations",
+        "tgt": "root:$defs/record.relations:items"
+      },
+      "items"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "target",
+        "src": "root:$defs/record.relations:items",
+        "tgt": "root:$defs/record.relations:items.target"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "prop",
+        "name": "type",
+        "src": "root:$defs/record.relations:items",
+        "tgt": "root:$defs/record.relations:items.type"
+      },
+      "prop"
+    ],
+    [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.topics",
+        "tgt": "root:$defs/record.topics:items"
+      },
+      "items"
+    ]
+  ],
+  "entries": [
+    "root:$defs/chive",
+    "root:$defs/layers",
+    "root:$defs/record",
+    "root"
+  ],
+  "hyper_edges": {},
+  "incoming": {
+    "root.records": [
+      {
+        "kind": "prop",
+        "name": "records",
+        "src": "root",
+        "tgt": "root.records"
+      }
+    ],
+    "root.records:items": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root.records",
+        "tgt": "root.records:items"
+      }
+    ],
+    "root.site": [
+      {
+        "kind": "prop",
+        "name": "site",
+        "src": "root",
+        "tgt": "root.site"
+      }
+    ],
+    "root.version": [
+      {
+        "kind": "prop",
+        "name": "version",
+        "src": "root",
+        "tgt": "root.version"
+      }
+    ],
+    "root:$defs/chive": [
+      {
+        "kind": "ref",
+        "name": "#/$defs/chive",
+        "src": "root:$defs/record.provenance.chive",
+        "tgt": "root:$defs/chive"
+      }
+    ],
+    "root:$defs/chive.cid": [
+      {
+        "kind": "prop",
+        "name": "cid",
+        "src": "root:$defs/chive",
+        "tgt": "root:$defs/chive.cid"
+      }
+    ],
+    "root:$defs/chive.pds": [
+      {
+        "kind": "prop",
+        "name": "pds",
+        "src": "root:$defs/chive",
+        "tgt": "root:$defs/chive.pds"
+      }
+    ],
+    "root:$defs/chive.uri": [
+      {
+        "kind": "prop",
+        "name": "uri",
+        "src": "root:$defs/chive",
+        "tgt": "root:$defs/chive.uri"
+      }
+    ],
+    "root:$defs/chive.web": [
+      {
+        "kind": "prop",
+        "name": "web",
+        "src": "root:$defs/chive",
+        "tgt": "root:$defs/chive.web"
+      }
+    ],
+    "root:$defs/layers": [
+      {
+        "kind": "ref",
+        "name": "#/$defs/layers",
+        "src": "root:$defs/record.provenance.layers",
+        "tgt": "root:$defs/layers"
+      }
+    ],
+    "root:$defs/layers.cid": [
+      {
+        "kind": "prop",
+        "name": "cid",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.cid"
+      }
+    ],
+    "root:$defs/layers.collection": [
+      {
+        "kind": "prop",
+        "name": "collection",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.collection"
+      }
+    ],
+    "root:$defs/layers.handle": [
+      {
+        "kind": "prop",
+        "name": "handle",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.handle"
+      }
+    ],
+    "root:$defs/layers.manifest": [
+      {
+        "kind": "prop",
+        "name": "manifest",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.manifest"
+      }
+    ],
+    "root:$defs/layers.pds": [
+      {
+        "kind": "prop",
+        "name": "pds",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.pds"
+      }
+    ],
+    "root:$defs/layers.projection": [
+      {
+        "kind": "prop",
+        "name": "projection",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.projection"
+      }
+    ],
+    "root:$defs/layers.uri": [
+      {
+        "kind": "prop",
+        "name": "uri",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.uri"
+      }
+    ],
+    "root:$defs/layers:anyOf0": [
+      {
+        "kind": "variant",
+        "name": "anyOf",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers:anyOf0"
+      }
+    ],
+    "root:$defs/layers:anyOf1": [
+      {
+        "kind": "variant",
+        "name": "anyOf",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers:anyOf1"
+      }
+    ],
+    "root:$defs/record": [
+      {
+        "kind": "ref",
+        "name": "#/$defs/record",
+        "src": "root.records:items",
+        "tgt": "root:$defs/record"
+      }
+    ],
+    "root:$defs/record.abstract": [
+      {
+        "kind": "prop",
+        "name": "abstract",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.abstract"
+      }
+    ],
+    "root:$defs/record.bibliographic": [
+      {
+        "kind": "prop",
+        "name": "bibliographic",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.bibliographic"
+      }
+    ],
+    "root:$defs/record.bibliographic.issue": [
+      {
+        "kind": "prop",
+        "name": "issue",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.issue"
+      }
+    ],
+    "root:$defs/record.bibliographic.key": [
+      {
+        "kind": "prop",
+        "name": "key",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.key"
+      }
+    ],
+    "root:$defs/record.bibliographic.pages": [
+      {
+        "kind": "prop",
+        "name": "pages",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.pages"
+      }
+    ],
+    "root:$defs/record.bibliographic.publisher": [
+      {
+        "kind": "prop",
+        "name": "publisher",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.publisher"
+      }
+    ],
+    "root:$defs/record.bibliographic.type": [
+      {
+        "kind": "prop",
+        "name": "type",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.type"
+      }
+    ],
+    "root:$defs/record.bibliographic.volume": [
+      {
+        "kind": "prop",
+        "name": "volume",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.volume"
+      }
+    ],
+    "root:$defs/record.category": [
+      {
+        "kind": "prop",
+        "name": "category",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.category"
+      }
+    ],
+    "root:$defs/record.contributors": [
+      {
+        "kind": "prop",
+        "name": "contributors",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.contributors"
+      }
+    ],
+    "root:$defs/record.contributors:items": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.contributors",
+        "tgt": "root:$defs/record.contributors:items"
+      }
+    ],
+    "root:$defs/record.contributors:items.affiliation": [
+      {
+        "kind": "prop",
+        "name": "affiliation",
+        "src": "root:$defs/record.contributors:items",
+        "tgt": "root:$defs/record.contributors:items.affiliation"
+      }
+    ],
+    "root:$defs/record.contributors:items.name": [
+      {
+        "kind": "prop",
+        "name": "name",
+        "src": "root:$defs/record.contributors:items",
+        "tgt": "root:$defs/record.contributors:items.name"
+      }
+    ],
+    "root:$defs/record.contributors:items.orcid": [
+      {
+        "kind": "prop",
+        "name": "orcid",
+        "src": "root:$defs/record.contributors:items",
+        "tgt": "root:$defs/record.contributors:items.orcid"
+      }
+    ],
+    "root:$defs/record.contributors:items.record": [
+      {
+        "kind": "prop",
+        "name": "record",
+        "src": "root:$defs/record.contributors:items",
+        "tgt": "root:$defs/record.contributors:items.record"
+      }
+    ],
+    "root:$defs/record.contributors:items.role": [
+      {
+        "kind": "prop",
+        "name": "role",
+        "src": "root:$defs/record.contributors:items",
+        "tgt": "root:$defs/record.contributors:items.role"
+      }
+    ],
+    "root:$defs/record.date": [
+      {
+        "kind": "prop",
+        "name": "date",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.date"
+      }
+    ],
+    "root:$defs/record.description": [
+      {
+        "kind": "prop",
+        "name": "description",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.description"
+      }
+    ],
+    "root:$defs/record.funding": [
+      {
+        "kind": "prop",
+        "name": "funding",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.funding"
+      }
+    ],
+    "root:$defs/record.funding:items": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.funding",
+        "tgt": "root:$defs/record.funding:items"
+      }
+    ],
+    "root:$defs/record.funding:items.amount": [
+      {
+        "kind": "prop",
+        "name": "amount",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.amount"
+      }
+    ],
+    "root:$defs/record.funding:items.award": [
+      {
+        "kind": "prop",
+        "name": "award",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.award"
+      }
+    ],
+    "root:$defs/record.funding:items.awardType": [
+      {
+        "kind": "prop",
+        "name": "awardType",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.awardType"
+      }
+    ],
+    "root:$defs/record.funding:items.currency": [
+      {
+        "kind": "prop",
+        "name": "currency",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.currency"
+      }
+    ],
+    "root:$defs/record.funding:items.directorate": [
+      {
+        "kind": "prop",
+        "name": "directorate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.directorate"
+      }
+    ],
+    "root:$defs/record.funding:items.division": [
+      {
+        "kind": "prop",
+        "name": "division",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.division"
+      }
+    ],
+    "root:$defs/record.funding:items.endDate": [
+      {
+        "kind": "prop",
+        "name": "endDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.endDate"
+      }
+    ],
+    "root:$defs/record.funding:items.name": [
+      {
+        "kind": "prop",
+        "name": "name",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.name"
+      }
+    ],
+    "root:$defs/record.funding:items.program": [
+      {
+        "kind": "prop",
+        "name": "program",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.program"
+      }
+    ],
+    "root:$defs/record.funding:items.spendingEndDate": [
+      {
+        "kind": "prop",
+        "name": "spendingEndDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.spendingEndDate"
+      }
+    ],
+    "root:$defs/record.funding:items.spendingUrl": [
+      {
+        "kind": "prop",
+        "name": "spendingUrl",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.spendingUrl"
+      }
+    ],
+    "root:$defs/record.funding:items.startDate": [
+      {
+        "kind": "prop",
+        "name": "startDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.startDate"
+      }
+    ],
+    "root:$defs/record.funding:items.title": [
+      {
+        "kind": "prop",
+        "name": "title",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.title"
+      }
+    ],
+    "root:$defs/record.funding:items.url": [
+      {
+        "kind": "prop",
+        "name": "url",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.url"
+      }
+    ],
+    "root:$defs/record.id": [
+      {
+        "kind": "prop",
+        "name": "id",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.id"
+      }
+    ],
+    "root:$defs/record.identifiers": [
+      {
+        "kind": "prop",
+        "name": "identifiers",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.identifiers"
+      }
+    ],
+    "root:$defs/record.identifiers:items": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.identifiers",
+        "tgt": "root:$defs/record.identifiers:items"
+      }
+    ],
+    "root:$defs/record.identifiers:items.scheme": [
+      {
+        "kind": "prop",
+        "name": "scheme",
+        "src": "root:$defs/record.identifiers:items",
+        "tgt": "root:$defs/record.identifiers:items.scheme"
+      }
+    ],
+    "root:$defs/record.identifiers:items.value": [
+      {
+        "kind": "prop",
+        "name": "value",
+        "src": "root:$defs/record.identifiers:items",
+        "tgt": "root:$defs/record.identifiers:items.value"
+      }
+    ],
+    "root:$defs/record.kind": [
+      {
+        "kind": "prop",
+        "name": "kind",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.kind"
+      }
+    ],
+    "root:$defs/record.languages": [
+      {
+        "kind": "prop",
+        "name": "languages",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.languages"
+      }
+    ],
+    "root:$defs/record.languages:items": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.languages",
+        "tgt": "root:$defs/record.languages:items"
+      }
+    ],
+    "root:$defs/record.license": [
+      {
+        "kind": "prop",
+        "name": "license",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.license"
+      }
+    ],
+    "root:$defs/record.links": [
+      {
+        "kind": "prop",
+        "name": "links",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.links"
+      }
+    ],
+    "root:$defs/record.links:items": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.links",
+        "tgt": "root:$defs/record.links:items"
+      }
+    ],
+    "root:$defs/record.links:items.label": [
+      {
+        "kind": "prop",
+        "name": "label",
+        "src": "root:$defs/record.links:items",
+        "tgt": "root:$defs/record.links:items.label"
+      }
+    ],
+    "root:$defs/record.links:items.mediaType": [
+      {
+        "kind": "prop",
+        "name": "mediaType",
+        "src": "root:$defs/record.links:items",
+        "tgt": "root:$defs/record.links:items.mediaType"
+      }
+    ],
+    "root:$defs/record.links:items.url": [
+      {
+        "kind": "prop",
+        "name": "url",
+        "src": "root:$defs/record.links:items",
+        "tgt": "root:$defs/record.links:items.url"
+      }
+    ],
+    "root:$defs/record.methods": [
+      {
+        "kind": "prop",
+        "name": "methods",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.methods"
+      }
+    ],
+    "root:$defs/record.methods:items": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.methods",
+        "tgt": "root:$defs/record.methods:items"
+      }
+    ],
+    "root:$defs/record.provenance": [
+      {
+        "kind": "prop",
+        "name": "provenance",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.provenance"
+      }
+    ],
+    "root:$defs/record.provenance.chive": [
+      {
+        "kind": "prop",
+        "name": "chive",
+        "src": "root:$defs/record.provenance",
+        "tgt": "root:$defs/record.provenance.chive"
+      }
+    ],
+    "root:$defs/record.provenance.derivedFrom": [
+      {
+        "kind": "prop",
+        "name": "derivedFrom",
+        "src": "root:$defs/record.provenance",
+        "tgt": "root:$defs/record.provenance.derivedFrom"
+      }
+    ],
+    "root:$defs/record.provenance.derivedFrom:items": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.provenance.derivedFrom",
+        "tgt": "root:$defs/record.provenance.derivedFrom:items"
+      }
+    ],
+    "root:$defs/record.provenance.layers": [
+      {
+        "kind": "prop",
+        "name": "layers",
+        "src": "root:$defs/record.provenance",
+        "tgt": "root:$defs/record.provenance.layers"
+      }
+    ],
+    "root:$defs/record.provenance.snapshot": [
+      {
+        "kind": "prop",
+        "name": "snapshot",
+        "src": "root:$defs/record.provenance",
+        "tgt": "root:$defs/record.provenance.snapshot"
+      }
+    ],
+    "root:$defs/record.provenance.source": [
+      {
+        "kind": "prop",
+        "name": "source",
+        "src": "root:$defs/record.provenance",
+        "tgt": "root:$defs/record.provenance.source"
+      }
+    ],
+    "root:$defs/record.relations": [
+      {
+        "kind": "prop",
+        "name": "relations",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.relations"
+      }
+    ],
+    "root:$defs/record.relations:items": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.relations",
+        "tgt": "root:$defs/record.relations:items"
+      }
+    ],
+    "root:$defs/record.relations:items.target": [
+      {
+        "kind": "prop",
+        "name": "target",
+        "src": "root:$defs/record.relations:items",
+        "tgt": "root:$defs/record.relations:items.target"
+      }
+    ],
+    "root:$defs/record.relations:items.type": [
+      {
+        "kind": "prop",
+        "name": "type",
+        "src": "root:$defs/record.relations:items",
+        "tgt": "root:$defs/record.relations:items.type"
+      }
+    ],
+    "root:$defs/record.role": [
+      {
+        "kind": "prop",
+        "name": "role",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.role"
+      }
+    ],
+    "root:$defs/record.status": [
+      {
+        "kind": "prop",
+        "name": "status",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.status"
+      }
+    ],
+    "root:$defs/record.title": [
+      {
+        "kind": "prop",
+        "name": "title",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.title"
+      }
+    ],
+    "root:$defs/record.topics": [
+      {
+        "kind": "prop",
+        "name": "topics",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.topics"
+      }
+    ],
+    "root:$defs/record.topics:items": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.topics",
+        "tgt": "root:$defs/record.topics:items"
+      }
+    ],
+    "root:$defs/record.url": [
+      {
+        "kind": "prop",
+        "name": "url",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.url"
+      }
+    ],
+    "root:$defs/record.venue": [
+      {
+        "kind": "prop",
+        "name": "venue",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.venue"
+      }
+    ],
+    "root:$defs/record.version": [
+      {
+        "kind": "prop",
+        "name": "version",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.version"
+      }
+    ],
+    "root:$defs/record.year": [
+      {
+        "kind": "prop",
+        "name": "year",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.year"
+      }
+    ]
+  },
+  "mergers": {},
+  "nominal": {},
+  "nsids": {},
+  "orderings": [],
+  "outgoing": {
+    "root": [
+      {
+        "kind": "prop",
+        "name": "records",
+        "src": "root",
+        "tgt": "root.records"
+      },
+      {
+        "kind": "prop",
+        "name": "site",
+        "src": "root",
+        "tgt": "root.site"
+      },
+      {
+        "kind": "prop",
+        "name": "version",
+        "src": "root",
+        "tgt": "root.version"
+      }
+    ],
+    "root.records": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root.records",
+        "tgt": "root.records:items"
+      }
+    ],
+    "root.records:items": [
+      {
+        "kind": "ref",
+        "name": "#/$defs/record",
+        "src": "root.records:items",
+        "tgt": "root:$defs/record"
+      }
+    ],
+    "root:$defs/chive": [
+      {
+        "kind": "prop",
+        "name": "cid",
+        "src": "root:$defs/chive",
+        "tgt": "root:$defs/chive.cid"
+      },
+      {
+        "kind": "prop",
+        "name": "pds",
+        "src": "root:$defs/chive",
+        "tgt": "root:$defs/chive.pds"
+      },
+      {
+        "kind": "prop",
+        "name": "uri",
+        "src": "root:$defs/chive",
+        "tgt": "root:$defs/chive.uri"
+      },
+      {
+        "kind": "prop",
+        "name": "web",
+        "src": "root:$defs/chive",
+        "tgt": "root:$defs/chive.web"
+      }
+    ],
+    "root:$defs/layers": [
+      {
+        "kind": "prop",
+        "name": "cid",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.cid"
+      },
+      {
+        "kind": "prop",
+        "name": "collection",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.collection"
+      },
+      {
+        "kind": "prop",
+        "name": "handle",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.handle"
+      },
+      {
+        "kind": "prop",
+        "name": "manifest",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.manifest"
+      },
+      {
+        "kind": "prop",
+        "name": "pds",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.pds"
+      },
+      {
+        "kind": "prop",
+        "name": "projection",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.projection"
+      },
+      {
+        "kind": "prop",
+        "name": "uri",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers.uri"
+      },
+      {
+        "kind": "variant",
+        "name": "anyOf",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers:anyOf0"
+      },
+      {
+        "kind": "variant",
+        "name": "anyOf",
+        "src": "root:$defs/layers",
+        "tgt": "root:$defs/layers:anyOf1"
+      }
+    ],
+    "root:$defs/record": [
+      {
+        "kind": "prop",
+        "name": "abstract",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.abstract"
+      },
+      {
+        "kind": "prop",
+        "name": "bibliographic",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.bibliographic"
+      },
+      {
+        "kind": "prop",
+        "name": "category",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.category"
+      },
+      {
+        "kind": "prop",
+        "name": "contributors",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.contributors"
+      },
+      {
+        "kind": "prop",
+        "name": "date",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.date"
+      },
+      {
+        "kind": "prop",
+        "name": "description",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.description"
+      },
+      {
+        "kind": "prop",
+        "name": "funding",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.funding"
+      },
+      {
+        "kind": "prop",
+        "name": "id",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.id"
+      },
+      {
+        "kind": "prop",
+        "name": "identifiers",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.identifiers"
+      },
+      {
+        "kind": "prop",
+        "name": "kind",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.kind"
+      },
+      {
+        "kind": "prop",
+        "name": "languages",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.languages"
+      },
+      {
+        "kind": "prop",
+        "name": "license",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.license"
+      },
+      {
+        "kind": "prop",
+        "name": "links",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.links"
+      },
+      {
+        "kind": "prop",
+        "name": "methods",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.methods"
+      },
+      {
+        "kind": "prop",
+        "name": "provenance",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.provenance"
+      },
+      {
+        "kind": "prop",
+        "name": "relations",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.relations"
+      },
+      {
+        "kind": "prop",
+        "name": "role",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.role"
+      },
+      {
+        "kind": "prop",
+        "name": "status",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.status"
+      },
+      {
+        "kind": "prop",
+        "name": "title",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.title"
+      },
+      {
+        "kind": "prop",
+        "name": "topics",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.topics"
+      },
+      {
+        "kind": "prop",
+        "name": "url",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.url"
+      },
+      {
+        "kind": "prop",
+        "name": "venue",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.venue"
+      },
+      {
+        "kind": "prop",
+        "name": "version",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.version"
+      },
+      {
+        "kind": "prop",
+        "name": "year",
+        "src": "root:$defs/record",
+        "tgt": "root:$defs/record.year"
+      }
+    ],
+    "root:$defs/record.bibliographic": [
+      {
+        "kind": "prop",
+        "name": "issue",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.issue"
+      },
+      {
+        "kind": "prop",
+        "name": "key",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.key"
+      },
+      {
+        "kind": "prop",
+        "name": "pages",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.pages"
+      },
+      {
+        "kind": "prop",
+        "name": "publisher",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.publisher"
+      },
+      {
+        "kind": "prop",
+        "name": "type",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.type"
+      },
+      {
+        "kind": "prop",
+        "name": "volume",
+        "src": "root:$defs/record.bibliographic",
+        "tgt": "root:$defs/record.bibliographic.volume"
+      }
+    ],
+    "root:$defs/record.contributors": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.contributors",
+        "tgt": "root:$defs/record.contributors:items"
+      }
+    ],
+    "root:$defs/record.contributors:items": [
+      {
+        "kind": "prop",
+        "name": "affiliation",
+        "src": "root:$defs/record.contributors:items",
+        "tgt": "root:$defs/record.contributors:items.affiliation"
+      },
+      {
+        "kind": "prop",
+        "name": "name",
+        "src": "root:$defs/record.contributors:items",
+        "tgt": "root:$defs/record.contributors:items.name"
+      },
+      {
+        "kind": "prop",
+        "name": "orcid",
+        "src": "root:$defs/record.contributors:items",
+        "tgt": "root:$defs/record.contributors:items.orcid"
+      },
+      {
+        "kind": "prop",
+        "name": "record",
+        "src": "root:$defs/record.contributors:items",
+        "tgt": "root:$defs/record.contributors:items.record"
+      },
+      {
+        "kind": "prop",
+        "name": "role",
+        "src": "root:$defs/record.contributors:items",
+        "tgt": "root:$defs/record.contributors:items.role"
+      }
+    ],
+    "root:$defs/record.funding": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.funding",
+        "tgt": "root:$defs/record.funding:items"
+      }
+    ],
+    "root:$defs/record.funding:items": [
+      {
+        "kind": "prop",
+        "name": "amount",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.amount"
+      },
+      {
+        "kind": "prop",
+        "name": "award",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.award"
+      },
+      {
+        "kind": "prop",
+        "name": "awardType",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.awardType"
+      },
+      {
+        "kind": "prop",
+        "name": "currency",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.currency"
+      },
+      {
+        "kind": "prop",
+        "name": "directorate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.directorate"
+      },
+      {
+        "kind": "prop",
+        "name": "division",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.division"
+      },
+      {
+        "kind": "prop",
+        "name": "endDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.endDate"
+      },
+      {
+        "kind": "prop",
+        "name": "name",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.name"
+      },
+      {
+        "kind": "prop",
+        "name": "program",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.program"
+      },
+      {
+        "kind": "prop",
+        "name": "spendingEndDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.spendingEndDate"
+      },
+      {
+        "kind": "prop",
+        "name": "spendingUrl",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.spendingUrl"
+      },
+      {
+        "kind": "prop",
+        "name": "startDate",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.startDate"
+      },
+      {
+        "kind": "prop",
+        "name": "title",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.title"
+      },
+      {
+        "kind": "prop",
+        "name": "url",
+        "src": "root:$defs/record.funding:items",
+        "tgt": "root:$defs/record.funding:items.url"
+      }
+    ],
+    "root:$defs/record.identifiers": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.identifiers",
+        "tgt": "root:$defs/record.identifiers:items"
+      }
+    ],
+    "root:$defs/record.identifiers:items": [
+      {
+        "kind": "prop",
+        "name": "scheme",
+        "src": "root:$defs/record.identifiers:items",
+        "tgt": "root:$defs/record.identifiers:items.scheme"
+      },
+      {
+        "kind": "prop",
+        "name": "value",
+        "src": "root:$defs/record.identifiers:items",
+        "tgt": "root:$defs/record.identifiers:items.value"
+      }
+    ],
+    "root:$defs/record.languages": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.languages",
+        "tgt": "root:$defs/record.languages:items"
+      }
+    ],
+    "root:$defs/record.links": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.links",
+        "tgt": "root:$defs/record.links:items"
+      }
+    ],
+    "root:$defs/record.links:items": [
+      {
+        "kind": "prop",
+        "name": "label",
+        "src": "root:$defs/record.links:items",
+        "tgt": "root:$defs/record.links:items.label"
+      },
+      {
+        "kind": "prop",
+        "name": "mediaType",
+        "src": "root:$defs/record.links:items",
+        "tgt": "root:$defs/record.links:items.mediaType"
+      },
+      {
+        "kind": "prop",
+        "name": "url",
+        "src": "root:$defs/record.links:items",
+        "tgt": "root:$defs/record.links:items.url"
+      }
+    ],
+    "root:$defs/record.methods": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.methods",
+        "tgt": "root:$defs/record.methods:items"
+      }
+    ],
+    "root:$defs/record.provenance": [
+      {
+        "kind": "prop",
+        "name": "chive",
+        "src": "root:$defs/record.provenance",
+        "tgt": "root:$defs/record.provenance.chive"
+      },
+      {
+        "kind": "prop",
+        "name": "derivedFrom",
+        "src": "root:$defs/record.provenance",
+        "tgt": "root:$defs/record.provenance.derivedFrom"
+      },
+      {
+        "kind": "prop",
+        "name": "layers",
+        "src": "root:$defs/record.provenance",
+        "tgt": "root:$defs/record.provenance.layers"
+      },
+      {
+        "kind": "prop",
+        "name": "snapshot",
+        "src": "root:$defs/record.provenance",
+        "tgt": "root:$defs/record.provenance.snapshot"
+      },
+      {
+        "kind": "prop",
+        "name": "source",
+        "src": "root:$defs/record.provenance",
+        "tgt": "root:$defs/record.provenance.source"
+      }
+    ],
+    "root:$defs/record.provenance.chive": [
+      {
+        "kind": "ref",
+        "name": "#/$defs/chive",
+        "src": "root:$defs/record.provenance.chive",
+        "tgt": "root:$defs/chive"
+      }
+    ],
+    "root:$defs/record.provenance.derivedFrom": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.provenance.derivedFrom",
+        "tgt": "root:$defs/record.provenance.derivedFrom:items"
+      }
+    ],
+    "root:$defs/record.provenance.layers": [
+      {
+        "kind": "ref",
+        "name": "#/$defs/layers",
+        "src": "root:$defs/record.provenance.layers",
+        "tgt": "root:$defs/layers"
+      }
+    ],
+    "root:$defs/record.relations": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.relations",
+        "tgt": "root:$defs/record.relations:items"
+      }
+    ],
+    "root:$defs/record.relations:items": [
+      {
+        "kind": "prop",
+        "name": "target",
+        "src": "root:$defs/record.relations:items",
+        "tgt": "root:$defs/record.relations:items.target"
+      },
+      {
+        "kind": "prop",
+        "name": "type",
+        "src": "root:$defs/record.relations:items",
+        "tgt": "root:$defs/record.relations:items.type"
+      }
+    ],
+    "root:$defs/record.topics": [
+      {
+        "kind": "items",
+        "name": null,
+        "src": "root:$defs/record.topics",
+        "tgt": "root:$defs/record.topics:items"
+      }
+    ]
+  },
+  "policies": {},
+  "protocol": "json-schema",
+  "recursion_points": {},
+  "required": {},
+  "spans": {},
+  "usage_modes": [],
+  "variants": {},
+  "vertices": {
+    "root": {
+      "id": "root",
+      "kind": "object",
+      "nsid": null
+    },
+    "root.records": {
+      "id": "root.records",
+      "kind": "array",
+      "nsid": null
+    },
+    "root.records:items": {
+      "id": "root.records:items",
+      "kind": "object",
+      "nsid": null
+    },
+    "root.site": {
+      "id": "root.site",
+      "kind": "string",
+      "nsid": null
+    },
+    "root.version": {
+      "id": "root.version",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/chive": {
+      "id": "root:$defs/chive",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/chive.cid": {
+      "id": "root:$defs/chive.cid",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/chive.pds": {
+      "id": "root:$defs/chive.pds",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/chive.uri": {
+      "id": "root:$defs/chive.uri",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/chive.web": {
+      "id": "root:$defs/chive.web",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/layers": {
+      "id": "root:$defs/layers",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/layers.cid": {
+      "id": "root:$defs/layers.cid",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/layers.collection": {
+      "id": "root:$defs/layers.collection",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/layers.handle": {
+      "id": "root:$defs/layers.handle",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/layers.manifest": {
+      "id": "root:$defs/layers.manifest",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/layers.pds": {
+      "id": "root:$defs/layers.pds",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/layers.projection": {
+      "id": "root:$defs/layers.projection",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/layers.uri": {
+      "id": "root:$defs/layers.uri",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/layers:anyOf0": {
+      "id": "root:$defs/layers:anyOf0",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/layers:anyOf1": {
+      "id": "root:$defs/layers:anyOf1",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record": {
+      "id": "root:$defs/record",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record.abstract": {
+      "id": "root:$defs/record.abstract",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.bibliographic": {
+      "id": "root:$defs/record.bibliographic",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record.bibliographic.issue": {
+      "id": "root:$defs/record.bibliographic.issue",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.bibliographic.key": {
+      "id": "root:$defs/record.bibliographic.key",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.bibliographic.pages": {
+      "id": "root:$defs/record.bibliographic.pages",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.bibliographic.publisher": {
+      "id": "root:$defs/record.bibliographic.publisher",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.bibliographic.type": {
+      "id": "root:$defs/record.bibliographic.type",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.bibliographic.volume": {
+      "id": "root:$defs/record.bibliographic.volume",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.category": {
+      "id": "root:$defs/record.category",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.contributors": {
+      "id": "root:$defs/record.contributors",
+      "kind": "array",
+      "nsid": null
+    },
+    "root:$defs/record.contributors:items": {
+      "id": "root:$defs/record.contributors:items",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record.contributors:items.affiliation": {
+      "id": "root:$defs/record.contributors:items.affiliation",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.contributors:items.name": {
+      "id": "root:$defs/record.contributors:items.name",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.contributors:items.orcid": {
+      "id": "root:$defs/record.contributors:items.orcid",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.contributors:items.record": {
+      "id": "root:$defs/record.contributors:items.record",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.contributors:items.role": {
+      "id": "root:$defs/record.contributors:items.role",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.date": {
+      "id": "root:$defs/record.date",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.description": {
+      "id": "root:$defs/record.description",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding": {
+      "id": "root:$defs/record.funding",
+      "kind": "array",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items": {
+      "id": "root:$defs/record.funding:items",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.amount": {
+      "id": "root:$defs/record.funding:items.amount",
+      "kind": "integer",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.award": {
+      "id": "root:$defs/record.funding:items.award",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.awardType": {
+      "id": "root:$defs/record.funding:items.awardType",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.currency": {
+      "id": "root:$defs/record.funding:items.currency",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.directorate": {
+      "id": "root:$defs/record.funding:items.directorate",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.division": {
+      "id": "root:$defs/record.funding:items.division",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.endDate": {
+      "id": "root:$defs/record.funding:items.endDate",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.name": {
+      "id": "root:$defs/record.funding:items.name",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.program": {
+      "id": "root:$defs/record.funding:items.program",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.spendingEndDate": {
+      "id": "root:$defs/record.funding:items.spendingEndDate",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.spendingUrl": {
+      "id": "root:$defs/record.funding:items.spendingUrl",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.startDate": {
+      "id": "root:$defs/record.funding:items.startDate",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.title": {
+      "id": "root:$defs/record.funding:items.title",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.funding:items.url": {
+      "id": "root:$defs/record.funding:items.url",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.id": {
+      "id": "root:$defs/record.id",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.identifiers": {
+      "id": "root:$defs/record.identifiers",
+      "kind": "array",
+      "nsid": null
+    },
+    "root:$defs/record.identifiers:items": {
+      "id": "root:$defs/record.identifiers:items",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record.identifiers:items.scheme": {
+      "id": "root:$defs/record.identifiers:items.scheme",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record.identifiers:items.value": {
+      "id": "root:$defs/record.identifiers:items.value",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.kind": {
+      "id": "root:$defs/record.kind",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record.languages": {
+      "id": "root:$defs/record.languages",
+      "kind": "array",
+      "nsid": null
+    },
+    "root:$defs/record.languages:items": {
+      "id": "root:$defs/record.languages:items",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.license": {
+      "id": "root:$defs/record.license",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.links": {
+      "id": "root:$defs/record.links",
+      "kind": "array",
+      "nsid": null
+    },
+    "root:$defs/record.links:items": {
+      "id": "root:$defs/record.links:items",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record.links:items.label": {
+      "id": "root:$defs/record.links:items.label",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.links:items.mediaType": {
+      "id": "root:$defs/record.links:items.mediaType",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.links:items.url": {
+      "id": "root:$defs/record.links:items.url",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.methods": {
+      "id": "root:$defs/record.methods",
+      "kind": "array",
+      "nsid": null
+    },
+    "root:$defs/record.methods:items": {
+      "id": "root:$defs/record.methods:items",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.provenance": {
+      "id": "root:$defs/record.provenance",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record.provenance.chive": {
+      "id": "root:$defs/record.provenance.chive",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record.provenance.derivedFrom": {
+      "id": "root:$defs/record.provenance.derivedFrom",
+      "kind": "array",
+      "nsid": null
+    },
+    "root:$defs/record.provenance.derivedFrom:items": {
+      "id": "root:$defs/record.provenance.derivedFrom:items",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.provenance.layers": {
+      "id": "root:$defs/record.provenance.layers",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record.provenance.snapshot": {
+      "id": "root:$defs/record.provenance.snapshot",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.provenance.source": {
+      "id": "root:$defs/record.provenance.source",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.relations": {
+      "id": "root:$defs/record.relations",
+      "kind": "array",
+      "nsid": null
+    },
+    "root:$defs/record.relations:items": {
+      "id": "root:$defs/record.relations:items",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record.relations:items.target": {
+      "id": "root:$defs/record.relations:items.target",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.relations:items.type": {
+      "id": "root:$defs/record.relations:items.type",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record.role": {
+      "id": "root:$defs/record.role",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.status": {
+      "id": "root:$defs/record.status",
+      "kind": "object",
+      "nsid": null
+    },
+    "root:$defs/record.title": {
+      "id": "root:$defs/record.title",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.topics": {
+      "id": "root:$defs/record.topics",
+      "kind": "array",
+      "nsid": null
+    },
+    "root:$defs/record.topics:items": {
+      "id": "root:$defs/record.topics:items",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.url": {
+      "id": "root:$defs/record.url",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.venue": {
+      "id": "root:$defs/record.venue",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.version": {
+      "id": "root:$defs/record.version",
+      "kind": "string",
+      "nsid": null
+    },
+    "root:$defs/record.year": {
+      "id": "root:$defs/record.year",
+      "kind": "integer",
+      "nsid": null
+    }
+  }
+}

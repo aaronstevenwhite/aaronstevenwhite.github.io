@@ -1,5 +1,39 @@
 papers:
   - citation: "bib"
+    bib_key: "kriz_multivent-raw_2026"
+    tags: ["datasets-evaluation", "information-extraction"]
+    links:
+    - label: "arXiv"
+      href: "https://arxiv.org/abs/2609.28437"
+    - label: "PDF"
+      href: "https://arxiv.org/pdf/2609.28437"
+    - label: "Dataset"
+      href: "https://huggingface.co/datasets/hltcoe/multivent-raw"
+    - label: "Evaluation code"
+      href: "https://github.com/hltcoe/multivent-raw"
+
+  - citation: "bib"
+    bib_key: "zong_large-scale_2026"
+    tags: ["computational-psycholinguistics", "semantic-theory", "datasets-evaluation"]
+    links:
+    - label: "LingBuzz"
+      href: "https://ling.auf.net/lingbuzz/010099"
+    - label: "PDF"
+      href: "https://ling.auf.net/lingbuzz/010099/current.pdf"
+
+  - citation: "bib"
+    bib_key: "white_aspect_2026"
+    tags: ["semantic-theory", "computational-psycholinguistics", "datasets-evaluation"]
+    chive_uri: "at://did:plc:34mbm5v3umztwvvgnttvcz6e/pub.chive.eprint.submission/3n35m52m6ls2h"
+    links:
+    - label: "data"
+      href: "https://factslab.io/data/aspect-is-not-fixed/"
+    - label: "code"
+      href: "https://github.com/SuperMereo/aspect-is-not-fixed"
+    - label: "bib"
+      href: "/assets/bibliography/white_aspect_2026.bib"
+
+  - citation: "bib"
     bib_key: "walden_cross-document_2025"
     tags: ["information-extraction", "datasets-evaluation"]
     links:
@@ -15,6 +49,8 @@ papers:
     bib_key: "grove_factivity_2025"
     tags: ["semantic-theory", "computational-psycholinguistics", "natural-language-understanding"]
     links:
+    - label: "Analysis code"
+      href: "https://github.com/FACTSlab/grove-white-factivity"
     - label: "pdf"
       href: "https://link.springer.com/article/10.1007/s11050-025-09244-9"
     - label: "doi"
@@ -87,6 +123,8 @@ papers:
     bib_key: "cao_generating_2024"
     tags: ["computational-psycholinguistics", "datasets-evaluation"]
     links:
+    - label: "Analysis code"
+      href: "https://github.com/SuperMereo/generating-event-descriptions"
     - label: "pdf"
       href: "https://ling.auf.net/lingbuzz/008208/current.pdf"
     - label: "bib"
@@ -188,6 +226,7 @@ papers:
       save: "/bibliography/chen_iterative_2023.bib"
 
   - citation: "White, Aaron Steven, and Jeffrey Lidz. 2022. Lexicalization in the developing parser. <i>Glossa Psycholinguistics</i> 1(1): 2, 1-22."
+    bib_key: "white_lexicalization_2022"
     tags: ["language-acquisition", "computational-psycholinguistics"]
     links:
     - label: "pdf"
@@ -228,6 +267,7 @@ papers:
       save: "/bibliography/kane_intensional_2022.bib"
       
   - citation: "Huang, Nick, Aaron Steven White, Chia-Hsuan Liao, Valentine Hacquard, and Jeffrey Lidz. 2022. Syntactic bootstrapping attitude verbs despite impoverished morphosyntax. <i>Language Acquisition</i> 29(1): 27--53."
+    title: "Syntactic bootstrapping attitude verbs despite impoverished morphosyntax"
     tags: ["language-acquisition", "semantic-theory", "computational-psycholinguistics"]
     links:
     - label: "pdf&nbsp;(preprint)"
@@ -384,7 +424,7 @@ papers:
     - label: "pdf"
       href: "https://www.aclweb.org/anthology/2020.scil-1.45.pdf"
     - label: "data"
-      href: "http://megaattitude.io/projects/mega-negraising/"	
+      href: "http://megaattitude.io/projects/mega-negraising/"
     - label: "doi"
       href: "https://doi.org/10.7275/yts0-q989"
     - label: "bib"
@@ -466,6 +506,7 @@ papers:
       save: "/bibliography/yan_framework_2019.bib"
     
   - citation: "Yan, Shaorong, and Aaron Steven White. 2019. Understanding Event Related Potentials during Reading Using Pre-Compiled Abstractive Decoders."
+    title: "Understanding Event Related Potentials during Reading Using Pre-Compiled Abstractive Decoders"
     tags: ["computational-psycholinguistics"]
     links:
     - label: "pdf"
@@ -640,6 +681,7 @@ papers:
       save: "/bibliography/white_computational_2016.bib"
 
   - citation: "White, Aaron Steven, Philip Resnik, Valentine Hacquard, and Jeffrey Lidz. 2016. The Contextual Modulation of Semantic Information."
+    title: "The Contextual Modulation of Semantic Information"
     tags: ["computational-psycholinguistics", "language-acquisition"]
     links:
     - label: "pdf"
@@ -648,6 +690,7 @@ papers:
       href: "https://github.com/aaronstevenwhite/SpatialHumanSimulationExperiments"
 
   - citation: "White, Aaron Steven. 2016. The Interaction of Implicativity with the Form and Scope of Negation."
+    title: "The Interaction of Implicativity with the Form and Scope of Negation"
     tags: ["semantic-theory", "computational-psycholinguistics"]
     links:
     - label: "pdf"
@@ -659,6 +702,8 @@ papers:
     bib_key: "white_information_2015"
     tags: ["language-acquisition", "semantic-theory", "computational-psycholinguistics"]
     links:
+    - label: "Analysis code"
+      href: "https://github.com/aaronstevenwhite/NonnegativeProjectionModel"
     - label: "pdf"
       href: "https://drum.lib.umd.edu/bitstream/handle/1903/17095/White_umd_0117E_16547.pdf"
     - label: "doi"
@@ -684,7 +729,7 @@ papers:
     tags: ["semantic-theory"]
     links:
     - label: "pdf&nbsp;(preprint)"
-      href: "http://aaronstevenwhite.io/papers/white_factive-implicatives_2014.pdf"
+      href: "https://aaronstevenwhite.io/papers/white_factive-implicatives_2014.pdf"
     - label: "bib"
       href: "white_factive-implicatives_2014"
       save: "/bibliography/white_factive-implicatives_2014.bib"
@@ -706,7 +751,7 @@ papers:
     tags: ["semantic-theory", "language-acquisition", "computational-psycholinguistics"]
     links:
     - label: "pdf&nbsp;(preprint)"
-      href: "http://aaronstevenwhite.io/papers/white_discovering_2014.pdf"
+      href: "https://aaronstevenwhite.io/papers/white_discovering_2014.pdf"
     - label: "data"
       href: "https://github.com/aaronstevenwhite/ProjectionExperiments"
     - label: "bib"

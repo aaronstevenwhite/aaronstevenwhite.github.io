@@ -53,15 +53,14 @@ const edges = [...edgeWeights.entries()].map(([key, weight]) => {
   return { source, target, weight };
 });
 
-const graphDataJson = JSON.stringify({ nodes, edges });
+const graphDataJson = JSON.stringify({ nodes, edges }).replace(/</g, '\\u003c');
 ---
 
 <div class="cag-container">
-  <h3 class="cag-title">Co-Author Network</h3>
   <div class="cag-wrap">
     <div class="cag-graph" id="cag-graph"></div>
     <div class="cag-panel" id="cag-panel" hidden>
-      <button class="cag-panel-close" id="cag-panel-close">&times;</button>
+      <button class="cag-panel-close" id="cag-panel-close" type="button" aria-label="Close collaborator details">&times;</button>
       <div id="cag-panel-content"></div>
     </div>
   </div>
@@ -78,7 +77,7 @@ const graphDataJson = JSON.stringify({ nodes, edges });
     const panel = document.getElementById('cag-panel');
     const panelContent = document.getElementById('cag-panel-content');
     const panelClose = document.getElementById('cag-panel-close');
-    if (!container || !dataEl) return;
+    if (!container || !dataEl || container.querySelector('svg')) return;
 
     const data = JSON.parse(dataEl.textContent || '{}');
     if (!data.nodes?.length) return;
@@ -86,7 +85,7 @@ const graphDataJson = JSON.stringify({ nodes, edges });
     container.innerHTML = '';
 
     const width = container.clientWidth || 800;
-    const height = 400;
+    const height = container.clientHeight || 400;
 
     const maxPapers = Math.max(...data.nodes.map((n: any) => n.papers));
     const maxWeight = Math.max(...data.edges.map((e: any) => e.weight));
@@ -97,8 +96,9 @@ const graphDataJson = JSON.stringify({ nodes, edges });
 
     const svg = d3.select(container)
       .append('svg')
-      .attr('width', width)
-      .attr('height', height);
+      .attr('viewBox', `0 0 ${width} ${height}`)
+      .attr('width', '100%')
+      .attr('height', '100%');
 
     const simulation = d3.forceSimulation(data.nodes)
       .force('link', d3.forceLink(data.edges).id((d: any) => d.id).distance(60))
@@ -126,13 +126,22 @@ const graphDataJson = JSON.stringify({ nodes, edges });
       .attr('stroke', 'var(--bg)')
       .attr('stroke-width', 1)
       .attr('cursor', 'pointer')
+      .attr('tabindex', 0)
+      .attr('role', 'button')
+      .attr('aria-label', (d: any) => d.id + ', ' + d.papers + ' papers')
+      .on('keydown', function(event: KeyboardEvent) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          this.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        }
+      })
       .on('click', function(_: any, d: any) {
         // Reset all nodes
         node.attr('fill', (n: any) => n.isCenter ? 'var(--accent)' : 'var(--text-muted)')
             .attr('fill-opacity', (n: any) => n.isCenter ? 1 : 0.6);
         // Highlight clicked node
         if (!d.isCenter) {
-          d3.select(this).attr('fill', '#C85A17').attr('fill-opacity', 1);
+          d3.select(this).attr('fill', 'var(--ink)').attr('fill-opacity', 1);
         }
 
         if (!panel || !panelContent) return;
@@ -221,15 +230,7 @@ const graphDataJson = JSON.stringify({ nodes, edges });
 
 <style is:global>
   .cag-container {
-    margin: var(--space-12) 0;
-  }
-
-  .cag-title {
-    font-family: var(--font-sans);
-    font-size: var(--text-lg);
-    font-weight: 600;
-    margin-bottom: var(--space-4);
-    color: var(--text);
+    margin: var(--space-6) 0;
   }
 
   .cag-wrap {
@@ -243,7 +244,7 @@ const graphDataJson = JSON.stringify({ nodes, edges });
     height: 400px;
     overflow: hidden;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 2px;
     background: var(--surface);
   }
 
@@ -259,10 +260,9 @@ const graphDataJson = JSON.stringify({ nodes, edges });
     width: 300px;
     background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 0 8px 8px 0;
+    border-radius: 0 2px 2px 0;
     padding: var(--space-6);
     overflow-y: auto;
-    box-shadow: -4px 0 12px rgba(0,0,0,0.06);
     z-index: 10;
   }
 

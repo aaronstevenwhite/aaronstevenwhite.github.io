@@ -1,0 +1,49 @@
+---
+import { paperViews, type PaperView } from '../../lib/paper-views';
+
+interface Props { active?: PaperView['id'] }
+const { active } = Astro.props;
+---
+<nav class="paper-views" aria-label="Explore papers">
+  <span class="paper-views-label" aria-hidden="true">Explore papers</span>
+  <ul>
+    {paperViews.map(view => <li>
+      <a href={'/papers/' + view.id + '/'} aria-current={active === view.id ? 'page' : undefined}>{view.title}</a>
+    </li>)}
+  </ul>
+</nav>
+
+<style>
+  .paper-views {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: clamp(1.25rem, 4vw, 3rem);
+    border-block-end: 1px solid var(--line);
+    margin-block-end: clamp(1.25rem, 3vw, 2rem);
+  }
+  .paper-views-label {
+    color: var(--muted);
+    font-size: .875rem;
+  }
+  ul { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 3.5vw, 2.25rem); }
+  a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--green);
+    font-size: .95rem;
+    font-weight: 550;
+    text-decoration: underline;
+    text-underline-offset: .28em;
+    text-decoration-color: var(--rule);
+  }
+  a:hover { text-decoration-color: currentColor; }
+  a[aria-current="page"] { color: var(--ink); text-decoration-color: currentColor; }
+  @media (max-width: 37rem) {
+    .paper-views { display: block; }
+    .paper-views-label { display: block; margin-block-start: .65rem; }
+    ul { column-gap: clamp(.65rem, 3.5vw, 1.2rem); }
+    a { font-size: .875rem; }
+  }
+</style>

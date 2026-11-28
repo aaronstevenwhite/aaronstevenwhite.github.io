@@ -1,0 +1,162 @@
+{
+  "awards": {
+    "nsf-2214933": {
+      "name": "National Science Foundation",
+      "award": "BCS-2214933",
+      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2214933",
+      "title": "The typology of subordinate clauses: A case study",
+      "awardType": "Standard Grant",
+      "amount": 439222,
+      "currency": "USD",
+      "startDate": "2022-08-15",
+      "endDate": "2027-07-31",
+      "directorate": "Directorate for Social, Behavioral and Economic Sciences",
+      "division": "Division of Behavioral and Cognitive Sciences",
+      "program": "Dynamic Language Infrastructure and Linguistics",
+      "spendingEndDate": "2025-07-31",
+      "spendingUrl": "https://www.usaspending.gov/award/ASST_NON_2214933_4900/"
+    },
+    "nsf-1748969": {
+      "name": "National Science Foundation",
+      "award": "BCS-1748969",
+      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1748969",
+      "title": "Collaborative Research: The MegaAttitude Project: Investigating selection and polysemy at the scale of the lexicon",
+      "awardType": "Continuing Grant",
+      "amount": 284280,
+      "currency": "USD",
+      "startDate": "2018-09-01",
+      "endDate": "2025-02-28",
+      "directorate": "Directorate for Social, Behavioral and Economic Sciences",
+      "division": "Division of Behavioral and Cognitive Sciences",
+      "program": "Linguistics, Cross-Directorate Activities"
+    },
+    "nsf-1749025": {
+      "name": "National Science Foundation",
+      "award": "BCS-1749025",
+      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1749025",
+      "title": "Collaborative Research:  The MegaAttitude Project: Investigating selection and polysemy at the scale of the lexicon",
+      "awardType": "Continuing Grant",
+      "amount": 123650,
+      "currency": "USD",
+      "startDate": "2018-09-01",
+      "endDate": "2023-02-28",
+      "directorate": "Directorate for Social, Behavioral and Economic Sciences",
+      "division": "Division of Behavioral and Cognitive Sciences",
+      "program": "Linguistics, Cross-Directorate Activities"
+    },
+    "nsf-2040831": {
+      "name": "National Science Foundation",
+      "award": "BCS-2040831",
+      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2040831",
+      "title": "Collaborative Research: Computational Modeling of the Internal Structure of Events",
+      "awardType": "Standard Grant",
+      "amount": 346437,
+      "currency": "USD",
+      "startDate": "2021-09-15",
+      "endDate": "2027-02-28",
+      "directorate": "Directorate for Social, Behavioral and Economic Sciences",
+      "division": "Division of Behavioral and Cognitive Sciences",
+      "program": "Linguistics"
+    },
+    "nsf-2040820": {
+      "name": "National Science Foundation",
+      "award": "BCS-2040820",
+      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2040820",
+      "title": "Collaborative Research: Computational Modeling of the Internal Structure of Events",
+      "awardType": "Standard Grant",
+      "amount": 103495,
+      "currency": "USD",
+      "startDate": "2021-09-15",
+      "endDate": "2025-02-28",
+      "directorate": "Directorate for Social, Behavioral and Economic Sciences",
+      "division": "Division of Behavioral and Cognitive Sciences",
+      "program": "Linguistics"
+    },
+    "nsf-2237175": {
+      "name": "National Science Foundation",
+      "award": "BCS-2237175",
+      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2237175",
+      "program": "CAREER, Linguistics, Robust Intelligence",
+      "title": "CAREER: Logical Form Induction",
+      "awardType": "Continuing Grant",
+      "amount": 497928,
+      "currency": "USD",
+      "startDate": "2023-04-15",
+      "endDate": "2028-03-31",
+      "directorate": "Directorate for Social, Behavioral and Economic Sciences",
+      "division": "Division of Behavioral and Cognitive Sciences"
+    },
+    "darpa-aida": {
+      "name": "DARPA",
+      "program": "AIDA",
+      "url": "https://www.darpa.mil/research/programs/active-interpretation-of-disparate-alternatives"
+    },
+    "darpa-kairos": {
+      "name": "DARPA",
+      "program": "KAIROS",
+      "url": "https://www.darpa.mil/research/programs/knowledge-directed-artificial-intelligence-reasoning-over-schemas"
+    },
+    "iarpa-better": {
+      "name": "IARPA",
+      "program": "BETTER",
+      "url": "https://www.iarpa.gov/research-programs/better"
+    },
+    "hltcoe": {
+      "name": "Human Language Technology Center of Excellence",
+      "url": "https://hltcoe.jhu.edu/"
+    }
+  },
+  "records": {
+    "project:zulu": [
+      "nsf-2214933"
+    ],
+    "project:megaattitude": [
+      "nsf-1748969",
+      "nsf-1749025"
+    ],
+    "project:supermereo": [
+      "nsf-2040831",
+      "nsf-2040820"
+    ],
+    "project:cdae": [
+      "nsf-2040831",
+      "nsf-2040820",
+      "hltcoe"
+    ],
+    "project:lofi": [
+      "nsf-2237175"
+    ],
+    "project:decomp": [
+      "darpa-aida",
+      "darpa-kairos",
+      "iarpa-better"
+    ],
+    "paper:zong_large-scale_2026": [
+      "nsf-2214933"
+    ],
+    "paper:kane_intensional_2022": [
+      "nsf-1748969"
+    ],
+    "paper:white_believing_2021": [
+      "nsf-1748969"
+    ],
+    "paper:gantt_event_2024": [
+      "nsf-2040831"
+    ],
+    "paper:vashishtha_famus_2024": [
+      "darpa-aida",
+      "iarpa-better",
+      "nsf-2040831"
+    ],
+    "dataset:https://github.com/FACTSlab/FAMuS": [
+      "darpa-aida",
+      "iarpa-better",
+      "nsf-2040831"
+    ],
+    "dataset:FAMuS": [
+      "darpa-aida",
+      "iarpa-better",
+      "nsf-2040831"
+    ]
+  }
+}

@@ -3,7 +3,7 @@ current:
     title: "Intro to Computational Linguistics"
     description: "Covers foundational concepts in computational linguistics for students with strong linguistic backgrounds. Emphasizes formal languages as analytical tools and teaches algorithm implementation, including finite state phonological and morphological parsing, and syntactic parsing."
     syllabus_slug: "ling-224-424-spring-2026"
-    course_notes_url: "http://aaronstevenwhite.io/intro-to-cl/"
+    course_notes_url: "https://aaronstevenwhite.io/intro-to-cl/"
   - number: "LING 214/414"
     title: "Statistical Methods in Linguistics"
     description: "Introduction to probability and statistics for linguistics. Topics include elementary probability theory, descriptive and inferential statistics, machine learning concepts, and fixed and mixed effects models. Concepts explored through linguistic case studies including judgment data, reaction times, and acoustic measurements."
