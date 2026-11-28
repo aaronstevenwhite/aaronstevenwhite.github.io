@@ -94,12 +94,6 @@ repos:
     url: https://github.com/idiolect-dev/fieldwork
     language: TypeScript
 
-  - name: cospan
-    owner: cospan-dev
-    title: Cospan
-    description: "Federated code collaboration and structural version control on AT Protocol."
-    url: https://github.com/cospan-dev/cospan
-
   - name: hypo
     owner: gray-card
     title: Hypo

@@ -729,7 +729,7 @@ papers:
     tags: ["semantic-theory"]
     links:
     - label: "pdf&nbsp;(preprint)"
-      href: "http://aaronstevenwhite.io/papers/white_factive-implicatives_2014.pdf"
+      href: "https://aaronstevenwhite.io/papers/white_factive-implicatives_2014.pdf"
     - label: "bib"
       href: "white_factive-implicatives_2014"
       save: "/bibliography/white_factive-implicatives_2014.bib"
@@ -751,7 +751,7 @@ papers:
     tags: ["semantic-theory", "language-acquisition", "computational-psycholinguistics"]
     links:
     - label: "pdf&nbsp;(preprint)"
-      href: "http://aaronstevenwhite.io/papers/white_discovering_2014.pdf"
+      href: "https://aaronstevenwhite.io/papers/white_discovering_2014.pdf"
     - label: "data"
       href: "https://github.com/aaronstevenwhite/ProjectionExperiments"
     - label: "bib"

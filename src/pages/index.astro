@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import HomePlate from '../components/HomePlate.astro';
+import { meetingSchedulerUrl } from '../lib/scheduling';
 import { loadYaml, loadYamlSafe } from '../lib/data';
 import { loadBibliography } from '../lib/bibtex';
 import * as chrono from 'chrono-node';
@@ -29,7 +30,10 @@ const links = [
 ];
 ---
 <Base activeNav="home" structuredData={identity}>
-  <HomePlate title={["Aaron Steven", "White"]} description="Computational semanticist" affiliation="University of Rochester" links={links} />
+  <HomePlate title={["Aaron Steven", "White"]} description="Computational semanticist" affiliation="University of Rochester" links={links}>
+    <a slot="action" class="home-schedule" href={meetingSchedulerUrl} aria-haspopup="dialog"
+      aria-controls="meeting-scheduler" data-schedule-trigger>Schedule a meeting</a>
+  </HomePlate>
   <div class="frame">
     <section class="split-section">
       <h2>Selected Papers</h2>
@@ -99,3 +103,17 @@ const links = [
     </section>}
   </div>
 </Base>
+
+<style>
+  .home-schedule { display: none; }
+  @media (max-width: 40rem) {
+    .home-schedule {
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+      min-block-size: 44px;
+      margin-block-start: .55rem;
+      font-size: .95rem;
+    }
+  }
+</style>

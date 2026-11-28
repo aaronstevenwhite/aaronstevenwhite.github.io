@@ -6,13 +6,13 @@ export const featuredTools = [
     repository: 'https://github.com/panproto/panproto',
   },
   {
-    id: 'chive', title: 'Chive', website: 'https://chive.pub/',
+    id: 'chive', title: 'chive', website: 'https://chive.pub/',
     description: 'A decentralized eprint service on AT Protocol.',
     role: undefined,
     repository: 'https://github.com/chive-pub/chive',
   },
   {
-    id: 'layers', title: 'Layers', website: 'https://layers.pub/',
+    id: 'layers', title: 'layers', website: 'https://layers.pub/',
     description: 'Composable linguistic annotation records on AT Protocol.',
     role: 'Dataset entries can point to the publishing account and record collection that feed a read-only explorer.',
     repository: 'https://github.com/layers-pub/layers',
@@ -27,7 +27,6 @@ export const aspect = {
   year: 2026,
   license: 'CC BY-SA 4.0',
   source: 'https://github.com/SuperMereo/aspect-is-not-fixed',
-  repository: 'https://repo.factslab.io/',
   handle: 'corpus.aspect-is-not-fixed.eng.repo.factslab.io',
   pds: 'https://repo.layers.pub',
   collection: 'pub.layers.corpus.corpus',

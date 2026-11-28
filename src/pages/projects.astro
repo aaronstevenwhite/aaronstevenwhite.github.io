@@ -29,7 +29,7 @@ const projectsWithCode = new Set(codeNodes.filter(node => node.kind === 'project
         </ul>
         {fundingFor('project:' + project.id).length > 0 && <div class="project-funding">
           <p>Funding</p>
-          <FundingSources record={'project:' + project.id} showDetails />
+          <FundingSources record={'project:' + project.id} />
         </div>}
       </div>
     </section>)}

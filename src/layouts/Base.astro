@@ -2,15 +2,16 @@
 import { ClientRouter } from 'astro:transitions';
 import SiteMast from '../components/SiteMast.astro';
 import SiteSearch from '../components/SiteSearch.astro';
+import MeetingScheduler from '../components/MeetingScheduler.astro';
 import ScrollProgress from '../components/ScrollProgress.astro';
 import KeyboardNav from '../components/KeyboardNav.astro';
 import '../styles/global.css';
 import '../styles/konica.css';
 import '../styles/personal.css';
 
-interface Props { title?: string; description?: string; activeNav?: string; structuredData?: Record<string, unknown> }
+interface Props { title?: string; description?: string; activeNav?: string; structuredData?: Record<string, unknown>; noindex?: boolean }
 const name = 'Aaron Steven White';
-const { title = name, description = 'Computational semantics at the University of Rochester.', activeNav = '', structuredData } = Astro.props;
+const { title = name, description = 'Computational semantics at the University of Rochester.', activeNav = '', structuredData, noindex = false } = Astro.props;
 const fullTitle = title === name ? name : title + ' | ' + name;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 const sibling = { href: 'https://factslab.io/', label: 'FACTS.lab' };
@@ -32,6 +33,7 @@ const jsonLd = JSON.stringify(structuredData || { '@context': 'https://schema.or
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={name} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/json" title="Research catalogue" href="/research-catalog.json" />
     <link rel="icon" href="/favicon.ico" />
@@ -68,6 +70,7 @@ const jsonLd = JSON.stringify(structuredData || { '@context': 'https://schema.or
       </div>
     </footer>
     <SiteSearch />
+    <MeetingScheduler />
     <KeyboardNav />
   </body>
 </html>

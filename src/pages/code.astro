@@ -8,8 +8,8 @@ import { codeRepositories, sideProjectSites } from '../lib/code-catalogue';
 const languages = [...new Set(codeRepositories.flatMap(repo => repo.language ? [repo.language] : []))].sort();
 const owners = [...new Set(codeRepositories.map(repo => repo.owner))].sort((a, b) => a.localeCompare(b));
 const groups = [
-  { kind: 'application', title: 'Applications' },
   { kind: 'library', title: 'Libraries' },
+  { kind: 'application', title: 'Applications' },
   { kind: 'side-project', title: 'Side projects' },
 ] as const;
 ---

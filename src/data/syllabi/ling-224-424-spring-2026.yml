@@ -9,7 +9,7 @@ course:
 instructor:
   name: "Aaron Steven White"
   office: "511A Lattimore Hall"
-  website: "http://aaronstevenwhite.io"
+  website: "https://aaronstevenwhite.io"
   office_hours:
     type: "by-appointment"
     url: "https://app.squarespacescheduling.com/schedule.php?owner=26977798&appointmentType=36264617"
@@ -29,7 +29,7 @@ communication:
   url: "https://intro-to-cl-spring-2026.zulipchat.com/"
   notes: ""
 
-course_notes_url: "http://aaronstevenwhite.io/intro-to-cl/"
+course_notes_url: "https://aaronstevenwhite.io/intro-to-cl/"
 description: "This course covers foundational concepts in computational linguistics. Major focus is placed on the use of formal languages as a tool for understanding natural language as well as on developing students' ability to implement foundational algorithms pertaining to those formal languages. Topics include basic formal language theory, finite state phonological and morphological parsing, and syntactic parsing for context free grammars and mildly context sensitive formalisms."
 prerequisites:
   - "LIN110 (Introduction to Linguistic Analysis)"
@@ -56,7 +56,7 @@ materials:
   readings:
     - title: "Course notes"
       authors: ""
-      url: "http://aaronstevenwhite.io/intro-to-cl/"
+      url: "https://aaronstevenwhite.io/intro-to-cl/"
       notes: "There are two kinds of readings in this course: (i) the course notes and (ii) primary and secondary sources. For each module, I will specify the primary and secondary sources you should read for that module at the beginning of the course notes for that module. I expect you to read both before the lecture they are associated with and will assume that you have."
 
 assessment:

@@ -10,7 +10,6 @@ on:
         type: string
         description: Commit to publish after a successful metadata refresh
 
-
 permissions:
   contents: read
   pages: write
@@ -22,7 +21,9 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,8 +34,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run metadata:check
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - name: Verify the launch artifact
+        run: |
+          test "$(cat dist/CNAME)" = aaronstevenwhite.io
+          test ! -e dist/notes
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin "$GITHUB_REF" | cut -f1)"
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 

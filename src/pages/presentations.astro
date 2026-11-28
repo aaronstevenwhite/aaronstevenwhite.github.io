@@ -16,7 +16,7 @@ interface Presentation {
 }
 
 interface YearGroup {
-  year: number;
+  year: number | string;
   class: string;
   presentations: Presentation[];
 }
@@ -26,20 +26,18 @@ const years = yearGroups.map(g => g.year);
 ---
 
 <Base title="Presentations" activeNav="presentations" description="Presentations by Aaron Steven White.">
-  <PageIntro>
+  <PageIntro class="presentations-intro">
     <h1>Presentations</h1>
   </PageIntro>
-  <div class="presentations-page container">
-
-    <!-- Year filter -->
-    <div class="year-filter" id="year-filter">
-      <button class="year-btn active" data-year="all">All</button>
+  <div class="presentations-page frame">
+    <TalkMap />
+    <div class="year-filter" id="year-filter" role="group" aria-label="Filter presentations by year"
+      style={`--year-count: ${years.length + 1}`}>
+      <button type="button" class="year-btn active" data-year="all" aria-pressed="true">All</button>
       {years.map(year => (
-        <button class="year-btn" data-year={String(year)}>{year}</button>
+        <button type="button" class="year-btn" data-year={String(year)} aria-pressed="false">{year}</button>
       ))}
     </div>
-
-    <details class="optional-view"><summary>Map of talks and presentations</summary><TalkMap /></details>
 
     <!-- Presentations list -->
     <div class="pres-list">
@@ -75,73 +73,46 @@ const years = yearGroups.map(g => g.year);
 </Base>
 
 <style>
+  :global(.presentations-intro) { padding-block-end: 0; }
+  :global(.presentations-intro)::after { content: none; }
+
+  .presentations-page { container-type: inline-size; }
   .year-filter {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1);
-    padding-bottom: var(--space-6);
-    margin-bottom: var(--space-8);
-    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(var(--year-count), minmax(0, 1fr));
+    gap: .35rem;
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
   }
 
   .year-btn {
+    min-height: 44px;
+    padding: .25rem;
     background: none;
     border: 1px solid transparent;
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    cursor: pointer;
-    padding: var(--space-2) var(--space-3);
-    border-radius: 4px;
-    transition: all var(--transition-fast);
+    border-radius: 2px;
+    font: 500 .875rem/1.2 var(--sans);
+    color: var(--muted);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
 
   .year-btn:hover {
-    color: var(--text);
-    border-color: var(--border);
+    color: var(--ink);
+    border-color: var(--line);
   }
 
   .year-btn.active {
-    color: var(--text);
+    color: var(--ink);
     font-weight: 600;
-    border-color: var(--accent);
-    background-color: var(--surface);
+    border-color: var(--green);
+    background: var(--plate);
   }
 
-  @media (max-width: 640px) {
-    .year-btn {
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-    }
+  @container (max-width: 41rem) {
+    .year-filter { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   }
-
-  .pres-viz {
-    display: flex;
-    gap: var(--space-8);
-    margin-bottom: var(--space-8);
-    padding-bottom: var(--space-6);
-    border-bottom: 1px solid var(--border);
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .pres-viz-bars {
-    flex: 1 1 300px;
-    min-width: 250px;
-  }
-
-  .pres-viz-stats {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-  }
-
-  .pres-viz-map {
-    flex: 1 1 100%;
-    min-width: 0;
+  @container (max-width: 29rem) {
+    .year-filter { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
   .pres-list {
@@ -213,8 +184,11 @@ document.addEventListener('astro:page-load', () => {
     btn.addEventListener('click', () => {
       const year = (btn as HTMLElement).dataset.year;
 
-      yearBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      yearBtns.forEach(button => {
+        const selected = button === btn;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
 
       yearGroups.forEach(group => {
         const groupYear = (group as HTMLElement).dataset.year;

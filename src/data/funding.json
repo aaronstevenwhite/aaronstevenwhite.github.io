@@ -19,28 +19,72 @@
     "nsf-1748969": {
       "name": "National Science Foundation",
       "award": "BCS-1748969",
-      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1748969"
+      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1748969",
+      "title": "Collaborative Research: The MegaAttitude Project: Investigating selection and polysemy at the scale of the lexicon",
+      "awardType": "Continuing Grant",
+      "amount": 284280,
+      "currency": "USD",
+      "startDate": "2018-09-01",
+      "endDate": "2025-02-28",
+      "directorate": "Directorate for Social, Behavioral and Economic Sciences",
+      "division": "Division of Behavioral and Cognitive Sciences",
+      "program": "Linguistics, Cross-Directorate Activities"
     },
     "nsf-1749025": {
       "name": "National Science Foundation",
       "award": "BCS-1749025",
-      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1749025"
+      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1749025",
+      "title": "Collaborative Research:  The MegaAttitude Project: Investigating selection and polysemy at the scale of the lexicon",
+      "awardType": "Continuing Grant",
+      "amount": 123650,
+      "currency": "USD",
+      "startDate": "2018-09-01",
+      "endDate": "2023-02-28",
+      "directorate": "Directorate for Social, Behavioral and Economic Sciences",
+      "division": "Division of Behavioral and Cognitive Sciences",
+      "program": "Linguistics, Cross-Directorate Activities"
     },
     "nsf-2040831": {
       "name": "National Science Foundation",
       "award": "BCS-2040831",
-      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2040831"
+      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2040831",
+      "title": "Collaborative Research: Computational Modeling of the Internal Structure of Events",
+      "awardType": "Standard Grant",
+      "amount": 346437,
+      "currency": "USD",
+      "startDate": "2021-09-15",
+      "endDate": "2027-02-28",
+      "directorate": "Directorate for Social, Behavioral and Economic Sciences",
+      "division": "Division of Behavioral and Cognitive Sciences",
+      "program": "Linguistics"
     },
     "nsf-2040820": {
       "name": "National Science Foundation",
       "award": "BCS-2040820",
-      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2040820"
+      "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2040820",
+      "title": "Collaborative Research: Computational Modeling of the Internal Structure of Events",
+      "awardType": "Standard Grant",
+      "amount": 103495,
+      "currency": "USD",
+      "startDate": "2021-09-15",
+      "endDate": "2025-02-28",
+      "directorate": "Directorate for Social, Behavioral and Economic Sciences",
+      "division": "Division of Behavioral and Cognitive Sciences",
+      "program": "Linguistics"
     },
     "nsf-2237175": {
       "name": "National Science Foundation",
       "award": "BCS-2237175",
       "url": "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2237175",
-      "program": "CAREER"
+      "program": "CAREER, Linguistics, Robust Intelligence",
+      "title": "CAREER: Logical Form Induction",
+      "awardType": "Continuing Grant",
+      "amount": 497928,
+      "currency": "USD",
+      "startDate": "2023-04-15",
+      "endDate": "2028-03-31",
+      "directorate": "Directorate for Social, Behavioral and Economic Sciences",
+      "division": "Division of Behavioral and Cognitive Sciences"
     },
     "darpa-aida": {
       "name": "DARPA",

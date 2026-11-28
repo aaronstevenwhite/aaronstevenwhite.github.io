@@ -73,8 +73,3 @@ body .paper-detail { border-radius: 2px; }
 body .sidebar-heading { text-transform: none; letter-spacing: 0; }
 body .year-btn { font-family: var(--sans); min-height: 36px; border-radius: 2px; }
 body .paper-links { margin-left: 0; flex-wrap: wrap; }
-
-@media (max-width: 22.5rem) {
-  .site-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .site-links a { justify-content: start; }
-}

@@ -22,7 +22,9 @@ const catalogueEntries = [
   ...selection.applications.map(id => ({ id, kind: 'application' as const })),
   ...selection.side_projects.filter(id => typeof id === 'string').map(id => ({ id, kind: 'side-project' as const })),
 ];
-export const sideProjectSites = selection.side_projects.filter(project => typeof project !== 'string');
+export const sideProjectSites = selection.side_projects
+  .filter(project => typeof project !== 'string')
+  .map(project => ({ ...project, title: project.title.toLowerCase() }));
 export const codeRepositories = catalogueEntries.flatMap(({ id, kind }) => {
   const repo = publicRepositories.get(id.toLowerCase());
   if (!repo) return [];
@@ -33,7 +35,7 @@ export const codeRepositories = catalogueEntries.flatMap(({ id, kind }) => {
     typeof bytes === 'number' && bytes > 0 ? [{ language, bytes }] : []
   ).sort((a, b) => b.bytes - a.bytes);
   return [{
-    ...repo, kind, owner, name, title: tool?.title || curated?.title || name, tool, bluesky: curated?.bluesky,
+    ...repo, kind, owner, name, title: (tool?.title || curated?.title || name).toLowerCase(), tool, bluesky: curated?.bluesky,
     mirrorOf: selection.mirrors[id],
     description: curated?.description || repo.description || '',
     path: '/code/repos/' + repo.id.toLowerCase() + '/',

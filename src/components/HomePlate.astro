@@ -13,6 +13,7 @@ const { title, description, affiliation, links } = Astro.props;
       <h1 id="home-title">{title.map((line, index) => <span>{index > 0 && ' '}{line}</span>)}</h1>
       <p class="home-deck">{description}</p>
       {affiliation && <p class="home-affiliation">{affiliation}</p>}
+      <slot name="action" />
     </div>
     <nav class="home-index" aria-labelledby="home-index-title">
       <h2 id="home-index-title">Browse</h2>

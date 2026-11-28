@@ -36,7 +36,7 @@ datasets:
     source_corpus: null
     url: "http://megaattitude.io/projects/mega-veridicality/"
     paper: "White & Rawlins 2018"
-    paper_url: "http://aaronstevenwhite.io/papers/white_role_2018.pdf"
+    paper_url: "https://aaronstevenwhite.io/papers/white_role_2018.pdf"
     platform: "web"
   - name: "MegaNegRaising"
     version: "v1.0"
@@ -174,7 +174,7 @@ datasets:
     source_corpus: null
     url: "https://github.com/aaronstevenwhite/SpatialHumanSimulationExperiments"
     paper: "White et al. 2016"
-    paper_url: "http://aaronstevenwhite.io/papers/white_contextual_2016.pdf"
+    paper_url: "https://aaronstevenwhite.io/papers/white_contextual_2016.pdf"
     platform: "github"
   - name: "Implicative Verbs"
     version: null
@@ -185,7 +185,7 @@ datasets:
     source_corpus: null
     url: "https://github.com/aaronstevenwhite/ImplicativeExperiments"
     paper: "White 2016"
-    paper_url: "http://aaronstevenwhite.io/papers/white_interaction_2016.pdf"
+    paper_url: "https://aaronstevenwhite.io/papers/white_interaction_2016.pdf"
     platform: "github"
   - name: "Partial Control"
     version: null

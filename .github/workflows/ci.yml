@@ -29,3 +29,7 @@ jobs:
       - name: Validate paper and audited code metadata
         run: npm run metadata:check
       - run: npm run build
+      - name: Check the initial release excludes Notes
+        run: |
+          test "$(cat dist/CNAME)" = aaronstevenwhite.io
+          test ! -e dist/notes
