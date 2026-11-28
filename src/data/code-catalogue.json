@@ -12,15 +12,15 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-08-31T13:37:39Z",
+      "updated": "2026-11-28T22:49:22Z",
       "size": 372986,
       "defaultBranch": "master",
       "languages": {
-        "TeX": 217646,
         "Astro": 179590,
-        "TypeScript": 8640,
         "CSS": 7211,
-        "JavaScript": 152
+        "JavaScript": 152,
+        "TeX": 217646,
+        "TypeScript": 8640
       },
       "sources": [
         {
@@ -1087,15 +1087,15 @@
       "archived": false,
       "license": null,
       "homepage": "http://factslab.io",
-      "updated": "2026-03-19T19:34:58Z",
+      "updated": "2026-11-28T22:49:26Z",
       "size": 77019,
       "defaultBranch": "master",
       "languages": {
-        "TeX": 92263,
-        "SCSS": 25503,
         "HTML": 21712,
         "JavaScript": 7711,
-        "Ruby": 942
+        "Ruby": 942,
+        "SCSS": 25503,
+        "TeX": 92263
       },
       "sources": [
         {
@@ -1103,7 +1103,13 @@
           "url": "https://github.com/FACTSlab/factslab.github.io/blob/master/README.md"
         }
       ],
-      "subjects": [],
+      "subjects": [
+        {
+          "label": "Research publishing",
+          "term": "eprint",
+          "url": "https://github.com/FACTSlab/factslab.github.io/blob/master/README.md"
+        }
+      ],
       "references": []
     },
     {
@@ -1269,15 +1275,15 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://hypo.graycard.app",
-      "updated": "2026-11-23T16:58:03Z",
-      "size": 15582,
+      "updated": "2026-11-28T18:14:25Z",
+      "size": 17520,
       "defaultBranch": "main",
       "languages": {
-        "CSS": 150695,
+        "CSS": 150562,
         "HTML": 9579,
-        "JavaScript": 1509947,
+        "JavaScript": 1543017,
         "Python": 6783,
-        "TypeScript": 1818273
+        "TypeScript": 1827816
       },
       "sources": [
         {
@@ -1298,14 +1304,14 @@
       ],
       "references": [],
       "sourceLanguages": {
-        "CSS": 150695,
+        "CSS": 150562,
         "HTML": 9579,
-        "JavaScript": 1509947,
+        "JavaScript": 1543017,
         "Python": 6783,
-        "TypeScript": 1409211
+        "TypeScript": 1419621
       },
       "languageAudit": {
-        "tree": "a410bc4cb3c09a2beb2cc788ba10dd5573ef4b7b",
+        "tree": "8690c771c7dfb072a6232b94edbd62c9c4d6d677",
         "rules": "a967676811949f6fcd1c52a85199ac3d88028009a7e07251071e2ed598f54821"
       }
     },
@@ -2167,11 +2173,11 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-11-27T15:49:07Z",
-      "size": 181,
+      "updated": "2026-11-28T17:33:37Z",
+      "size": 202,
       "defaultBranch": "main",
       "languages": {
-        "Haskell": 186385,
+        "Haskell": 190907,
         "Nix": 636
       },
       "sources": [
@@ -2230,22 +2236,22 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-11-27T15:54:28Z",
-      "size": 30771,
+      "updated": "2026-11-28T22:47:35Z",
+      "size": 46911,
       "defaultBranch": "main",
       "languages": {
-        "C": 62473717,
-        "C++": 278649,
+        "C": 103095405,
+        "C++": 305187,
         "Dockerfile": 4997,
-        "JavaScript": 1124371,
-        "Julia": 89027,
-        "Python": 25132730,
+        "JavaScript": 1273528,
+        "Julia": 94245,
+        "Python": 30407295,
         "R": 263687,
         "Rust": 1702,
-        "Scheme": 56669,
+        "Scheme": 64306,
         "Shell": 664,
         "Stan": 6751,
-        "Tree-sitter Query": 206175,
+        "Tree-sitter Query": 238931,
         "TypeScript": 3796
       },
       "sources": [
@@ -2280,19 +2286,19 @@
       "sourceLanguages": {
         "C": 11333,
         "Dockerfile": 4997,
-        "JavaScript": 172379,
-        "Julia": 89027,
-        "Python": 25070816,
+        "JavaScript": 185423,
+        "Julia": 94245,
+        "Python": 30359307,
         "R": 263687,
         "Rust": 1702,
-        "Scheme": 56669,
+        "Scheme": 64306,
         "Shell": 664,
         "Stan": 6751,
-        "Tree-sitter Query": 52808,
+        "Tree-sitter Query": 58223,
         "TypeScript": 3796
       },
       "languageAudit": {
-        "tree": "f23acdaaf63afc9393f2c3a3823aa88a0998534a",
+        "tree": "6c666c98b239f43d870535d7215c52a5deb178c7",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2500,5 +2506,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-11-27"
+  "retrieved": "2026-11-28"
 }
