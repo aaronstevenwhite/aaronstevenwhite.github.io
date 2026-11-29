@@ -6,21 +6,22 @@
       "id": "aaronstevenwhite/aaronstevenwhite.github.io",
       "url": "https://github.com/aaronstevenwhite/aaronstevenwhite.github.io",
       "description": "My personal website.",
-      "language": "TeX",
+      "language": "Astro",
       "topics": [],
       "fork": false,
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-11-28T22:49:22Z",
-      "size": 372986,
+      "updated": "2026-11-28T22:52:10Z",
+      "size": 311270,
       "defaultBranch": "master",
       "languages": {
-        "Astro": 179590,
-        "CSS": 7211,
-        "JavaScript": 152,
-        "TeX": 217646,
-        "TypeScript": 8640
+        "Astro": 235605,
+        "CSS": 20757,
+        "JavaScript": 8244,
+        "Python": 14499,
+        "TeX": 221436,
+        "TypeScript": 49050
       },
       "sources": [
         {
@@ -1081,21 +1082,23 @@
       "id": "FACTSlab/factslab.github.io",
       "url": "https://github.com/FACTSlab/factslab.github.io",
       "description": "The website for FACTS.lab at UR.",
-      "language": "TeX",
+      "language": "Astro",
       "topics": [],
       "fork": false,
       "archived": false,
       "license": null,
       "homepage": "http://factslab.io",
-      "updated": "2026-11-28T22:49:26Z",
-      "size": 77019,
+      "updated": "2026-11-28T23:28:36Z",
+      "size": 78365,
       "defaultBranch": "master",
       "languages": {
-        "HTML": 21712,
-        "JavaScript": 7711,
-        "Ruby": 942,
-        "SCSS": 25503,
-        "TeX": 92263
+        "Astro": 88976,
+        "CSS": 13576,
+        "JavaScript": 19366,
+        "Python": 876,
+        "SCSS": 380,
+        "TeX": 44811,
+        "TypeScript": 79494
       },
       "sources": [
         {
@@ -1275,8 +1278,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://hypo.graycard.app",
-      "updated": "2026-11-28T18:14:25Z",
-      "size": 17520,
+      "updated": "2026-11-29T13:40:15Z",
+      "size": 18228,
       "defaultBranch": "main",
       "languages": {
         "CSS": 150562,
@@ -2236,22 +2239,22 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-11-28T22:47:35Z",
-      "size": 46911,
+      "updated": "2026-11-29T13:34:58Z",
+      "size": 56537,
       "defaultBranch": "main",
       "languages": {
-        "C": 103095405,
+        "C": 103281344,
         "C++": 305187,
         "Dockerfile": 4997,
-        "JavaScript": 1273528,
+        "JavaScript": 1275938,
         "Julia": 94245,
-        "Python": 30407295,
+        "Python": 30999065,
         "R": 263687,
         "Rust": 1702,
         "Scheme": 64306,
         "Shell": 664,
         "Stan": 6751,
-        "Tree-sitter Query": 238931,
+        "Tree-sitter Query": 239820,
         "TypeScript": 3796
       },
       "sources": [
@@ -2286,19 +2289,19 @@
       "sourceLanguages": {
         "C": 11333,
         "Dockerfile": 4997,
-        "JavaScript": 185423,
+        "JavaScript": 186399,
         "Julia": 94245,
-        "Python": 30359307,
+        "Python": 30913986,
         "R": 263687,
         "Rust": 1702,
         "Scheme": 64306,
         "Shell": 664,
         "Stan": 6751,
-        "Tree-sitter Query": 58223,
+        "Tree-sitter Query": 58906,
         "TypeScript": 3796
       },
       "languageAudit": {
-        "tree": "6c666c98b239f43d870535d7215c52a5deb178c7",
+        "tree": "2a510d07f0243ad837ca1beeafc2017337f73672",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2506,5 +2509,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-11-28"
+  "retrieved": "2026-11-29"
 }
