@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-11-28T22:52:10Z",
-      "size": 311270,
+      "updated": "2026-11-29T14:24:54Z",
+      "size": 311284,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -1278,8 +1278,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://hypo.graycard.app",
-      "updated": "2026-11-29T13:40:15Z",
-      "size": 18228,
+      "updated": "2026-11-29T21:21:56Z",
+      "size": 18325,
       "defaultBranch": "main",
       "languages": {
         "CSS": 150562,
@@ -1611,8 +1611,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-11-16T07:30:49Z",
-      "size": 8259,
+      "updated": "2026-11-30T07:38:21Z",
+      "size": 8260,
       "defaultBranch": "main",
       "languages": {
         "Python": 26509570,
@@ -1856,23 +1856,23 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://panproto.dev",
-      "updated": "2026-11-26T11:19:55Z",
-      "size": 113904,
+      "updated": "2026-11-30T14:39:03Z",
+      "size": 115378,
       "defaultBranch": "main",
       "languages": {
-        "Rust": 30657026,
-        "Swift": 1752767,
-        "Haskell": 915528,
-        "TypeScript": 441898,
-        "Python": 231414,
-        "C++": 204414,
-        "TeX": 83407,
         "C": 52034,
-        "PLpgSQL": 50732,
-        "Nickel": 20444,
-        "Shell": 19297,
+        "C++": 204414,
+        "CSS": 899,
+        "Haskell": 915528,
         "JavaScript": 15409,
-        "CSS": 899
+        "Nickel": 20444,
+        "PLpgSQL": 50732,
+        "Python": 231414,
+        "Rust": 30657026,
+        "Shell": 19297,
+        "Swift": 1752767,
+        "TeX": 83407,
+        "TypeScript": 441898
       },
       "sources": [
         {
@@ -2176,11 +2176,11 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-11-28T17:33:37Z",
-      "size": 202,
+      "updated": "2026-11-30T02:06:45Z",
+      "size": 204,
       "defaultBranch": "main",
       "languages": {
-        "Haskell": 190907,
+        "Haskell": 191904,
         "Nix": 636
       },
       "sources": [
@@ -2239,22 +2239,22 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-11-29T13:34:58Z",
-      "size": 56537,
+      "updated": "2026-11-30T16:56:58Z",
+      "size": 66193,
       "defaultBranch": "main",
       "languages": {
-        "C": 103281344,
-        "C++": 305187,
+        "C": 209156346,
+        "C++": 371532,
         "Dockerfile": 4997,
-        "JavaScript": 1275938,
+        "JavaScript": 1423780,
         "Julia": 94245,
-        "Python": 30999065,
-        "R": 263687,
+        "Python": 32456641,
+        "R": 264753,
         "Rust": 1702,
         "Scheme": 64306,
         "Shell": 664,
         "Stan": 6751,
-        "Tree-sitter Query": 239820,
+        "Tree-sitter Query": 271182,
         "TypeScript": 3796
       },
       "sources": [
@@ -2289,19 +2289,19 @@
       "sourceLanguages": {
         "C": 11333,
         "Dockerfile": 4997,
-        "JavaScript": 186399,
+        "JavaScript": 186915,
         "Julia": 94245,
-        "Python": 30913986,
-        "R": 263687,
+        "Python": 32348470,
+        "R": 264753,
         "Rust": 1702,
         "Scheme": 64306,
         "Shell": 664,
         "Stan": 6751,
-        "Tree-sitter Query": 58906,
+        "Tree-sitter Query": 59438,
         "TypeScript": 3796
       },
       "languageAudit": {
-        "tree": "2a510d07f0243ad837ca1beeafc2017337f73672",
+        "tree": "31f9a164db946ceaf05db8fcc9f9edda5999df7a",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2509,5 +2509,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-11-29"
+  "retrieved": "2026-11-30"
 }
