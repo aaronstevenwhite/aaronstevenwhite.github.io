@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-11-29T14:24:54Z",
-      "size": 311284,
+      "updated": "2026-11-30T17:08:39Z",
+      "size": 311288,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -46,8 +46,8 @@
       "size": 148615,
       "defaultBranch": "main",
       "languages": {
-        "Rust": 2660213,
         "Python": 60471,
+        "Rust": 2660213,
         "Shell": 12110
       },
       "sources": [
@@ -110,9 +110,9 @@
       "size": 578,
       "defaultBranch": "main",
       "languages": {
-        "Thrift": 113622,
         "Dockerfile": 2565,
-        "Python": 1052
+        "Python": 1052,
+        "Thrift": 113622
       },
       "sources": [
         {
@@ -137,8 +137,8 @@
       "size": 49141,
       "defaultBranch": "master",
       "languages": {
-        "Python": 301401,
-        "Dockerfile": 203
+        "Dockerfile": 203,
+        "Python": 301401
       },
       "sources": [
         {
@@ -179,10 +179,10 @@
       "size": 1910,
       "defaultBranch": "master",
       "languages": {
+        "CSS": 5677,
+        "HTML": 12682,
         "JavaScript": 188349,
         "Python": 76967,
-        "HTML": 12682,
-        "CSS": 5677,
         "Shell": 1122
       },
       "sources": [
@@ -238,14 +238,14 @@
       "size": 15403,
       "defaultBranch": "main",
       "languages": {
-        "Roff": 3865710,
+        "CSS": 1334,
+        "Dockerfile": 915,
+        "JavaScript": 3957,
         "Jupyter Notebook": 390575,
-        "TeX": 33330,
         "Lua": 23925,
         "Python": 10873,
-        "JavaScript": 3957,
-        "CSS": 1334,
-        "Dockerfile": 915
+        "Roff": 3865710,
+        "TeX": 33330
       },
       "sources": [
         {
@@ -388,8 +388,8 @@
       "size": 1984,
       "defaultBranch": "master",
       "languages": {
-        "JavaScript": 629154,
         "HTML": 92301,
+        "JavaScript": 629154,
         "Python": 66773,
         "R": 6227
       },
@@ -429,13 +429,13 @@
       "size": 16933,
       "defaultBranch": "main",
       "languages": {
-        "Jupyter Notebook": 9201434,
-        "TeX": 58540,
-        "Stan": 55602,
-        "Lua": 6090,
-        "JavaScript": 3957,
         "CSS": 1084,
-        "Dockerfile": 241
+        "Dockerfile": 241,
+        "JavaScript": 3957,
+        "Jupyter Notebook": 9201434,
+        "Lua": 6090,
+        "Stan": 55602,
+        "TeX": 58540
       },
       "sources": [
         {
@@ -504,9 +504,9 @@
       "size": 12864,
       "defaultBranch": "master",
       "languages": {
+        "HTML": 2109,
         "SCSS": 11174,
-        "TeX": 8173,
-        "HTML": 2109
+        "TeX": 8173
       },
       "sources": [],
       "subjects": [],
@@ -526,8 +526,8 @@
       "size": 6312,
       "defaultBranch": "master",
       "languages": {
-        "HTML": 65752,
-        "CSS": 13826
+        "CSS": 13826,
+        "HTML": 65752
       },
       "sources": [
         {
@@ -583,11 +583,11 @@
       "size": 13743,
       "defaultBranch": "master",
       "languages": {
+        "HTML": 22228,
+        "JavaScript": 7049,
         "Jupyter Notebook": 981333,
         "Python": 47024,
-        "HTML": 22228,
-        "R": 13311,
-        "JavaScript": 7049
+        "R": 13311
       },
       "sources": [
         {
@@ -656,14 +656,14 @@
       "size": 90761,
       "defaultBranch": "main",
       "languages": {
-        "Jupyter Notebook": 268912,
-        "R": 62540,
-        "TeX": 47082,
-        "Python": 37075,
         "CSS": 7886,
+        "Jupyter Notebook": 268912,
+        "Lua": 194,
+        "Python": 37075,
+        "R": 62540,
         "Shell": 3943,
         "Stan": 2268,
-        "Lua": 194
+        "TeX": 47082
       },
       "sources": [],
       "subjects": [],
@@ -683,9 +683,9 @@
       "size": 122969,
       "defaultBranch": "main",
       "languages": {
+        "GLSL": 6327,
         "HTML": 25049,
-        "TypeScript": 19495,
-        "GLSL": 6327
+        "TypeScript": 19495
       },
       "sources": [
         {
@@ -715,14 +715,14 @@
       "size": 9723,
       "defaultBranch": "main",
       "languages": {
-        "TypeScript": 15536162,
-        "Shell": 43878,
-        "JavaScript": 42147,
-        "Dockerfile": 7955,
         "CSS": 5566,
         "Cypher": 4813,
+        "Dockerfile": 7955,
+        "Go Template": 3121,
         "HTML": 3892,
-        "Go Template": 3121
+        "JavaScript": 42147,
+        "Shell": 43878,
+        "TypeScript": 15536162
       },
       "sources": [
         {
@@ -762,13 +762,13 @@
       "size": 46339,
       "defaultBranch": "master",
       "languages": {
-        "TypeScript": 303048,
-        "SCSS": 40937,
-        "Python": 20690,
-        "Thrift": 7916,
+        "CSS": 366,
         "HTML": 5375,
+        "Python": 20690,
+        "SCSS": 40937,
         "Shell": 2091,
-        "CSS": 366
+        "Thrift": 7916,
+        "TypeScript": 303048
       },
       "sources": [
         {
@@ -802,14 +802,14 @@
       "size": 1289,
       "defaultBranch": "main",
       "languages": {
-        "Rust": 805991,
-        "Svelte": 265032,
-        "TypeScript": 93797,
-        "Shell": 7316,
         "CSS": 3582,
         "Dockerfile": 2186,
         "HTML": 666,
-        "JavaScript": 169
+        "JavaScript": 169,
+        "Rust": 805991,
+        "Shell": 7316,
+        "Svelte": 265032,
+        "TypeScript": 93797
       },
       "sources": [
         {
@@ -849,8 +849,8 @@
       "size": 59547,
       "defaultBranch": "master",
       "languages": {
-        "Python": 875248,
-        "Dockerfile": 511
+        "Dockerfile": 511,
+        "Python": 875248
       },
       "sources": [
         {
@@ -890,11 +890,11 @@
       "size": 84063,
       "defaultBranch": "master",
       "languages": {
-        "SCSS": 24403,
-        "HTML": 21666,
         "CSS": 18248,
+        "HTML": 21666,
         "JavaScript": 12482,
-        "Ruby": 685
+        "Ruby": 685,
+        "SCSS": 24403
       },
       "sources": [
         {
@@ -1036,13 +1036,13 @@
       "size": 15363,
       "defaultBranch": "main",
       "languages": {
-        "Python": 5178638,
-        "TypeScript": 220530,
+        "CSS": 7621,
+        "HTML": 2178,
         "JavaScript": 57983,
         "Makefile": 25145,
-        "CSS": 7621,
+        "Python": 5178638,
         "Shell": 3567,
-        "HTML": 2178
+        "TypeScript": 220530
       },
       "sources": [
         {
@@ -1088,14 +1088,15 @@
       "archived": false,
       "license": null,
       "homepage": "http://factslab.io",
-      "updated": "2026-11-28T23:28:36Z",
-      "size": 78365,
+      "updated": "2026-12-01T14:45:26Z",
+      "size": 78460,
       "defaultBranch": "master",
       "languages": {
-        "Astro": 88976,
-        "CSS": 13576,
-        "JavaScript": 19366,
-        "Python": 876,
+        "Astro": 89586,
+        "CSS": 21858,
+        "JavaScript": 59153,
+        "Python": 15329,
+        "R": 2796,
         "SCSS": 380,
         "TeX": 44811,
         "TypeScript": 79494
@@ -1113,7 +1114,12 @@
           "url": "https://github.com/FACTSlab/factslab.github.io/blob/master/README.md"
         }
       ],
-      "references": []
+      "references": [
+        {
+          "repo": "SuperMereo/aspect-is-not-fixed",
+          "url": "https://github.com/FACTSlab/factslab.github.io/blob/master/README.md"
+        }
+      ]
     },
     {
       "id": "FACTSlab/FAMuS",
@@ -1172,8 +1178,8 @@
       "size": 929,
       "defaultBranch": "main",
       "languages": {
-        "Python": 2004212,
-        "Dockerfile": 1097
+        "Dockerfile": 1097,
+        "Python": 2004212
       },
       "sources": [
         {
@@ -1202,39 +1208,14 @@
       "size": 908,
       "defaultBranch": "main",
       "languages": {
-        "Stan": 218831,
+        "Nix": 1487,
         "R": 56393,
-        "Nix": 1487
+        "Stan": 218831
       },
       "sources": [
         {
           "file": "README.md",
           "url": "https://github.com/FACTSlab/grove-white-factivity/blob/main/README.md"
-        }
-      ],
-      "subjects": [],
-      "references": []
-    },
-    {
-      "id": "FACTSlab/repo",
-      "url": "https://github.com/FACTSlab/repo",
-      "description": "Datasets of the FACTS.lab at the University of Rochester",
-      "language": "HTML",
-      "topics": [],
-      "fork": false,
-      "archived": false,
-      "license": null,
-      "homepage": "https://repo.factslab.io",
-      "updated": "2026-11-25T22:21:22Z",
-      "size": 21,
-      "defaultBranch": "main",
-      "languages": {
-        "HTML": 927
-      },
-      "sources": [
-        {
-          "file": "README.md",
-          "url": "https://github.com/FACTSlab/repo/blob/main/README.md"
         }
       ],
       "subjects": [],
@@ -1278,8 +1259,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://hypo.graycard.app",
-      "updated": "2026-11-29T21:21:56Z",
-      "size": 18325,
+      "updated": "2026-12-01T12:37:02Z",
+      "size": 18071,
       "defaultBranch": "main",
       "languages": {
         "CSS": 150562,
@@ -1360,12 +1341,12 @@
       "size": 830,
       "defaultBranch": "main",
       "languages": {
-        "TypeScript": 497582,
-        "Rust": 47741,
         "CSS": 18830,
         "HTML": 8586,
+        "JavaScript": 443,
+        "Rust": 47741,
         "Shell": 638,
-        "JavaScript": 443
+        "TypeScript": 497582
       },
       "sources": [
         {
@@ -1464,9 +1445,9 @@
       "size": 4858,
       "defaultBranch": "main",
       "languages": {
+        "CSS": 33284,
         "HTML": 3032357,
-        "JavaScript": 45246,
-        "CSS": 33284
+        "JavaScript": 45246
       },
       "sources": [],
       "subjects": [],
@@ -1482,8 +1463,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://layers.pub/lairs/",
-      "updated": "2026-11-25T15:26:21Z",
-      "size": 3620,
+      "updated": "2026-12-01T14:23:15Z",
+      "size": 2296,
       "defaultBranch": "main",
       "languages": {
         "Python": 2788539
@@ -1542,9 +1523,9 @@
       "size": 3594,
       "defaultBranch": "main",
       "languages": {
+        "JavaScript": 5576,
         "Python": 112562,
-        "Rust": 68824,
-        "JavaScript": 5576
+        "Rust": 68824
       },
       "sources": [
         {
@@ -1651,8 +1632,8 @@
       "size": 5441,
       "defaultBranch": "master",
       "languages": {
-        "Jupyter Notebook": 1389127,
-        "Dockerfile": 907
+        "Dockerfile": 907,
+        "Jupyter Notebook": 1389127
       },
       "sources": [
         {
@@ -1677,8 +1658,8 @@
       "size": 1214,
       "defaultBranch": "main",
       "languages": {
-        "Jupyter Notebook": 2033436,
-        "Dockerfile": 192
+        "Dockerfile": 192,
+        "Jupyter Notebook": 2033436
       },
       "sources": [
         {
@@ -1703,8 +1684,8 @@
       "size": 37721,
       "defaultBranch": "master",
       "languages": {
-        "HTML": 52251,
         "CSS": 30488,
+        "HTML": 52251,
         "JavaScript": 5670,
         "Ruby": 1330
       },
@@ -1731,8 +1712,8 @@
       "size": 981,
       "defaultBranch": "master",
       "languages": {
-        "Jupyter Notebook": 764994,
-        "Dockerfile": 931
+        "Dockerfile": 931,
+        "Jupyter Notebook": 764994
       },
       "sources": [
         {
@@ -1753,14 +1734,14 @@
       "archived": false,
       "license": null,
       "homepage": null,
-      "updated": "2026-11-25T16:25:56Z",
-      "size": 23322,
+      "updated": "2026-12-01T21:51:04Z",
+      "size": 24782,
       "defaultBranch": "main",
       "languages": {
-        "HTML": 16002620,
+        "CSS": 47071,
+        "HTML": 16326298,
         "JavaScript": 102975,
-        "TeX": 83407,
-        "CSS": 47071
+        "TeX": 83407
       },
       "sources": [],
       "subjects": [],
@@ -1856,8 +1837,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://panproto.dev",
-      "updated": "2026-11-30T14:39:03Z",
-      "size": 115378,
+      "updated": "2026-12-01T23:58:31Z",
+      "size": 118247,
       "defaultBranch": "main",
       "languages": {
         "C": 52034,
@@ -1867,8 +1848,8 @@
         "JavaScript": 15409,
         "Nickel": 20444,
         "PLpgSQL": 50732,
-        "Python": 231414,
-        "Rust": 30657026,
+        "Python": 243711,
+        "Rust": 31085127,
         "Shell": 19297,
         "Swift": 1752767,
         "TeX": 83407,
@@ -1912,11 +1893,11 @@
       "size": 798,
       "defaultBranch": "main",
       "languages": {
-        "Swift": 1742826,
+        "C": 5390,
         "C++": 68138,
         "Python": 12914,
         "Shell": 10468,
-        "C": 5390
+        "Swift": 1742826
       },
       "sources": [
         {
@@ -1957,12 +1938,12 @@
       "size": 573,
       "defaultBranch": "main",
       "languages": {
-        "TypeScript": 115222,
-        "Swift": 12232,
-        "Shell": 6230,
-        "Rust": 3125,
+        "JavaScript": 270,
         "Python": 2419,
-        "JavaScript": 270
+        "Rust": 3125,
+        "Shell": 6230,
+        "Swift": 12232,
+        "TypeScript": 115222
       },
       "sources": [
         {
@@ -2027,13 +2008,13 @@
       "size": 1506,
       "defaultBranch": "main",
       "languages": {
-        "TypeScript": 745888,
-        "Rust": 532920,
+        "CSS": 1746,
         "HTML": 10438,
         "JavaScript": 7225,
         "Nickel": 4782,
-        "CSS": 1746,
-        "Shell": 655
+        "Rust": 532920,
+        "Shell": 655,
+        "TypeScript": 745888
       },
       "sources": [
         {
@@ -2144,12 +2125,12 @@
       "size": 7943,
       "defaultBranch": "main",
       "languages": {
-        "HTML": 212240,
         "CSS": 48938,
-        "SCSS": 10248,
+        "HTML": 212240,
         "JavaScript": 2184,
         "Liquid": 244,
-        "Ruby": 127
+        "Ruby": 127,
+        "SCSS": 10248
       },
       "sources": [
         {
@@ -2212,8 +2193,8 @@
       "size": 29,
       "defaultBranch": "main",
       "languages": {
-        "HTML": 25347,
-        "CSS": 6015
+        "CSS": 6015,
+        "HTML": 25347
       },
       "sources": [
         {
@@ -2239,22 +2220,22 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-11-30T16:56:58Z",
-      "size": 66193,
+      "updated": "2026-11-30T18:39:22Z",
+      "size": 66545,
       "defaultBranch": "main",
       "languages": {
-        "C": 209156346,
-        "C++": 371532,
+        "C": 230201598,
+        "C++": 384801,
         "Dockerfile": 4997,
-        "JavaScript": 1423780,
+        "JavaScript": 1497913,
         "Julia": 94245,
-        "Python": 32456641,
+        "Python": 32472775,
         "R": 264753,
         "Rust": 1702,
         "Scheme": 64306,
         "Shell": 664,
         "Stan": 6751,
-        "Tree-sitter Query": 271182,
+        "Tree-sitter Query": 286767,
         "TypeScript": 3796
       },
       "sources": [
@@ -2291,7 +2272,7 @@
         "Dockerfile": 4997,
         "JavaScript": 186915,
         "Julia": 94245,
-        "Python": 32348470,
+        "Python": 32349952,
         "R": 264753,
         "Rust": 1702,
         "Scheme": 64306,
@@ -2301,7 +2282,7 @@
         "TypeScript": 3796
       },
       "languageAudit": {
-        "tree": "31f9a164db946ceaf05db8fcc9f9edda5999df7a",
+        "tree": "3c5c88e25ac891b463c1f6b5c0e02b01600de9e9",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2396,9 +2377,9 @@
         "HTML": 71358,
         "JavaScript": 60735,
         "Python": 49111,
+        "Ruby": 1480,
         "SCSS": 19675,
-        "Shell": 1647,
-        "Ruby": 1480
+        "Shell": 1647
       },
       "sources": [
         {
@@ -2441,17 +2422,17 @@
       "archived": false,
       "license": "MIT",
       "homepage": "",
-      "updated": "2026-11-22T14:56:56Z",
-      "size": 8520,
+      "updated": "2026-12-01T15:13:14Z",
+      "size": 9019,
       "defaultBranch": "main",
       "languages": {
-        "Python": 181006,
-        "Jupyter Notebook": 102903,
+        "Dockerfile": 4984,
         "JavaScript": 61243,
-        "R": 24547,
-        "TypeScript": 5530,
-        "Dockerfile": 5102,
-        "SCSS": 711
+        "Jupyter Notebook": 102903,
+        "Python": 224636,
+        "R": 24551,
+        "SCSS": 711,
+        "TypeScript": 5591
       },
       "sources": [
         {
@@ -2474,9 +2455,19 @@
           "label": "Event semantics",
           "term": "telicity",
           "url": "https://github.com/SuperMereo/aspect-is-not-fixed/blob/main/README.md"
+        },
+        {
+          "label": "Research publishing",
+          "term": "eprints",
+          "url": "https://github.com/SuperMereo/aspect-is-not-fixed/blob/main/README.md"
         }
       ],
-      "references": []
+      "references": [
+        {
+          "repo": "layers-pub/lairs",
+          "url": "https://github.com/SuperMereo/aspect-is-not-fixed/blob/main/README.md"
+        }
+      ]
     },
     {
       "id": "SuperMereo/generating-event-descriptions",
@@ -2492,12 +2483,12 @@
       "size": 7016,
       "defaultBranch": "main",
       "languages": {
+        "Dockerfile": 239,
         "Jupyter Notebook": 846614,
         "Python": 32461,
         "R": 26573,
-        "Stan": 7427,
         "Shell": 286,
-        "Dockerfile": 239
+        "Stan": 7427
       },
       "sources": [
         {
@@ -2509,5 +2500,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-11-30"
+  "retrieved": "2026-12-02"
 }
