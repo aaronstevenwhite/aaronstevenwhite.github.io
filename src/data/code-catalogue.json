@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-11-30T17:08:39Z",
-      "size": 311288,
+      "updated": "2026-12-02T00:01:43Z",
+      "size": 311300,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -1734,13 +1734,13 @@
       "archived": false,
       "license": null,
       "homepage": null,
-      "updated": "2026-12-01T21:51:04Z",
-      "size": 24782,
+      "updated": "2026-12-02T16:17:03Z",
+      "size": 27697,
       "defaultBranch": "main",
       "languages": {
         "CSS": 47071,
-        "HTML": 16326298,
-        "JavaScript": 102975,
+        "HTML": 16572934,
+        "JavaScript": 103161,
         "TeX": 83407
       },
       "sources": [],
@@ -1802,11 +1802,11 @@
       "archived": false,
       "license": null,
       "homepage": null,
-      "updated": "2026-11-25T06:00:27Z",
-      "size": 115,
+      "updated": "2026-12-02T22:27:42Z",
+      "size": 119,
       "defaultBranch": "main",
       "languages": {
-        "Ruby": 8094
+        "Ruby": 8078
       },
       "sources": [
         {
@@ -1837,19 +1837,19 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://panproto.dev",
-      "updated": "2026-12-01T23:58:31Z",
-      "size": 118247,
+      "updated": "2026-12-02T23:11:55Z",
+      "size": 117191,
       "defaultBranch": "main",
       "languages": {
         "C": 52034,
-        "C++": 204414,
+        "C++": 204759,
         "CSS": 899,
         "Haskell": 915528,
         "JavaScript": 15409,
-        "Nickel": 20444,
+        "Nickel": 20639,
         "PLpgSQL": 50732,
-        "Python": 243711,
-        "Rust": 31085127,
+        "Python": 289542,
+        "Rust": 31525002,
         "Shell": 19297,
         "Swift": 1752767,
         "TeX": 83407,
@@ -1889,12 +1889,12 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-11-25T06:02:09Z",
-      "size": 798,
+      "updated": "2026-12-02T23:12:28Z",
+      "size": 809,
       "defaultBranch": "main",
       "languages": {
         "C": 5390,
-        "C++": 68138,
+        "C++": 68253,
         "Python": 12914,
         "Shell": 10468,
         "Swift": 1742826
@@ -2220,23 +2220,23 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-11-30T18:39:22Z",
-      "size": 66545,
+      "updated": "2026-12-03T04:37:29Z",
+      "size": 84969,
       "defaultBranch": "main",
       "languages": {
-        "C": 230201598,
-        "C++": 384801,
+        "C": 222320537,
+        "C++": 398070,
         "Dockerfile": 4997,
-        "JavaScript": 1497913,
-        "Julia": 94245,
-        "Python": 32472775,
-        "R": 264753,
+        "JavaScript": 1748973,
+        "Julia": 95624,
+        "Python": 39289782,
+        "R": 551558,
         "Rust": 1702,
-        "Scheme": 64306,
+        "Scheme": 66411,
         "Shell": 664,
         "Stan": 6751,
-        "Tree-sitter Query": 286767,
-        "TypeScript": 3796
+        "Tree-sitter Query": 319852,
+        "TypeScript": 4886
       },
       "sources": [
         {
@@ -2268,21 +2268,21 @@
       ],
       "references": [],
       "sourceLanguages": {
-        "C": 11333,
+        "C": 11616,
         "Dockerfile": 4997,
-        "JavaScript": 186915,
-        "Julia": 94245,
-        "Python": 32349952,
-        "R": 264753,
+        "JavaScript": 249186,
+        "Julia": 95624,
+        "Python": 39146130,
+        "R": 551558,
         "Rust": 1702,
-        "Scheme": 64306,
+        "Scheme": 66411,
         "Shell": 664,
         "Stan": 6751,
-        "Tree-sitter Query": 59438,
-        "TypeScript": 3796
+        "Tree-sitter Query": 68188,
+        "TypeScript": 4886
       },
       "languageAudit": {
-        "tree": "3c5c88e25ac891b463c1f6b5c0e02b01600de9e9",
+        "tree": "cfa61cb89206b71ca2372188d04d91621d18efc1",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2500,5 +2500,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-02"
+  "retrieved": "2026-12-03"
 }
