@@ -1,0 +1,4 @@
+Panproto GAT 0.77.0 (MIT): https://github.com/panproto/panproto/tree/v0.77.0
+Pyodide 0.29.5 (MPL-2.0): https://github.com/pyodide/pyodide/releases/tag/0.29.5
+Python standard library (PSF): https://docs.python.org/3/license.html
+Rust/WebAssembly bindings (MIT OR Apache-2.0): https://github.com/wasm-bindgen/wasm-bindgen
