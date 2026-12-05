@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-03T05:18:04Z",
-      "size": 311301,
+      "updated": "2026-12-04T06:06:57Z",
+      "size": 311315,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -293,6 +293,35 @@
         {
           "file": "README.md",
           "url": "https://github.com/aaronstevenwhite/MainClauseModel/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/mg-reading-times",
+      "url": "https://github.com/aaronstevenwhite/mg-reading-times",
+      "description": null,
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2026-12-05T02:13:06Z",
+      "size": 52,
+      "defaultBranch": "main",
+      "languages": {
+        "Python": 107752
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/mg-reading-times/blob/main/README.md"
+        },
+        {
+          "file": "pyproject.toml",
+          "url": "https://github.com/aaronstevenwhite/mg-reading-times/blob/main/pyproject.toml"
         }
       ],
       "subjects": [],
@@ -2220,22 +2249,21 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-03T21:46:14Z",
-      "size": 86692,
+      "updated": "2026-12-05T13:47:36Z",
+      "size": 86198,
       "defaultBranch": "main",
       "languages": {
-        "C": 222320537,
-        "C++": 398070,
+        "C": 228964303,
+        "C++": 411339,
         "Dockerfile": 4997,
-        "JavaScript": 1748973,
+        "JavaScript": 1881215,
         "Julia": 95624,
-        "Python": 39330708,
-        "R": 551558,
+        "Python": 39388577,
+        "R": 551067,
         "Rust": 1702,
         "Scheme": 66411,
         "Shell": 664,
         "Stan": 9343,
-        "Tree-sitter Query": 319852,
         "TypeScript": 4886
       },
       "sources": [
@@ -2270,19 +2298,18 @@
       "sourceLanguages": {
         "C": 11616,
         "Dockerfile": 4997,
-        "JavaScript": 249186,
+        "JavaScript": 249245,
         "Julia": 95624,
-        "Python": 39187056,
-        "R": 551558,
+        "Python": 39226457,
+        "R": 551067,
         "Rust": 1702,
         "Scheme": 66411,
         "Shell": 664,
         "Stan": 9343,
-        "Tree-sitter Query": 68188,
         "TypeScript": 4886
       },
       "languageAudit": {
-        "tree": "699476cb4d3fce839eebf644c15fe29f8798dd88",
+        "tree": "91691f70f76b80ffae9c877b1e836ba2079fb330",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2500,5 +2527,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-04"
+  "retrieved": "2026-12-05"
 }
