@@ -12,13 +12,14 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-04T06:06:57Z",
-      "size": 311315,
+      "updated": "2026-12-05T18:28:39Z",
+      "size": 317169,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
         "CSS": 20757,
-        "JavaScript": 8244,
+        "HTML": 816,
+        "JavaScript": 34255,
         "Python": 14499,
         "TeX": 221436,
         "TypeScript": 49050
@@ -2249,17 +2250,17 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-05T13:47:36Z",
-      "size": 86198,
+      "updated": "2026-12-05T23:37:21Z",
+      "size": 87891,
       "defaultBranch": "main",
       "languages": {
-        "C": 228964303,
-        "C++": 411339,
+        "C": 242397937,
+        "C++": 437877,
         "Dockerfile": 4997,
-        "JavaScript": 1881215,
+        "JavaScript": 2148630,
         "Julia": 95624,
-        "Python": 39388577,
-        "R": 551067,
+        "Python": 39745287,
+        "R": 580424,
         "Rust": 1702,
         "Scheme": 66411,
         "Shell": 664,
@@ -2298,10 +2299,10 @@
       "sourceLanguages": {
         "C": 11616,
         "Dockerfile": 4997,
-        "JavaScript": 249245,
+        "JavaScript": 250092,
         "Julia": 95624,
-        "Python": 39226457,
-        "R": 551067,
+        "Python": 39544859,
+        "R": 580424,
         "Rust": 1702,
         "Scheme": 66411,
         "Shell": 664,
@@ -2309,7 +2310,7 @@
         "TypeScript": 4886
       },
       "languageAudit": {
-        "tree": "91691f70f76b80ffae9c877b1e836ba2079fb330",
+        "tree": "07a6915f17826d395edab3a9a3a30248c818787f",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2527,5 +2528,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-05"
+  "retrieved": "2026-12-06"
 }
