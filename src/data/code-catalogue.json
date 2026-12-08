@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-06T14:32:30Z",
-      "size": 317171,
+      "updated": "2026-12-07T17:16:59Z",
+      "size": 317184,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -1867,8 +1867,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://panproto.dev",
-      "updated": "2026-12-02T23:11:55Z",
-      "size": 117191,
+      "updated": "2026-12-08T15:55:19Z",
+      "size": 118233,
       "defaultBranch": "main",
       "languages": {
         "C": 52034,
@@ -2250,22 +2250,22 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-06T20:31:39Z",
-      "size": 89390,
+      "updated": "2026-12-08T15:53:40Z",
+      "size": 90830,
       "defaultBranch": "main",
       "languages": {
         "C": 249204993,
         "C++": 451146,
         "Dockerfile": 4997,
-        "JavaScript": 2283287,
+        "JavaScript": 2283721,
         "Julia": 95624,
-        "Python": 39817588,
-        "R": 589491,
+        "Python": 39934535,
+        "R": 590047,
         "Rust": 1702,
         "Scheme": 66411,
         "Shell": 664,
         "Stan": 9343,
-        "TypeScript": 4886
+        "TypeScript": 5048
       },
       "sources": [
         {
@@ -2299,18 +2299,18 @@
       "sourceLanguages": {
         "C": 11616,
         "Dockerfile": 4997,
-        "JavaScript": 250654,
+        "JavaScript": 251256,
         "Julia": 95624,
-        "Python": 39602088,
-        "R": 589491,
+        "Python": 39722181,
+        "R": 590047,
         "Rust": 1702,
         "Scheme": 66411,
         "Shell": 664,
         "Stan": 9343,
-        "TypeScript": 4886
+        "TypeScript": 5048
       },
       "languageAudit": {
-        "tree": "0c5f9a0c9cbe95a65a4ababbc7dcdf69de33c20e",
+        "tree": "dc16e5370c245846ef3a117b3295b0085520520e",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2528,5 +2528,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-07"
+  "retrieved": "2026-12-08"
 }
