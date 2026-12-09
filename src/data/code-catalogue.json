@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-07T17:16:59Z",
-      "size": 317184,
+      "updated": "2026-12-08T16:54:41Z",
+      "size": 317186,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -43,8 +43,8 @@
       "archived": false,
       "license": "Apache-2.0",
       "homepage": "",
-      "updated": "2026-03-30T09:18:25Z",
-      "size": 148615,
+      "updated": "2026-12-09T14:24:07Z",
+      "size": 149895,
       "defaultBranch": "main",
       "languages": {
         "Python": 60471,
@@ -1867,8 +1867,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://panproto.dev",
-      "updated": "2026-12-08T15:55:19Z",
-      "size": 118233,
+      "updated": "2026-12-09T13:47:12Z",
+      "size": 120458,
       "defaultBranch": "main",
       "languages": {
         "C": 52034,
@@ -2077,6 +2077,38 @@
       ]
     },
     {
+      "id": "panproto/tree-sitter-graphql",
+      "url": "https://github.com/panproto/tree-sitter-graphql",
+      "description": "Treesitter grammar for GraphQL",
+      "language": "C",
+      "topics": [],
+      "fork": true,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2026-12-09T12:53:03Z",
+      "size": 180,
+      "defaultBranch": "master",
+      "languages": {
+        "C": 295535,
+        "C++": 11304,
+        "JavaScript": 11433,
+        "Lua": 6583,
+        "Makefile": 407,
+        "Python": 311,
+        "Rust": 3274,
+        "Vim Script": 74
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/panproto/tree-sitter-graphql/blob/master/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
       "id": "parafovea/fovea",
       "url": "https://github.com/parafovea/fovea",
       "description": "Web-based tool for developing annotation ontologies for video data with automated video analysis, object detection, and intelligent ontology suggestions.",
@@ -2250,8 +2282,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-08T15:53:40Z",
-      "size": 90830,
+      "updated": "2026-12-09T18:21:55Z",
+      "size": 83224,
       "defaultBranch": "main",
       "languages": {
         "C": 249204993,
@@ -2259,7 +2291,7 @@
         "Dockerfile": 4997,
         "JavaScript": 2283721,
         "Julia": 95624,
-        "Python": 39934535,
+        "Python": 39948866,
         "R": 590047,
         "Rust": 1702,
         "Scheme": 66411,
@@ -2301,7 +2333,7 @@
         "Dockerfile": 4997,
         "JavaScript": 251256,
         "Julia": 95624,
-        "Python": 39722181,
+        "Python": 39736512,
         "R": 590047,
         "Rust": 1702,
         "Scheme": 66411,
@@ -2310,7 +2342,7 @@
         "TypeScript": 5048
       },
       "languageAudit": {
-        "tree": "dc16e5370c245846ef3a117b3295b0085520520e",
+        "tree": "0ec1dba9fcc537a11566e20d0c0c6bf80be7e679",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2528,5 +2560,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
 }
