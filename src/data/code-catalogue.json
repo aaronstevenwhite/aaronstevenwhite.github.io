@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-08T16:54:41Z",
-      "size": 317186,
+      "updated": "2026-12-09T19:08:48Z",
+      "size": 317199,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -43,13 +43,15 @@
       "archived": false,
       "license": "Apache-2.0",
       "homepage": "",
-      "updated": "2026-12-09T14:24:07Z",
-      "size": 149895,
+      "updated": "2026-12-10T19:42:56Z",
+      "size": 149880,
       "defaultBranch": "main",
       "languages": {
-        "Python": 60471,
-        "Rust": 2660213,
-        "Shell": 12110
+        "C++": 7291,
+        "Just": 8845,
+        "Python": 404774,
+        "Rust": 4438188,
+        "WGSL": 12761
       },
       "sources": [
         {
@@ -2282,16 +2284,16 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-09T18:21:55Z",
-      "size": 83224,
+      "updated": "2026-12-10T20:02:12Z",
+      "size": 97097,
       "defaultBranch": "main",
       "languages": {
-        "C": 249204993,
-        "C++": 451146,
+        "C": 255963445,
+        "C++": 464415,
         "Dockerfile": 4997,
-        "JavaScript": 2283721,
+        "JavaScript": 2417905,
         "Julia": 95624,
-        "Python": 39948866,
+        "Python": 40191171,
         "R": 590047,
         "Rust": 1702,
         "Scheme": 66411,
@@ -2331,9 +2333,9 @@
       "sourceLanguages": {
         "C": 11616,
         "Dockerfile": 4997,
-        "JavaScript": 251256,
+        "JavaScript": 251473,
         "Julia": 95624,
-        "Python": 39736512,
+        "Python": 40048605,
         "R": 590047,
         "Rust": 1702,
         "Scheme": 66411,
@@ -2342,7 +2344,7 @@
         "TypeScript": 5048
       },
       "languageAudit": {
-        "tree": "0ec1dba9fcc537a11566e20d0c0c6bf80be7e679",
+        "tree": "ff8384a4043e1422668c27c47a039bfcecb96782",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2560,5 +2562,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-09"
+  "retrieved": "2026-12-10"
 }
