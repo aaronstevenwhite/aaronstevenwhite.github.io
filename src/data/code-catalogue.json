@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-09T19:08:48Z",
-      "size": 317199,
+      "updated": "2026-12-10T21:01:30Z",
+      "size": 317201,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -1869,8 +1869,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://panproto.dev",
-      "updated": "2026-12-09T13:47:12Z",
-      "size": 120458,
+      "updated": "2026-12-11T16:18:26Z",
+      "size": 120257,
       "defaultBranch": "main",
       "languages": {
         "C": 52034,
@@ -1881,7 +1881,7 @@
         "Nickel": 20639,
         "PLpgSQL": 50732,
         "Python": 289542,
-        "Rust": 31525002,
+        "Rust": 31521933,
         "Shell": 19297,
         "Swift": 1752767,
         "TeX": 83407,
@@ -2270,6 +2270,131 @@
       "references": []
     },
     {
+      "id": "quivers-dev/categorial",
+      "url": "https://github.com/quivers-dev/categorial",
+      "description": "Categories and unification for categorial grammars in Quivers",
+      "language": null,
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2026-12-11T19:23:35Z",
+      "size": 22,
+      "defaultBranch": "main",
+      "languages": {},
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/quivers-dev/categorial/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "atproto",
+          "url": "https://github.com/quivers-dev/categorial/blob/main/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "quivers-dev/ccg",
+      "url": "https://github.com/quivers-dev/ccg",
+      "description": "Combinatory categorial grammar in Quivers",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2026-12-11T20:36:12Z",
+      "size": 68,
+      "defaultBranch": "main",
+      "languages": {
+        "Python": 17052
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/quivers-dev/ccg/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "atproto",
+          "url": "https://github.com/quivers-dev/ccg/blob/main/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "quivers-dev/grammar",
+      "url": "https://github.com/quivers-dev/grammar",
+      "description": "Shared representations of feature structures, signs and constituent yields for Quivers grammars",
+      "language": null,
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2026-12-11T17:33:30Z",
+      "size": 34,
+      "defaultBranch": "main",
+      "languages": {},
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/quivers-dev/grammar/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "atproto",
+          "url": "https://github.com/quivers-dev/grammar/blob/main/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "quivers-dev/mg",
+      "url": "https://github.com/quivers-dev/mg",
+      "description": "Minimalist grammar in Quivers",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2026-12-11T19:23:34Z",
+      "size": 73,
+      "defaultBranch": "main",
+      "languages": {
+        "Python": 4714
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/quivers-dev/mg/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "atproto",
+          "url": "https://github.com/quivers-dev/mg/blob/main/README.md"
+        },
+        {
+          "label": "Syntax and parsing",
+          "term": "dependency trees",
+          "url": "https://github.com/quivers-dev/mg/blob/main/README.md"
+        }
+      ],
+      "references": []
+    },
+    {
       "id": "quivers-dev/quivers",
       "url": "https://github.com/quivers-dev/quivers",
       "description": "Functional probabilistic programming for pytorch",
@@ -2284,17 +2409,17 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-10T20:02:12Z",
-      "size": 97097,
+      "updated": "2026-12-11T18:23:06Z",
+      "size": 95705,
       "defaultBranch": "main",
       "languages": {
-        "C": 255963445,
-        "C++": 464415,
+        "C": 263382524,
+        "C++": 477684,
         "Dockerfile": 4997,
-        "JavaScript": 2417905,
+        "JavaScript": 2662226,
         "Julia": 95624,
-        "Python": 40191171,
-        "R": 590047,
+        "Python": 42446404,
+        "R": 597754,
         "Rust": 1702,
         "Scheme": 66411,
         "Shell": 664,
@@ -2333,10 +2458,10 @@
       "sourceLanguages": {
         "C": 11616,
         "Dockerfile": 4997,
-        "JavaScript": 251473,
+        "JavaScript": 344535,
         "Julia": 95624,
-        "Python": 40048605,
-        "R": 590047,
+        "Python": 42195174,
+        "R": 597754,
         "Rust": 1702,
         "Scheme": 66411,
         "Shell": 664,
@@ -2344,9 +2469,40 @@
         "TypeScript": 5048
       },
       "languageAudit": {
-        "tree": "ff8384a4043e1422668c27c47a039bfcecb96782",
+        "tree": "ba51dbdcd26c98de0444ebb8046a21cdaffd1b05",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
+    },
+    {
+      "id": "quivers-dev/tlg",
+      "url": "https://github.com/quivers-dev/tlg",
+      "description": "Type-logical grammar in Quivers",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2026-12-11T20:36:02Z",
+      "size": 73,
+      "defaultBranch": "main",
+      "languages": {
+        "Python": 5032
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/quivers-dev/tlg/blob/main/README.md"
+        }
+      ],
+      "subjects": [
+        {
+          "label": "AT Protocol",
+          "term": "atproto",
+          "url": "https://github.com/quivers-dev/tlg/blob/main/README.md"
+        }
+      ],
+      "references": []
     },
     {
       "id": "slopit/slopit",
@@ -2562,5 +2718,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-10"
+  "retrieved": "2026-12-11"
 }
