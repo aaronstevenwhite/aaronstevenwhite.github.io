@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-10T21:01:30Z",
-      "size": 317201,
+      "updated": "2026-12-11T22:08:58Z",
+      "size": 317215,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -311,8 +311,8 @@
       "archived": false,
       "license": null,
       "homepage": null,
-      "updated": "2026-12-05T02:13:06Z",
-      "size": 52,
+      "updated": "2026-12-12T15:13:48Z",
+      "size": 60,
       "defaultBranch": "main",
       "languages": {
         "Python": 107752
@@ -1869,8 +1869,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://panproto.dev",
-      "updated": "2026-12-11T16:18:26Z",
-      "size": 120257,
+      "updated": "2026-12-12T14:48:23Z",
+      "size": 120259,
       "defaultBranch": "main",
       "languages": {
         "C": 52034,
@@ -1881,7 +1881,7 @@
         "Nickel": 20639,
         "PLpgSQL": 50732,
         "Python": 289542,
-        "Rust": 31521933,
+        "Rust": 31522056,
         "Shell": 19297,
         "Swift": 1752767,
         "TeX": 83407,
@@ -2279,8 +2279,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-11T19:23:35Z",
-      "size": 22,
+      "updated": "2026-12-12T18:26:47Z",
+      "size": 43,
       "defaultBranch": "main",
       "languages": {},
       "sources": [
@@ -2296,7 +2296,16 @@
           "url": "https://github.com/quivers-dev/categorial/blob/main/README.md"
         }
       ],
-      "references": []
+      "references": [
+        {
+          "repo": "quivers-dev/ccg",
+          "url": "https://github.com/quivers-dev/categorial/blob/main/README.md"
+        },
+        {
+          "repo": "quivers-dev/tlg",
+          "url": "https://github.com/quivers-dev/categorial/blob/main/README.md"
+        }
+      ]
     },
     {
       "id": "quivers-dev/ccg",
@@ -2308,8 +2317,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-11T20:36:12Z",
-      "size": 68,
+      "updated": "2026-12-12T19:40:49Z",
+      "size": 105,
       "defaultBranch": "main",
       "languages": {
         "Python": 17052
@@ -2339,8 +2348,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-11T17:33:30Z",
-      "size": 34,
+      "updated": "2026-12-12T18:09:19Z",
+      "size": 55,
       "defaultBranch": "main",
       "languages": {},
       "sources": [
@@ -2359,6 +2368,35 @@
       "references": []
     },
     {
+      "id": "quivers-dev/lm",
+      "url": "https://github.com/quivers-dev/lm",
+      "description": "Language model distributions, inference, and training in Quivers",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2026-12-12T19:15:11Z",
+      "size": 125,
+      "defaultBranch": "main",
+      "languages": {
+        "Python": 169368
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/quivers-dev/lm/blob/main/README.md"
+        },
+        {
+          "file": "pyproject.toml",
+          "url": "https://github.com/quivers-dev/lm/blob/main/pyproject.toml"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
       "id": "quivers-dev/mg",
       "url": "https://github.com/quivers-dev/mg",
       "description": "Minimalist grammar in Quivers",
@@ -2368,8 +2406,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-11T19:23:34Z",
-      "size": 73,
+      "updated": "2026-12-12T20:00:29Z",
+      "size": 110,
       "defaultBranch": "main",
       "languages": {
         "Python": 4714
@@ -2384,11 +2422,6 @@
         {
           "label": "AT Protocol",
           "term": "atproto",
-          "url": "https://github.com/quivers-dev/mg/blob/main/README.md"
-        },
-        {
-          "label": "Syntax and parsing",
-          "term": "dependency trees",
           "url": "https://github.com/quivers-dev/mg/blob/main/README.md"
         }
       ],
@@ -2409,16 +2442,16 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-11T18:23:06Z",
-      "size": 95705,
+      "updated": "2026-12-12T20:28:24Z",
+      "size": 97081,
       "defaultBranch": "main",
       "languages": {
         "C": 263382524,
         "C++": 477684,
         "Dockerfile": 4997,
-        "JavaScript": 2662226,
+        "JavaScript": 2672087,
         "Julia": 95624,
-        "Python": 42446404,
+        "Python": 42458359,
         "R": 597754,
         "Rust": 1702,
         "Scheme": 66411,
@@ -2458,9 +2491,9 @@
       "sourceLanguages": {
         "C": 11616,
         "Dockerfile": 4997,
-        "JavaScript": 344535,
+        "JavaScript": 354495,
         "Julia": 95624,
-        "Python": 42195174,
+        "Python": 42207129,
         "R": 597754,
         "Rust": 1702,
         "Scheme": 66411,
@@ -2469,7 +2502,7 @@
         "TypeScript": 5048
       },
       "languageAudit": {
-        "tree": "ba51dbdcd26c98de0444ebb8046a21cdaffd1b05",
+        "tree": "19e51df5e9776f9e4ae2b75f57aea8e74da4e8a8",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2483,8 +2516,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-11T20:36:02Z",
-      "size": 73,
+      "updated": "2026-12-12T19:11:47Z",
+      "size": 113,
       "defaultBranch": "main",
       "languages": {
         "Python": 5032
@@ -2718,5 +2751,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-11"
+  "retrieved": "2026-12-12"
 }
