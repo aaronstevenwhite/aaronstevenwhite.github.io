@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-11T22:08:58Z",
-      "size": 317215,
+      "updated": "2026-12-12T20:53:48Z",
+      "size": 317217,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -698,6 +698,31 @@
         "TeX": 47082
       },
       "sources": [],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/transcription_eval",
+      "url": "https://github.com/aaronstevenwhite/transcription_eval",
+      "description": "Noisy-channel transcription evaluation in Quivers.",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2026-12-13T15:32:11Z",
+      "size": 111,
+      "defaultBranch": "main",
+      "languages": {
+        "Python": 12495
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/transcription_eval/blob/main/README.md"
+        }
+      ],
       "subjects": [],
       "references": []
     },
@@ -2279,8 +2304,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-12T18:26:47Z",
-      "size": 43,
+      "updated": "2026-12-13T01:51:42Z",
+      "size": 45,
       "defaultBranch": "main",
       "languages": {},
       "sources": [
@@ -2317,8 +2342,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-12T19:40:49Z",
-      "size": 105,
+      "updated": "2026-12-13T03:03:29Z",
+      "size": 108,
       "defaultBranch": "main",
       "languages": {
         "Python": 17052
@@ -2348,8 +2373,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-12T18:09:19Z",
-      "size": 55,
+      "updated": "2026-12-13T01:48:20Z",
+      "size": 57,
       "defaultBranch": "main",
       "languages": {},
       "sources": [
@@ -2377,11 +2402,11 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-12T19:15:11Z",
-      "size": 125,
+      "updated": "2026-12-13T04:47:51Z",
+      "size": 156,
       "defaultBranch": "main",
       "languages": {
-        "Python": 169368
+        "Python": 216275
       },
       "sources": [
         {
@@ -2406,8 +2431,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-12T20:00:29Z",
-      "size": 110,
+      "updated": "2026-12-13T02:23:10Z",
+      "size": 113,
       "defaultBranch": "main",
       "languages": {
         "Python": 4714
@@ -2442,16 +2467,16 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-12T20:28:24Z",
-      "size": 97081,
+      "updated": "2026-12-13T15:00:26Z",
+      "size": 97678,
       "defaultBranch": "main",
       "languages": {
         "C": 263382524,
         "C++": 477684,
         "Dockerfile": 4997,
-        "JavaScript": 2672087,
+        "JavaScript": 2873979,
         "Julia": 95624,
-        "Python": 42458359,
+        "Python": 42489616,
         "R": 597754,
         "Rust": 1702,
         "Scheme": 66411,
@@ -2491,9 +2516,9 @@
       "sourceLanguages": {
         "C": 11616,
         "Dockerfile": 4997,
-        "JavaScript": 354495,
+        "JavaScript": 557142,
         "Julia": 95624,
-        "Python": 42207129,
+        "Python": 42242534,
         "R": 597754,
         "Rust": 1702,
         "Scheme": 66411,
@@ -2502,7 +2527,7 @@
         "TypeScript": 5048
       },
       "languageAudit": {
-        "tree": "19e51df5e9776f9e4ae2b75f57aea8e74da4e8a8",
+        "tree": "e0ff5a5ba056275b7948ef569b9f3cfab41ac6f5",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2516,8 +2541,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-12T19:11:47Z",
-      "size": 113,
+      "updated": "2026-12-13T03:03:04Z",
+      "size": 122,
       "defaultBranch": "main",
       "languages": {
         "Python": 5032
@@ -2751,5 +2776,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-12"
+  "retrieved": "2026-12-13"
 }
