@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-13T20:05:10Z",
-      "size": 317231,
+      "updated": "2026-12-14T22:57:52Z",
+      "size": 317233,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -1354,8 +1354,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://hypo.graycard.app",
-      "updated": "2026-12-01T12:37:02Z",
-      "size": 18071,
+      "updated": "2026-12-15T00:02:25Z",
+      "size": 18072,
       "defaultBranch": "main",
       "languages": {
         "CSS": 150562,
@@ -2509,14 +2509,14 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-14T16:17:43Z",
-      "size": 93595,
+      "updated": "2026-12-15T21:37:32Z",
+      "size": 93641,
       "defaultBranch": "main",
       "languages": {
         "C": 263382524,
         "C++": 477684,
         "Dockerfile": 4997,
-        "JavaScript": 2881346,
+        "JavaScript": 2883091,
         "Julia": 95624,
         "Python": 42491988,
         "R": 598866,
@@ -2558,7 +2558,7 @@
       "sourceLanguages": {
         "C": 11616,
         "Dockerfile": 4997,
-        "JavaScript": 564509,
+        "JavaScript": 566254,
         "Julia": 95624,
         "Python": 42244906,
         "R": 598866,
@@ -2569,7 +2569,7 @@
         "TypeScript": 5048
       },
       "languageAudit": {
-        "tree": "0473dbe1c1b2c8f71ec6de3f4123bc1faff6436e",
+        "tree": "705220c1feb797f4ea308ed4077c7b2a1c19e547",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2818,5 +2818,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-14"
+  "retrieved": "2026-12-16"
 }
