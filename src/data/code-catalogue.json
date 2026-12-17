@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-16T01:23:35Z",
-      "size": 317247,
+      "updated": "2026-12-16T16:08:37Z",
+      "size": 317249,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -2435,6 +2435,31 @@
       "references": []
     },
     {
+      "id": "quivers-dev/grammars",
+      "url": "https://github.com/quivers-dev/grammars",
+      "description": "QVR packages for grammar formalisms, including shared representations and combinatory categorial, minimalist, and type-logical grammars.",
+      "language": "Python",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2026-12-17T00:46:21Z",
+      "size": 635,
+      "defaultBranch": "main",
+      "languages": {
+        "Python": 33086
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/quivers-dev/grammars/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
       "id": "quivers-dev/lm",
       "url": "https://github.com/quivers-dev/lm",
       "description": "Language model distributions, inference, and training in Quivers",
@@ -2509,21 +2534,21 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-16T14:16:53Z",
-      "size": 105425,
+      "updated": "2026-12-17T10:55:33Z",
+      "size": 109718,
       "defaultBranch": "main",
       "languages": {
-        "C": 263382524,
-        "C++": 477684,
-        "Dockerfile": 4997,
-        "JavaScript": 2883091,
-        "Julia": 95624,
-        "Python": 42491988,
-        "R": 598866,
+        "C": 272779224,
+        "C++": 561704,
+        "Dockerfile": 5119,
+        "JavaScript": 3212565,
+        "Julia": 107543,
+        "Python": 48394096,
+        "R": 647022,
         "Rust": 1702,
-        "Scheme": 66411,
+        "Scheme": 67806,
         "Shell": 664,
-        "Stan": 9343,
+        "Stan": 33876,
         "TypeScript": 5048
       },
       "sources": [
@@ -2556,22 +2581,71 @@
       ],
       "references": [],
       "sourceLanguages": {
-        "C": 11616,
-        "Dockerfile": 4997,
-        "JavaScript": 566254,
-        "Julia": 95624,
-        "Python": 42244906,
-        "R": 598866,
+        "C": 13653,
+        "C++": 70751,
+        "Dockerfile": 5119,
+        "JavaScript": 743572,
+        "Julia": 107543,
+        "Python": 48127576,
+        "R": 647022,
         "Rust": 1702,
-        "Scheme": 66411,
+        "Scheme": 67806,
         "Shell": 664,
-        "Stan": 9343,
+        "Stan": 33876,
         "TypeScript": 5048
       },
       "languageAudit": {
-        "tree": "5480560d2c707666a5a17173b5544f7d8229d8c7",
+        "tree": "16d0eaff89517eef07e31c79330b89aa43437d1c",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
+    },
+    {
+      "id": "quivers-dev/semantics",
+      "url": "https://github.com/quivers-dev/semantics",
+      "description": "Composable QVR libraries for semantic terms, interpretation, information states, partial values, and discourse updates.",
+      "language": "Lean",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2026-12-17T00:47:04Z",
+      "size": 128,
+      "defaultBranch": "main",
+      "languages": {
+        "Lean": 3135
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/quivers-dev/semantics/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
+      "id": "quivers-dev/timeseries",
+      "url": "https://github.com/quivers-dev/timeseries",
+      "description": "QVR packages for aligning, modeling, and scoring measurements through time.",
+      "language": null,
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": "MIT",
+      "homepage": null,
+      "updated": "2026-12-17T00:46:53Z",
+      "size": 220,
+      "defaultBranch": "main",
+      "languages": {},
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/quivers-dev/timeseries/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
     },
     {
       "id": "quivers-dev/tlg",
@@ -2818,5 +2892,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-16"
+  "retrieved": "2026-12-17"
 }
