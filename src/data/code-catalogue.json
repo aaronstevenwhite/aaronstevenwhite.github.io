@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-18T11:28:49Z",
-      "size": 317256,
+      "updated": "2026-12-19T10:53:35Z",
+      "size": 317271,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -302,6 +302,29 @@
       "references": []
     },
     {
+      "id": "aaronstevenwhite/memory",
+      "url": "https://github.com/aaronstevenwhite/memory",
+      "description": "QVR packages for models of human memory and experimental tasks",
+      "language": null,
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2026-12-19T15:06:20Z",
+      "size": 107,
+      "defaultBranch": "main",
+      "languages": {},
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/memory/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
+    },
+    {
       "id": "aaronstevenwhite/mg-reading-times",
       "url": "https://github.com/aaronstevenwhite/mg-reading-times",
       "description": null,
@@ -442,6 +465,29 @@
           "url": "https://github.com/aaronstevenwhite/PartialControlExperiments/blob/master/README.md"
         }
       ],
+      "references": []
+    },
+    {
+      "id": "aaronstevenwhite/process-models",
+      "url": "https://github.com/aaronstevenwhite/process-models",
+      "description": "QVR packages for evidence accumulation, eye movements in reading, and interacting brain regions",
+      "language": null,
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2026-12-19T15:13:06Z",
+      "size": 63,
+      "defaultBranch": "main",
+      "languages": {},
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/process-models/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
       "references": []
     },
     {
@@ -2577,14 +2623,14 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-18T21:46:09Z",
-      "size": 89855,
+      "updated": "2026-12-19T14:56:19Z",
+      "size": 90142,
       "defaultBranch": "main",
       "languages": {
         "C": 272779224,
         "C++": 561433,
         "Dockerfile": 5119,
-        "JavaScript": 3284622,
+        "JavaScript": 3289760,
         "Julia": 107543,
         "Python": 48670539,
         "R": 647022,
@@ -2627,7 +2673,7 @@
         "C": 13653,
         "C++": 70480,
         "Dockerfile": 5119,
-        "JavaScript": 815629,
+        "JavaScript": 820767,
         "Julia": 107543,
         "Python": 48404019,
         "R": 647022,
@@ -2638,7 +2684,7 @@
         "TypeScript": 5048
       },
       "languageAudit": {
-        "tree": "d18d0ad0fbfb52b95dccf2e6e55fad82353d62e5",
+        "tree": "83310a051f79dd0d590c0b65c95abe56b8da0ffa",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2652,8 +2698,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-17T00:46:53Z",
-      "size": 220,
+      "updated": "2026-12-19T14:49:01Z",
+      "size": 499,
       "defaultBranch": "main",
       "languages": {},
       "sources": [
@@ -2910,5 +2956,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-19"
+  "retrieved": "2026-12-20"
 }
