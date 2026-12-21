@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-19T10:53:35Z",
-      "size": 317271,
+      "updated": "2026-12-20T10:56:59Z",
+      "size": 317287,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -43,8 +43,8 @@
       "archived": false,
       "license": "Apache-2.0",
       "homepage": "",
-      "updated": "2026-12-14T02:26:34Z",
-      "size": 149896,
+      "updated": "2026-12-21T02:23:34Z",
+      "size": 149897,
       "defaultBranch": "main",
       "languages": {
         "C++": 7291,
@@ -167,6 +167,29 @@
           "url": "https://github.com/aaronstevenwhite/decomp/blob/master/README.md"
         }
       ]
+    },
+    {
+      "id": "aaronstevenwhite/human-memory",
+      "url": "https://github.com/aaronstevenwhite/human-memory",
+      "description": "QVR packages for models of human memory and experimental tasks",
+      "language": null,
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2026-12-20T21:37:30Z",
+      "size": 198,
+      "defaultBranch": "main",
+      "languages": {},
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/aaronstevenwhite/human-memory/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": []
     },
     {
       "id": "aaronstevenwhite/ibex",
@@ -296,29 +319,6 @@
         {
           "file": "README.md",
           "url": "https://github.com/aaronstevenwhite/MainClauseModel/blob/master/README.md"
-        }
-      ],
-      "subjects": [],
-      "references": []
-    },
-    {
-      "id": "aaronstevenwhite/memory",
-      "url": "https://github.com/aaronstevenwhite/memory",
-      "description": "QVR packages for models of human memory and experimental tasks",
-      "language": null,
-      "topics": [],
-      "fork": false,
-      "archived": false,
-      "license": null,
-      "homepage": null,
-      "updated": "2026-12-19T15:06:20Z",
-      "size": 107,
-      "defaultBranch": "main",
-      "languages": {},
-      "sources": [
-        {
-          "file": "README.md",
-          "url": "https://github.com/aaronstevenwhite/memory/blob/main/README.md"
         }
       ],
       "subjects": [],
@@ -1345,8 +1345,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "",
-      "updated": "2025-05-10T16:51:37Z",
-      "size": 908,
+      "updated": "2026-12-20T19:27:50Z",
+      "size": 910,
       "defaultBranch": "main",
       "languages": {
         "Nix": 1487,
@@ -1733,7 +1733,7 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-07T07:38:33Z",
+      "updated": "2026-12-21T07:28:34Z",
       "size": 8266,
       "defaultBranch": "main",
       "languages": {
@@ -2490,8 +2490,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-17T00:46:21Z",
-      "size": 635,
+      "updated": "2026-12-20T19:43:27Z",
+      "size": 1210,
       "defaultBranch": "main",
       "languages": {
         "Python": 33086
@@ -2544,8 +2544,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-17T00:47:04Z",
-      "size": 128,
+      "updated": "2026-12-20T19:43:24Z",
+      "size": 510,
       "defaultBranch": "main",
       "languages": {
         "Lean": 3135
@@ -2556,24 +2556,6 @@
           "url": "https://github.com/quivers-dev/logics/blob/main/README.md"
         }
       ],
-      "subjects": [],
-      "references": []
-    },
-    {
-      "id": "quivers-dev/memory",
-      "url": "https://github.com/quivers-dev/memory",
-      "description": "QVR packages for models of human memory, and for running them in experimental tasks.",
-      "language": null,
-      "topics": [],
-      "fork": false,
-      "archived": false,
-      "license": null,
-      "homepage": null,
-      "updated": "2026-12-17T14:26:39Z",
-      "size": 0,
-      "defaultBranch": "main",
-      "languages": {},
-      "sources": [],
       "subjects": [],
       "references": []
     },
@@ -2623,16 +2605,16 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-19T14:56:19Z",
-      "size": 90142,
+      "updated": "2026-12-21T12:38:27Z",
+      "size": 90803,
       "defaultBranch": "main",
       "languages": {
         "C": 272779224,
         "C++": 561433,
         "Dockerfile": 5119,
-        "JavaScript": 3289760,
+        "JavaScript": 3411546,
         "Julia": 107543,
-        "Python": 48670539,
+        "Python": 48739286,
         "R": 647022,
         "Rust": 1702,
         "Scheme": 67806,
@@ -2673,9 +2655,9 @@
         "C": 13653,
         "C++": 70480,
         "Dockerfile": 5119,
-        "JavaScript": 820767,
+        "JavaScript": 942553,
         "Julia": 107543,
-        "Python": 48404019,
+        "Python": 48566006,
         "R": 647022,
         "Rust": 1702,
         "Scheme": 67806,
@@ -2684,7 +2666,7 @@
         "TypeScript": 5048
       },
       "languageAudit": {
-        "tree": "83310a051f79dd0d590c0b65c95abe56b8da0ffa",
+        "tree": "dbabf1c9bced5e1ae900d0e32376d20e0b9fea6f",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2956,5 +2938,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-20"
+  "retrieved": "2026-12-21"
 }
