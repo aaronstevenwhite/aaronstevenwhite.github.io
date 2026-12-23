@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-21T13:15:53Z",
-      "size": 317288,
+      "updated": "2026-12-22T12:51:00Z",
+      "size": 317304,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -178,8 +178,8 @@
       "archived": false,
       "license": null,
       "homepage": null,
-      "updated": "2026-12-22T09:49:22Z",
-      "size": 463,
+      "updated": "2026-12-22T22:23:36Z",
+      "size": 563,
       "defaultBranch": "main",
       "languages": {},
       "sources": [
@@ -406,8 +406,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-14T19:24:38Z",
-      "size": 411,
+      "updated": "2026-12-23T05:51:51Z",
+      "size": 808,
       "defaultBranch": "main",
       "languages": {
         "Python": 99349
@@ -477,8 +477,8 @@
       "archived": false,
       "license": null,
       "homepage": null,
-      "updated": "2026-12-22T05:26:03Z",
-      "size": 185,
+      "updated": "2026-12-23T00:51:03Z",
+      "size": 283,
       "defaultBranch": "main",
       "languages": {},
       "sources": [
@@ -1173,8 +1173,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://factslab.io/bead/",
-      "updated": "2026-12-22T12:09:17Z",
-      "size": 15363,
+      "updated": "2026-12-23T03:06:45Z",
+      "size": 15575,
       "defaultBranch": "main",
       "languages": {
         "CSS": 7621,
@@ -1875,13 +1875,13 @@
       "archived": false,
       "license": null,
       "homepage": null,
-      "updated": "2026-12-02T16:17:03Z",
-      "size": 27697,
+      "updated": "2026-12-23T07:00:57Z",
+      "size": 29828,
       "defaultBranch": "main",
       "languages": {
         "CSS": 47071,
-        "HTML": 16572934,
-        "JavaScript": 103161,
+        "HTML": 16779232,
+        "JavaScript": 103826,
         "TeX": 83407
       },
       "sources": [],
@@ -1978,8 +1978,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://panproto.dev",
-      "updated": "2026-12-12T14:48:23Z",
-      "size": 120259,
+      "updated": "2026-12-23T07:40:10Z",
+      "size": 121042,
       "defaultBranch": "main",
       "languages": {
         "C": 52034,
@@ -1990,7 +1990,7 @@
         "Nickel": 20639,
         "PLpgSQL": 50732,
         "Python": 289542,
-        "Rust": 31522056,
+        "Rust": 31526070,
         "Shell": 19297,
         "Swift": 1752767,
         "TeX": 83407,
@@ -2009,12 +2009,7 @@
       "subjects": [
         {
           "label": "AT Protocol",
-          "term": "ATProto",
-          "url": "https://github.com/panproto/panproto/blob/main/README.md"
-        },
-        {
-          "label": "Data validation",
-          "term": "JSON Schema",
+          "term": "AT Protocol",
           "url": "https://github.com/panproto/panproto/blob/main/README.md"
         }
       ],
@@ -2490,8 +2485,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-22T02:27:02Z",
-      "size": 1673,
+      "updated": "2026-12-23T00:49:05Z",
+      "size": 1712,
       "defaultBranch": "main",
       "languages": {
         "Python": 33086
@@ -2544,8 +2539,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-22T06:15:05Z",
-      "size": 771,
+      "updated": "2026-12-22T23:31:42Z",
+      "size": 852,
       "defaultBranch": "main",
       "languages": {
         "Lean": 3135
@@ -2600,8 +2595,8 @@
       "archived": false,
       "license": null,
       "homepage": null,
-      "updated": "2026-12-21T23:15:10Z",
-      "size": 2244,
+      "updated": "2026-12-23T04:00:59Z",
+      "size": 2256,
       "defaultBranch": "main",
       "languages": {},
       "sources": [
@@ -2628,8 +2623,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-22T12:45:18Z",
-      "size": 95603,
+      "updated": "2026-12-23T11:31:08Z",
+      "size": 103351,
       "defaultBranch": "main",
       "languages": {
         "C": 272779224,
@@ -2637,8 +2632,8 @@
         "Dockerfile": 5119,
         "JavaScript": 3446866,
         "Julia": 107543,
-        "Python": 48932445,
-        "R": 647022,
+        "Python": 49342776,
+        "R": 648549,
         "Rust": 1702,
         "Scheme": 67806,
         "Shell": 664,
@@ -2680,8 +2675,8 @@
         "Dockerfile": 5119,
         "JavaScript": 977873,
         "Julia": 107543,
-        "Python": 48932445,
-        "R": 647022,
+        "Python": 49076256,
+        "R": 648549,
         "Rust": 1702,
         "Scheme": 67806,
         "Shell": 664,
@@ -2703,8 +2698,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-22T03:18:58Z",
-      "size": 944,
+      "updated": "2026-12-23T02:42:37Z",
+      "size": 1099,
       "defaultBranch": "main",
       "languages": {},
       "sources": [
@@ -2961,5 +2956,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-22"
+  "retrieved": "2026-12-23"
 }
