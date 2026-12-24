@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-22T12:51:00Z",
-      "size": 317304,
+      "updated": "2026-12-23T12:30:01Z",
+      "size": 317305,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -178,8 +178,8 @@
       "archived": false,
       "license": null,
       "homepage": null,
-      "updated": "2026-12-22T22:23:36Z",
-      "size": 563,
+      "updated": "2026-12-23T21:46:03Z",
+      "size": 1012,
       "defaultBranch": "main",
       "languages": {},
       "sources": [
@@ -406,8 +406,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-23T05:51:51Z",
-      "size": 808,
+      "updated": "2026-12-24T02:48:45Z",
+      "size": 1008,
       "defaultBranch": "main",
       "languages": {
         "Python": 99349
@@ -477,8 +477,8 @@
       "archived": false,
       "license": null,
       "homepage": null,
-      "updated": "2026-12-23T00:51:03Z",
-      "size": 283,
+      "updated": "2026-12-23T22:39:55Z",
+      "size": 583,
       "defaultBranch": "main",
       "languages": {},
       "sources": [
@@ -1345,8 +1345,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "",
-      "updated": "2026-12-20T19:27:50Z",
-      "size": 910,
+      "updated": "2026-12-23T19:59:29Z",
+      "size": 913,
       "defaultBranch": "main",
       "languages": {
         "Nix": 1487,
@@ -1400,15 +1400,15 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://hypo.graycard.app",
-      "updated": "2026-12-15T00:02:25Z",
-      "size": 18072,
+      "updated": "2026-12-23T23:20:16Z",
+      "size": 24101,
       "defaultBranch": "main",
       "languages": {
-        "CSS": 150562,
-        "HTML": 9579,
-        "JavaScript": 1543017,
+        "CSS": 162200,
+        "HTML": 9236,
+        "JavaScript": 1628830,
         "Python": 6783,
-        "TypeScript": 1827816
+        "TypeScript": 1902513
       },
       "sources": [
         {
@@ -1429,14 +1429,14 @@
       ],
       "references": [],
       "sourceLanguages": {
-        "CSS": 150562,
-        "HTML": 9579,
-        "JavaScript": 1543017,
+        "CSS": 162200,
+        "HTML": 9236,
+        "JavaScript": 1628830,
         "Python": 6783,
-        "TypeScript": 1419621
+        "TypeScript": 1490139
       },
       "languageAudit": {
-        "tree": "8690c771c7dfb072a6232b94edbd62c9c4d6d677",
+        "tree": "f243e3e647f34e00e013def17ac76899e3c8b962",
         "rules": "a967676811949f6fcd1c52a85199ac3d88028009a7e07251071e2ed598f54821"
       }
     },
@@ -1875,13 +1875,13 @@
       "archived": false,
       "license": null,
       "homepage": null,
-      "updated": "2026-12-23T07:00:57Z",
-      "size": 29828,
+      "updated": "2026-12-23T20:00:14Z",
+      "size": 30349,
       "defaultBranch": "main",
       "languages": {
         "CSS": 47071,
-        "HTML": 16779232,
-        "JavaScript": 103826,
+        "HTML": 4700660,
+        "JavaScript": 99734,
         "TeX": 83407
       },
       "sources": [],
@@ -1978,8 +1978,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://panproto.dev",
-      "updated": "2026-12-23T07:40:10Z",
-      "size": 121042,
+      "updated": "2026-12-23T20:02:20Z",
+      "size": 121389,
       "defaultBranch": "main",
       "languages": {
         "C": 52034,
@@ -1990,7 +1990,7 @@
         "Nickel": 20639,
         "PLpgSQL": 50732,
         "Python": 289542,
-        "Rust": 31526070,
+        "Rust": 31526697,
         "Shell": 19297,
         "Swift": 1752767,
         "TeX": 83407,
@@ -2485,8 +2485,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-23T00:49:05Z",
-      "size": 1712,
+      "updated": "2026-12-23T21:04:21Z",
+      "size": 2025,
       "defaultBranch": "main",
       "languages": {
         "Python": 33086
@@ -2539,8 +2539,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-22T23:31:42Z",
-      "size": 852,
+      "updated": "2026-12-24T08:47:52Z",
+      "size": 1396,
       "defaultBranch": "main",
       "languages": {
         "Lean": 3135
@@ -2623,19 +2623,19 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-23T11:31:08Z",
-      "size": 103351,
+      "updated": "2026-12-24T12:32:54Z",
+      "size": 103058,
       "defaultBranch": "main",
       "languages": {
-        "C": 272779224,
-        "C++": 561433,
+        "C": 281078827,
+        "C++": 574702,
         "Dockerfile": 5119,
-        "JavaScript": 3446866,
-        "Julia": 107543,
-        "Python": 49342776,
+        "JavaScript": 3598884,
+        "Julia": 107698,
+        "Python": 50960360,
         "R": 648549,
         "Rust": 1702,
-        "Scheme": 67806,
+        "Scheme": 68092,
         "Shell": 664,
         "Stan": 33876,
         "TypeScript": 5048
@@ -2673,18 +2673,18 @@
         "C": 13653,
         "C++": 70480,
         "Dockerfile": 5119,
-        "JavaScript": 977873,
-        "Julia": 107543,
-        "Python": 49076256,
+        "JavaScript": 979511,
+        "Julia": 107698,
+        "Python": 50674186,
         "R": 648549,
         "Rust": 1702,
-        "Scheme": 67806,
+        "Scheme": 68092,
         "Shell": 664,
         "Stan": 33876,
         "TypeScript": 5048
       },
       "languageAudit": {
-        "tree": "beef6203dd41e46a1714d893cd17a0d95c260a4f",
+        "tree": "29ab31f52cda0399f694e3bf4efb87b2ba0d38e1",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2698,8 +2698,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-23T02:42:37Z",
-      "size": 1099,
+      "updated": "2026-12-24T07:09:53Z",
+      "size": 1928,
       "defaultBranch": "main",
       "languages": {},
       "sources": [
@@ -2956,5 +2956,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-23"
+  "retrieved": "2026-12-24"
 }
