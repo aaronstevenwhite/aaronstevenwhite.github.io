@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-23T12:30:01Z",
-      "size": 317305,
+      "updated": "2026-12-24T12:38:17Z",
+      "size": 317321,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -1400,8 +1400,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://hypo.graycard.app",
-      "updated": "2026-12-23T23:20:16Z",
-      "size": 24101,
+      "updated": "2026-12-24T22:06:30Z",
+      "size": 25723,
       "defaultBranch": "main",
       "languages": {
         "CSS": 162200,
@@ -1439,6 +1439,36 @@
         "tree": "f243e3e647f34e00e013def17ac76899e3c8b962",
         "rules": "a967676811949f6fcd1c52a85199ac3d88028009a7e07251071e2ed598f54821"
       }
+    },
+    {
+      "id": "gray-card/hypo-staging",
+      "url": "https://github.com/gray-card/hypo-staging",
+      "description": "GitHub Pages staging site for Hypo. Tests use live Atmosphere accounts.",
+      "language": "Shell",
+      "topics": [],
+      "fork": false,
+      "archived": false,
+      "license": null,
+      "homepage": null,
+      "updated": "2026-12-24T16:52:34Z",
+      "size": 4,
+      "defaultBranch": "main",
+      "languages": {
+        "Shell": 1769
+      },
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/gray-card/hypo-staging/blob/main/README.md"
+        }
+      ],
+      "subjects": [],
+      "references": [
+        {
+          "repo": "gray-card/hypo",
+          "url": "https://github.com/gray-card/hypo-staging/blob/main/README.md"
+        }
+      ]
     },
     {
       "id": "gray-card/model-assets",
@@ -2539,8 +2569,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-24T08:47:52Z",
-      "size": 1396,
+      "updated": "2026-12-24T13:55:25Z",
+      "size": 1408,
       "defaultBranch": "main",
       "languages": {
         "Lean": 3135
@@ -2623,8 +2653,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-24T12:32:54Z",
-      "size": 103058,
+      "updated": "2026-12-25T11:42:00Z",
+      "size": 123734,
       "defaultBranch": "main",
       "languages": {
         "C": 281078827,
@@ -2956,5 +2986,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-24"
+  "retrieved": "2026-12-25"
 }
