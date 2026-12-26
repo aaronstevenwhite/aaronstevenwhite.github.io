@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-24T12:38:17Z",
-      "size": 317321,
+      "updated": "2026-12-25T12:25:02Z",
+      "size": 317322,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -1400,8 +1400,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://hypo.graycard.app",
-      "updated": "2026-12-24T22:06:30Z",
-      "size": 25723,
+      "updated": "2026-12-25T16:44:38Z",
+      "size": 26982,
       "defaultBranch": "main",
       "languages": {
         "CSS": 162200,
@@ -2653,21 +2653,21 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-25T11:42:00Z",
-      "size": 123734,
+      "updated": "2026-12-26T05:53:30Z",
+      "size": 119369,
       "defaultBranch": "main",
       "languages": {
-        "C": 281078827,
-        "C++": 574702,
+        "C": 291668167,
+        "C++": 587971,
         "Dockerfile": 5119,
-        "JavaScript": 3598884,
-        "Julia": 107698,
-        "Python": 50960360,
-        "R": 648549,
+        "JavaScript": 3783610,
+        "Julia": 109828,
+        "Python": 57031646,
+        "R": 904900,
         "Rust": 1702,
         "Scheme": 68092,
         "Shell": 664,
-        "Stan": 33876,
+        "Stan": 34117,
         "TypeScript": 5048
       },
       "sources": [
@@ -2700,21 +2700,21 @@
       ],
       "references": [],
       "sourceLanguages": {
-        "C": 13653,
+        "C": 14456,
         "C++": 70480,
         "Dockerfile": 5119,
-        "JavaScript": 979511,
-        "Julia": 107698,
-        "Python": 50674186,
-        "R": 648549,
+        "JavaScript": 993188,
+        "Julia": 109828,
+        "Python": 56725098,
+        "R": 904900,
         "Rust": 1702,
         "Scheme": 68092,
         "Shell": 664,
-        "Stan": 33876,
+        "Stan": 34117,
         "TypeScript": 5048
       },
       "languageAudit": {
-        "tree": "29ab31f52cda0399f694e3bf4efb87b2ba0d38e1",
+        "tree": "1aab9f23152a5b13ec6aa76299403489146c8559",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2986,5 +2986,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-25"
+  "retrieved": "2026-12-26"
 }
