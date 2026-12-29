@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-27T11:55:29Z",
-      "size": 317339,
+      "updated": "2026-12-28T14:35:13Z",
+      "size": 317354,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -1397,8 +1397,8 @@
       "archived": false,
       "license": null,
       "homepage": null,
-      "updated": "2026-12-26T14:52:21Z",
-      "size": 7740,
+      "updated": "2026-12-28T15:27:27Z",
+      "size": 7787,
       "defaultBranch": "main",
       "languages": {
         "Dockerfile": 1952,
@@ -1432,8 +1432,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://hypo.graycard.app",
-      "updated": "2026-12-26T16:37:11Z",
-      "size": 27028,
+      "updated": "2026-12-28T15:15:40Z",
+      "size": 26987,
       "defaultBranch": "main",
       "languages": {
         "CSS": 162200,
@@ -1960,11 +1960,11 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://panproto.dev/didactic/",
-      "updated": "2026-11-25T14:25:15Z",
-      "size": 1464,
+      "updated": "2026-12-29T04:52:02Z",
+      "size": 1573,
       "defaultBranch": "main",
       "languages": {
-        "Python": 1434041
+        "Python": 1499592
       },
       "sources": [
         {
@@ -2685,8 +2685,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-26T19:51:44Z",
-      "size": 125648,
+      "updated": "2026-12-29T13:16:20Z",
+      "size": 123957,
       "defaultBranch": "main",
       "languages": {
         "C": 291668167,
@@ -3018,5 +3018,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-28"
+  "retrieved": "2026-12-29"
 }
