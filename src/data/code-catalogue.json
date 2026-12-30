@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-28T14:35:13Z",
-      "size": 317354,
+      "updated": "2026-12-29T13:43:57Z",
+      "size": 317356,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -178,7 +178,7 @@
       "archived": false,
       "license": null,
       "homepage": null,
-      "updated": "2026-12-26T19:08:38Z",
+      "updated": "2026-12-30T12:19:08Z",
       "size": 1326,
       "defaultBranch": "main",
       "languages": {},
@@ -477,7 +477,7 @@
       "archived": false,
       "license": null,
       "homepage": null,
-      "updated": "2026-12-26T19:08:38Z",
+      "updated": "2026-12-30T12:19:04Z",
       "size": 792,
       "defaultBranch": "main",
       "languages": {},
@@ -2547,8 +2547,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-26T19:54:12Z",
-      "size": 2872,
+      "updated": "2026-12-30T11:43:19Z",
+      "size": 1313,
       "defaultBranch": "main",
       "languages": {
         "Python": 33086
@@ -2595,17 +2595,17 @@
       "id": "quivers-dev/logics",
       "url": "https://github.com/quivers-dev/logics",
       "description": "QVR packages for logics: many-valued, dynamic, higher-order, substructural, and linear logic, and the lambda calculus.",
-      "language": "Lean",
+      "language": "Python",
       "topics": [],
       "fork": false,
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-26T19:53:02Z",
-      "size": 1816,
+      "updated": "2026-12-30T11:42:27Z",
+      "size": 428,
       "defaultBranch": "main",
       "languages": {
-        "Lean": 3135
+        "Python": 32871
       },
       "sources": [
         {
@@ -2657,8 +2657,8 @@
       "archived": false,
       "license": null,
       "homepage": null,
-      "updated": "2026-12-26T19:08:38Z",
-      "size": 2726,
+      "updated": "2026-12-30T11:51:37Z",
+      "size": 2257,
       "defaultBranch": "main",
       "languages": {},
       "sources": [
@@ -2685,17 +2685,17 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-29T13:16:20Z",
-      "size": 123957,
+      "updated": "2026-12-30T10:02:40Z",
+      "size": 130269,
       "defaultBranch": "main",
       "languages": {
-        "C": 291668167,
-        "C++": 587971,
+        "C": 304223132,
+        "C++": 601240,
         "Dockerfile": 5119,
-        "JavaScript": 3783610,
+        "JavaScript": 3949241,
         "Julia": 109828,
-        "Python": 57031646,
-        "R": 904900,
+        "Python": 59389860,
+        "R": 913249,
         "Rust": 1702,
         "Scheme": 68092,
         "Shell": 664,
@@ -2735,10 +2735,10 @@
         "C": 14456,
         "C++": 70480,
         "Dockerfile": 5119,
-        "JavaScript": 993188,
+        "JavaScript": 995068,
         "Julia": 109828,
-        "Python": 56725098,
-        "R": 904900,
+        "Python": 59063352,
+        "R": 913249,
         "Rust": 1702,
         "Scheme": 68092,
         "Shell": 664,
@@ -2746,7 +2746,7 @@
         "TypeScript": 5048
       },
       "languageAudit": {
-        "tree": "1aab9f23152a5b13ec6aa76299403489146c8559",
+        "tree": "c0c2bf126ac8a513bb649495c1fe3f7ca2f9a64a",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2754,16 +2754,18 @@
       "id": "quivers-dev/timeseries",
       "url": "https://github.com/quivers-dev/timeseries",
       "description": "QVR packages for aligning, modeling, and scoring measurements through time.",
-      "language": null,
+      "language": "Python",
       "topics": [],
       "fork": false,
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-26T19:43:39Z",
-      "size": 2237,
+      "updated": "2026-12-30T12:18:35Z",
+      "size": 671,
       "defaultBranch": "main",
-      "languages": {},
+      "languages": {
+        "Python": 53421
+      },
       "sources": [
         {
           "file": "README.md",
@@ -2771,7 +2773,12 @@
         }
       ],
       "subjects": [],
-      "references": []
+      "references": [
+        {
+          "repo": "aaronstevenwhite/process-models",
+          "url": "https://github.com/quivers-dev/timeseries/blob/main/README.md"
+        }
+      ]
     },
     {
       "id": "quivers-dev/tlg",
@@ -3018,5 +3025,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-29"
+  "retrieved": "2026-12-30"
 }
