@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-29T13:43:57Z",
-      "size": 317356,
+      "updated": "2026-12-30T12:58:21Z",
+      "size": 317371,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -178,8 +178,8 @@
       "archived": false,
       "license": null,
       "homepage": null,
-      "updated": "2026-12-30T12:19:08Z",
-      "size": 1326,
+      "updated": "2026-12-30T13:10:33Z",
+      "size": 284,
       "defaultBranch": "main",
       "languages": {},
       "sources": [
@@ -406,8 +406,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-26T19:09:53Z",
-      "size": 1085,
+      "updated": "2026-12-30T13:44:37Z",
+      "size": 887,
       "defaultBranch": "main",
       "languages": {
         "Python": 99349
@@ -471,16 +471,18 @@
       "id": "aaronstevenwhite/process-models",
       "url": "https://github.com/aaronstevenwhite/process-models",
       "description": "QVR packages for evidence accumulation, eye movements in reading, and interacting brain regions",
-      "language": null,
+      "language": "Python",
       "topics": [],
       "fork": false,
       "archived": false,
-      "license": null,
+      "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-30T12:19:04Z",
-      "size": 792,
+      "updated": "2026-12-30T13:09:54Z",
+      "size": 194,
       "defaultBranch": "main",
-      "languages": {},
+      "languages": {
+        "Python": 70090
+      },
       "sources": [
         {
           "file": "README.md",
@@ -488,7 +490,12 @@
         }
       ],
       "subjects": [],
-      "references": []
+      "references": [
+        {
+          "repo": "quivers-dev/timeseries",
+          "url": "https://github.com/aaronstevenwhite/process-models/blob/main/README.md"
+        }
+      ]
     },
     {
       "id": "aaronstevenwhite/ProjectionExperiments",
@@ -2547,11 +2554,11 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-30T11:43:19Z",
-      "size": 1313,
+      "updated": "2026-12-30T13:43:22Z",
+      "size": 1314,
       "defaultBranch": "main",
       "languages": {
-        "Python": 33086
+        "Python": 229735
       },
       "sources": [
         {
@@ -2560,7 +2567,12 @@
         }
       ],
       "subjects": [],
-      "references": []
+      "references": [
+        {
+          "repo": "quivers-dev/logics",
+          "url": "https://github.com/quivers-dev/grammars/blob/main/README.md"
+        }
+      ]
     },
     {
       "id": "quivers-dev/lm",
@@ -2601,7 +2613,7 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-30T11:42:27Z",
+      "updated": "2026-12-30T13:22:19Z",
       "size": 428,
       "defaultBranch": "main",
       "languages": {
@@ -2651,16 +2663,18 @@
       "id": "quivers-dev/neural-models",
       "url": "https://github.com/quivers-dev/neural-models",
       "description": "QVR packages for neural models: parameterizations, tensor transformations, attention, decoder blocks, next-symbol scoring, and bounded reasoning",
-      "language": null,
+      "language": "Python",
       "topics": [],
       "fork": false,
       "archived": false,
-      "license": null,
+      "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-30T11:51:37Z",
-      "size": 2257,
+      "updated": "2026-12-30T12:58:50Z",
+      "size": 2258,
       "defaultBranch": "main",
-      "languages": {},
+      "languages": {
+        "Python": 119047
+      },
       "sources": [
         {
           "file": "README.md",
@@ -2668,7 +2682,12 @@
         }
       ],
       "subjects": [],
-      "references": []
+      "references": [
+        {
+          "repo": "quivers-dev/lm",
+          "url": "https://github.com/quivers-dev/neural-models/blob/main/README.md"
+        }
+      ]
     },
     {
       "id": "quivers-dev/quivers",
@@ -2760,7 +2779,7 @@
       "archived": false,
       "license": "MIT",
       "homepage": null,
-      "updated": "2026-12-30T12:18:35Z",
+      "updated": "2026-12-30T13:09:10Z",
       "size": 671,
       "defaultBranch": "main",
       "languages": {
@@ -3025,5 +3044,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-30"
+  "retrieved": "2026-12-31"
 }
