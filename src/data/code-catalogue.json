@@ -12,8 +12,8 @@
       "archived": false,
       "license": null,
       "homepage": "https://aaronstevenwhite.io",
-      "updated": "2026-12-30T12:58:21Z",
-      "size": 317371,
+      "updated": "2026-12-31T13:17:59Z",
+      "size": 317373,
       "defaultBranch": "master",
       "languages": {
         "Astro": 235605,
@@ -171,17 +171,25 @@
     {
       "id": "aaronstevenwhite/human-memory",
       "url": "https://github.com/aaronstevenwhite/human-memory",
-      "description": "QVR packages for models of human memory and experimental tasks",
-      "language": null,
-      "topics": [],
+      "description": "QVR packages for models of human memory and experimental tasks.",
+      "language": "Python",
+      "topics": [
+        "cognitive-modeling",
+        "memory",
+        "probabilistic-programming",
+        "quivers",
+        "qvr"
+      ],
       "fork": false,
       "archived": false,
-      "license": null,
-      "homepage": null,
-      "updated": "2026-12-30T13:10:33Z",
-      "size": 284,
+      "license": "MIT",
+      "homepage": "https://quivers.dev",
+      "updated": "2027-01-01T11:50:58Z",
+      "size": 285,
       "defaultBranch": "main",
-      "languages": {},
+      "languages": {
+        "Python": 41117
+      },
       "sources": [
         {
           "file": "README.md",
@@ -189,7 +197,12 @@
         }
       ],
       "subjects": [],
-      "references": []
+      "references": [
+        {
+          "repo": "quivers-dev/timeseries",
+          "url": "https://github.com/aaronstevenwhite/human-memory/blob/main/README.md"
+        }
+      ]
     },
     {
       "id": "aaronstevenwhite/ibex",
@@ -399,15 +412,20 @@
     {
       "id": "aaronstevenwhite/parser-linking",
       "url": "https://github.com/aaronstevenwhite/parser-linking",
-      "description": "Composable QVR packages for parser measures and time-aligned behavioral and neural models",
+      "description": "QVR packages for parser measures and time-aligned behavioral and neural models.",
       "language": "Python",
-      "topics": [],
+      "topics": [
+        "probabilistic-programming",
+        "psycholinguistics",
+        "quivers",
+        "qvr"
+      ],
       "fork": false,
       "archived": false,
       "license": "MIT",
-      "homepage": null,
-      "updated": "2026-12-30T13:44:37Z",
-      "size": 887,
+      "homepage": "https://quivers.dev",
+      "updated": "2027-01-01T11:53:25Z",
+      "size": 882,
       "defaultBranch": "main",
       "languages": {
         "Python": 99349
@@ -470,15 +488,20 @@
     {
       "id": "aaronstevenwhite/process-models",
       "url": "https://github.com/aaronstevenwhite/process-models",
-      "description": "QVR packages for evidence accumulation, eye movements in reading, and interacting brain regions",
+      "description": "QVR packages for evidence accumulation, eye movements in reading, and interacting brain regions.",
       "language": "Python",
-      "topics": [],
+      "topics": [
+        "cognitive-modeling",
+        "probabilistic-programming",
+        "quivers",
+        "qvr"
+      ],
       "fork": false,
       "archived": false,
       "license": "MIT",
-      "homepage": null,
-      "updated": "2026-12-30T13:09:54Z",
-      "size": 194,
+      "homepage": "https://quivers.dev",
+      "updated": "2027-01-01T09:58:50Z",
+      "size": 198,
       "defaultBranch": "main",
       "languages": {
         "Python": 70090
@@ -1439,8 +1462,8 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://hypo.graycard.app",
-      "updated": "2026-12-28T15:15:40Z",
-      "size": 26987,
+      "updated": "2026-12-31T17:34:10Z",
+      "size": 27562,
       "defaultBranch": "main",
       "languages": {
         "CSS": 162200,
@@ -2549,13 +2572,19 @@
       "url": "https://github.com/quivers-dev/grammars",
       "description": "QVR packages for grammar formalisms, including shared representations and combinatory categorial, minimalist, and type-logical grammars.",
       "language": "Python",
-      "topics": [],
+      "topics": [
+        "computational-linguistics",
+        "formal-grammar",
+        "probabilistic-programming",
+        "quivers",
+        "qvr"
+      ],
       "fork": false,
       "archived": false,
       "license": "MIT",
-      "homepage": null,
-      "updated": "2026-12-30T13:43:22Z",
-      "size": 1314,
+      "homepage": "https://quivers.dev",
+      "updated": "2027-01-01T09:51:24Z",
+      "size": 1322,
       "defaultBranch": "main",
       "languages": {
         "Python": 229735
@@ -2608,13 +2637,19 @@
       "url": "https://github.com/quivers-dev/logics",
       "description": "QVR packages for logics: many-valued, dynamic, higher-order, substructural, and linear logic, and the lambda calculus.",
       "language": "Python",
-      "topics": [],
+      "topics": [
+        "lambda-calculus",
+        "logic",
+        "probabilistic-programming",
+        "quivers",
+        "qvr"
+      ],
       "fork": false,
       "archived": false,
       "license": "MIT",
-      "homepage": null,
-      "updated": "2026-12-30T13:22:19Z",
-      "size": 428,
+      "homepage": "https://quivers.dev",
+      "updated": "2027-01-01T09:26:25Z",
+      "size": 450,
       "defaultBranch": "main",
       "languages": {
         "Python": 32871
@@ -2662,14 +2697,19 @@
     {
       "id": "quivers-dev/neural-models",
       "url": "https://github.com/quivers-dev/neural-models",
-      "description": "QVR packages for neural models: parameterizations, tensor transformations, attention, decoder blocks, next-symbol scoring, and bounded reasoning",
+      "description": "QVR packages for neural models: parameterizations, tensor transformations, attention, decoder blocks, next-symbol scoring, and bounded reasoning.",
       "language": "Python",
-      "topics": [],
+      "topics": [
+        "neural-networks",
+        "probabilistic-programming",
+        "quivers",
+        "qvr"
+      ],
       "fork": false,
       "archived": false,
       "license": "MIT",
-      "homepage": null,
-      "updated": "2026-12-30T12:58:50Z",
+      "homepage": "https://quivers.dev",
+      "updated": "2027-01-01T01:32:02Z",
       "size": 2258,
       "defaultBranch": "main",
       "languages": {
@@ -2704,17 +2744,17 @@
       "archived": false,
       "license": "MIT",
       "homepage": "https://quivers.dev",
-      "updated": "2026-12-30T10:02:40Z",
-      "size": 130269,
+      "updated": "2027-01-01T12:00:54Z",
+      "size": 123279,
       "defaultBranch": "main",
       "languages": {
         "C": 304223132,
         "C++": 601240,
         "Dockerfile": 5119,
-        "JavaScript": 3949241,
+        "JavaScript": 3976002,
         "Julia": 109828,
-        "Python": 59389860,
-        "R": 913249,
+        "Python": 59830665,
+        "R": 914924,
         "Rust": 1702,
         "Scheme": 68092,
         "Shell": 664,
@@ -2754,10 +2794,10 @@
         "C": 14456,
         "C++": 70480,
         "Dockerfile": 5119,
-        "JavaScript": 995068,
+        "JavaScript": 1021829,
         "Julia": 109828,
-        "Python": 59063352,
-        "R": 913249,
+        "Python": 59504157,
+        "R": 914924,
         "Rust": 1702,
         "Scheme": 68092,
         "Shell": 664,
@@ -2765,7 +2805,7 @@
         "TypeScript": 5048
       },
       "languageAudit": {
-        "tree": "c0c2bf126ac8a513bb649495c1fe3f7ca2f9a64a",
+        "tree": "0bbd6c893669ffbfaafdf6aa1dc9208bbebcf49a",
         "rules": "9969369bcc4882589db34f1719ded0d8f77da6b1419e31485ee182598853d3d3"
       }
     },
@@ -2774,13 +2814,18 @@
       "url": "https://github.com/quivers-dev/timeseries",
       "description": "QVR packages for aligning, modeling, and scoring measurements through time.",
       "language": "Python",
-      "topics": [],
+      "topics": [
+        "probabilistic-programming",
+        "quivers",
+        "qvr",
+        "time-series"
+      ],
       "fork": false,
       "archived": false,
       "license": "MIT",
-      "homepage": null,
-      "updated": "2026-12-30T13:09:10Z",
-      "size": 671,
+      "homepage": "https://quivers.dev",
+      "updated": "2027-01-01T09:25:26Z",
+      "size": 688,
       "defaultBranch": "main",
       "languages": {
         "Python": 53421
@@ -3044,5 +3089,5 @@
       "references": []
     }
   ],
-  "retrieved": "2026-12-31"
+  "retrieved": "2027-01-01"
 }
